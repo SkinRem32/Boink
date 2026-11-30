@@ -1610,7 +1610,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
   $('links').hidden=n<UNLOCK.weekBtn&&save.werelden<2;
   $('tabbar').hidden=n<UNLOCK.toShop;
   if(nieuw){store();const el=$(nieuw);el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),4000);tune([523,659,784,1046])}$('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const d=daily();$('daily').hidden=d.klaar;$('daily').textContent='Dagbeloning: dag '+d.dag+' van 7';}$('startHi').hidden=save.werelden<2;
-  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v10.2 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
+  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v11.0 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
 $('verBtn').onclick=()=>{save.versie=pro()?'gratis':'betaald';store();showMenu()};
 function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Stil':save.sfeerUit?'Effecten':'Alles aan'}
 $('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute()};
@@ -1815,7 +1815,11 @@ document.fonts&&document.fonts.ready.then(()=>{if(!$('shop').hidden)renderShop()
 
 </script>
 <script>
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+/* In de echte app zijn alle bestanden al meegeleverd: geen service worker nodig.
+   Een oude service worker zou na een update nog de oude versie kunnen tonen,
+   dus die ruimen we daar netjes op. In de browser blijft hij wel aan (offline spelen). */
+if(window.Capacitor){if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}}
+else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
