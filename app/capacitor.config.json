@@ -1,0 +1,12 @@
+{
+  "appId": "com.skinrem32.boink",
+  "appName": "BOINK!",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#1b1340",
+    "allowMixedContent": false
+  }
+}

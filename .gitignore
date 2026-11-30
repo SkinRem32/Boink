@@ -1,0 +1,6 @@
+node_modules/
+app/www/
+app/android/
+app/ios/
+.DS_Store
+*.log

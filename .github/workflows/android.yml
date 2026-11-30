@@ -1,0 +1,77 @@
+name: Android-app bouwen
+
+# Draait automatisch bij elke wijziging op main, en je kunt hem ook zelf starten
+# via het tabblad "Actions" -> "Android-app bouwen" -> "Run workflow".
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Node installeren
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java installeren
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Spel klaarzetten voor de app
+        run: |
+          mkdir -p app/www
+          cp index.html manifest.webmanifest sw.js app/www/
+          cp icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png app/www/
+
+      - name: Capacitor installeren
+        working-directory: app
+        run: npm install
+
+      - name: Android-project maken
+        working-directory: app
+        run: npx cap add android
+
+      - name: App-icoon en laadscherm maken
+        working-directory: app
+        continue-on-error: true
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#1b1340' --splashBackgroundColor '#1b1340'
+
+      - name: Spel in het project zetten
+        working-directory: app
+        run: npx cap sync android
+
+      - name: APK bouwen (om te testen op je telefoon)
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: AAB bouwen (voor de Play Store)
+        working-directory: app/android
+        continue-on-error: true
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: APK klaarzetten om te downloaden
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOINK-app-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: AAB klaarzetten om te downloaden
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: BOINK-app-aab-ongetekend
+          path: app/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
