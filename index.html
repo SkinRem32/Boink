@@ -644,6 +644,7 @@ const pro=()=>save.versie==='betaald';
 const skin=()=>{const s=SKINS.find(s=>s.id===save.skin)||SKINS[0];return s.pro&&!pro()?SKINS[0]:s};
 const mAt=y=>(START_Y-y)/10,yAt=m=>START_Y-m*10;
 const today=()=>new Date().toISOString().slice(0,10);
+const datumDelen=()=>{const t=today();return{jaar:+t.slice(0,4),maand:+t.slice(5,7),dag:+t.slice(8,10)}};
 const addCoins=n=>{const v=Math.ceil(n*(pro()?2:1)*(fever>0?2:1)*(starsOf(skin().id)>=3?1.1:1));save.coins+=v;coinsRun+=v;return v};
 
 /* ---- fases (oneindig) ---- */
@@ -707,7 +708,7 @@ function toren(){
   if(!save.toren||save.toren.dag!==today())save.toren={dag:today(),pog:0,best:0};
   return save.toren;
 }
-function torenDatum(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()}
+function torenDatum(){const u=datumDelen();return String(u.dag).padStart(2,'0')+'-'+String(u.maand).padStart(2,'0')+'-'+u.jaar}
 function torenDeelTekst(){const t=toren(),en=lang==='en';
   return en?'BOINK! Daily Tower '+torenDatum()+': '+t.best+' m in '+t.pog+'/'+TOREN_POG+' tries. Can you beat that? https://skinrem32.github.io/Boink/'
           :'BOINK! Toren van '+torenDatum()+': '+t.best+' m in '+t.pog+'/'+TOREN_POG+' pogingen. Haal jij hoger? https://skinrem32.github.io/Boink/'}
@@ -1261,7 +1262,9 @@ function renderMissions(){
 function updDot(){$('misDot').hidden=!missions().some(m=>m.klaar&&!m.op)}
 function monthKey(){return new Date().toISOString().slice(0,7)}
 function monthBest(){return save.maand&&save.maand.k===monthKey()?save.maand.best:0}
-function monthName(){if(lang==='en')return['January','February','March','April','May','June','July','August','September','October','November','December'][new Date().getMonth()];return['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][new Date().getMonth()]}
+function monthName(){const i=datumDelen().maand-1;
+  if(lang==='en')return['January','February','March','April','May','June','July','August','September','October','November','December'][i];
+  return['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][i]}
 function renderMonth(){
   $('monthBox').innerHTML=`<p class="line">Klassement van ${monthName()}</p>
   <div class="scorebox" style="grid-template-columns:1fr"><div class="nums"><small>Jouw beste hoogte deze maand</small><b>${monthBest()}</b><b style="font-size:22px"> m</b></div></div>
@@ -1834,7 +1837,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.1 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.1';
+  $('verBtn').textContent=TESTMODUS?'v13.2 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.2';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
