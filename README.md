@@ -17,7 +17,8 @@ Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 levels, eindbazen 
 | `app/` | De instellingen om er een echte Android-app van te maken. |
 | `app/VERSION` | Het versienummer van de app. |
 | `app/patch-android.js` | Zet de app rechtop, schermvullend en met het juiste versienummer. |
-| `.github/workflows/android.yml` | GitHub bouwt hiermee automatisch de app. |
+| `.github/workflows/android.yml` | GitHub bouwt hiermee automatisch de Android-app. |
+| `.github/workflows/ios.yml` | GitHub bouwt hiermee de iPhone-app op een Mac. |
 
 ## Hoe zet ik het spel online?
 
@@ -47,6 +48,34 @@ Alle versies staan onder het tabblad **Releases**.
 **Op de pc?** Android-apps draaien niet op Windows. Open daar
 https://skinrem32.github.io/Boink/ en kies in Chrome of Edge *Installeren*
 (het icoontje in de adresbalk). Dan staat BOINK! als los programma op je pc.
+
+## En op de iPhone?
+
+**Nu al, gratis:** open https://skinrem32.github.io/Boink/ in **Safari** op de iPhone,
+tik op het deel-icoontje en kies **Zet op beginscherm**. Je krijgt een echt icoon,
+schermvullend beeld en je kunt offline spelen. Dit werkt vandaag nog, voor iedereen.
+
+**Een echte app in de App Store** kan ook, maar Apple werkt anders dan Google:
+
+| | Android | iPhone |
+|---|---|---|
+| Kosten | 25 dollar, eenmalig | 99 dollar **per jaar** |
+| Zomaar een bestand doorsturen | ja (de APK) | nee, dat staat Apple niet toe |
+| Testen met vrienden | link doorsturen | via TestFlight, tot 10.000 testers |
+
+De bouwstraat voor iOS staat al klaar: `.github/workflows/ios.yml` bouwt de
+iPhone-app op een Mac bij GitHub. Zolang er geen Apple-account is wordt de app
+niet ondertekend, dus die bouw is alleen een controle dat alles klopt.
+
+Zodra er een Apple Developer-account is, zetten we deze secrets erbij en
+gaat het naar TestFlight en de App Store:
+
+| Secret | Wat erin komt |
+|---|---|
+| `APPLE_CERT_B64` | je ondertekencertificaat (.p12), als base64 |
+| `APPLE_CERT_PASS` | het wachtwoord van dat certificaat |
+| `APPLE_PROFILE_B64` | het provisioning profile, als base64 |
+| `APPSTORE_KEY_ID` / `APPSTORE_ISSUER_ID` / `APPSTORE_KEY_B64` | de App Store Connect-sleutel om te uploaden |
 
 ## Over de ondertekensleutel
 

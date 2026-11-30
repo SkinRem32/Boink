@@ -2,8 +2,16 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>BOINK!</title>
+<!-- iPhone/iPad: "Zet op beginscherm" wordt hiermee een echte app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BOINK!">
+<meta name="theme-color" content="#1b1340">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +197,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 </style>
 </head>
 <body>
+<div id="satP" style="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);pointer-events:none;visibility:hidden"></div>
+<div id="sabP" style="position:fixed;bottom:0;left:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden"></div>
 <div class="app">
   <canvas id="cv" aria-label="Speelveld"></canvas>
   <button id="pauseBtn" aria-label="Pauze" hidden><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fffaf0"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fffaf0"/></svg></button>
@@ -758,6 +768,7 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---- staat ---- */
 let state='menu',p,plats,coins,mons,items,parts,txt,camY,topY,height,coinsRun=0,shake=0,flash=0,time=0,banner=null,deadT=0,revived=false,passedR,segNr,keyDir=0;
+let safeT=0,safeB=0;
 let stil=0,stilWarn=0,grondWeg=false,nets=0,netT=0,bonusT=0,starTrail=[],friendBeat=false;
 let hitStop=0,bullets=[],gunT=0,coinStreak=0,lastCoin=0,fever=0,playStart=0,lastMile=0,trail=[];
 let boss=null,hold=null,bossDone,bombs,bolts,meteors,boltT,meteorT,rain,skyFlash=0,games=0;
@@ -1512,6 +1523,7 @@ function draw(){
   for(const t of txt){const k=clamp((t.t0-t.t)/.15,0,1),s=1.5-.5*k;ctx.globalAlpha=clamp(t.t*2,0,1);ctx.save();ctx.translate(clamp(t.x,80,W-80),t.y-camY);ctx.scale(s,s);outlined(t.s,0,0,t.big?21:15,t.col||'#ffc531');ctx.restore()}
   ctx.globalAlpha=1;
   if(state==='play'||state==='ready'){
+    ctx.save();ctx.translate(0,safeT);
     // hoogte (klein, bovenin)
     const hs=String(Math.floor(height));ctx.textAlign='center';ctx.font='40px "Lilita One",sans-serif';const hw=ctx.measureText(hs).width;
     ctx.globalAlpha=.92;outlined(hs,W/2-7,48,40,'#fffaf0',6);outlined('m',W/2-7+hw/2+11,48,17,'#fffaf0',4);
@@ -1531,8 +1543,9 @@ function draw(){
     if(pw){ctx.textAlign='center';ctx.fillStyle='#1b134050';ctx.beginPath();ctx.roundRect(W/2-45,84,90,5,2.5);ctx.fill();
       ctx.fillStyle='#ffc531';ctx.beginPath();ctx.roundRect(W/2-45,84,90*clamp(pw.t,0,1),5,2.5);ctx.fill();
       ctx.font='900 9px Nunito,sans-serif';ctx.fillStyle='#fffaf0';ctx.fillText(pw.n,W/2,99)}
+    ctx.restore();
     // eindbaas-balk
-    if(boss&&boss.active&&!boss.dead){const bw2=W-140,bx2=70,by2=H-40;ctx.fillStyle='#1b134070';ctx.beginPath();ctx.roundRect(bx2-4,by2-14,bw2+8,24,12);ctx.fill();
+    if(boss&&boss.active&&!boss.dead){const bw2=W-140,bx2=70,by2=H-40-safeB;ctx.fillStyle='#1b134070';ctx.beginPath();ctx.roundRect(bx2-4,by2-14,bw2+8,24,12);ctx.fill();
       const hg=ctx.createLinearGradient(bx2,0,bx2+bw2,0);hg.addColorStop(0,'#ff4d6d');hg.addColorStop(1,'#ffc531');ctx.fillStyle='#ffffff25';ctx.beginPath();ctx.roundRect(bx2,by2+1,bw2,6,3);ctx.fill();
       ctx.fillStyle=hg;ctx.beginPath();ctx.roundRect(bx2,by2+1,bw2*boss.hp/boss.max,6,3);ctx.fill();
       ctx.textAlign='center';ctx.font='900 9.5px Nunito,sans-serif';ctx.fillStyle='#fffaf0';ctx.fillText(boss.def.naam.toUpperCase(),W/2,by2-3)}
@@ -1788,6 +1801,9 @@ function resize(){
   const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);sc=cv.width/W;
   H=clamp(W*r.height/Math.max(1,r.width),560,920);
+  /* iPhone met notch / Dynamic Island: schuif het HUD onder de inkeping uit */
+  const f=W/Math.max(1,r.width),hoog=e=>e&&typeof e.offsetHeight==='number'?e.offsetHeight:0;
+  safeT=Math.min(60,hoog($('satP'))*f);safeB=Math.min(60,hoog($('sabP'))*f);
 }
 const ro=new ResizeObserver(resize);ro.observe(cv);
 let last=performance.now(),acc=0;const STEP=1/120;

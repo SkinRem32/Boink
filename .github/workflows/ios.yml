@@ -1,0 +1,114 @@
+name: iPhone-app bouwen
+
+# Bouwt de iOS-app op een Mac bij GitHub.
+# Zonder Apple-ontwikkelaarsaccount kan de app nog niet ondertekend worden,
+# dus hij is nog niet direct op een iPhone te zetten. Deze bouw bewijst wel
+# dat de app goed in elkaar zit en klaar is voor TestFlight en de App Store,
+# zodra het Apple-account er is.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Node installeren
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Versienummer bepalen
+        id: ver
+        run: |
+          VERSIE=$(cat app/VERSION | tr -d '[:space:]')
+          echo "versie=$VERSIE" >> $GITHUB_OUTPUT
+          echo "build=${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Spel klaarzetten voor de app
+        run: |
+          mkdir -p app/www
+          cp index.html manifest.webmanifest sw.js app/www/
+          cp icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png app/www/
+
+      - name: Capacitor installeren
+        working-directory: app
+        run: npm install
+
+      - name: iOS-project maken
+        working-directory: app
+        run: npx cap add ios
+
+      - name: App-icoon en laadscherm maken
+        working-directory: app
+        continue-on-error: true
+        run: npx capacitor-assets generate --ios --iconBackgroundColor '#1b1340' --splashBackgroundColor '#1b1340'
+
+      - name: App afmaken (rechtop, schermvullend)
+        working-directory: app
+        run: |
+          PLIST=ios/App/App/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          # alleen rechtop, op iPhone en iPad
+          for K in UISupportedInterfaceOrientations "UISupportedInterfaceOrientations~ipad"; do
+            $PB -c "Delete :$K" "$PLIST" 2>/dev/null || true
+            $PB -c "Add :$K array" "$PLIST"
+            $PB -c "Add :$K:0 string UIInterfaceOrientationPortrait" "$PLIST"
+          done
+          # statusbalk weg, spel vult het scherm
+          $PB -c "Add :UIStatusBarHidden bool true" "$PLIST" 2>/dev/null || $PB -c "Set :UIStatusBarHidden true" "$PLIST"
+          $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PLIST" 2>/dev/null || true
+          $PB -c "Add :UIRequiresFullScreen bool true" "$PLIST" 2>/dev/null || true
+          echo "--- Info.plist ---"
+          $PB -c "Print" "$PLIST" | head -40
+
+      - name: Spel in het project zetten
+        working-directory: app
+        run: npx cap sync ios
+
+      - name: iOS-app bouwen (nog zonder ondertekening)
+        working-directory: app/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            MARKETING_VERSION=${{ steps.ver.outputs.versie }} \
+            CURRENT_PROJECT_VERSION=${{ steps.ver.outputs.build }} \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tail -40
+
+      - name: App inpakken
+        working-directory: app/ios/App
+        run: |
+          APP=build/Build/Products/Release-iphoneos/App.app
+          ls -la "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry BOINK-ios-ongetekend.ipa Payload
+          ls -la BOINK-ios-ongetekend.ipa
+          echo "--- controle: zit het spel erin? ---"
+          unzip -l BOINK-ios-ongetekend.ipa | grep -c "public/index.html"
+          echo "--- versie in de app ---"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :UISupportedInterfaceOrientations" "$APP/Info.plist"
+
+      - name: Resultaat bewaren
+        uses: actions/upload-artifact@v4
+        with:
+          name: BOINK-ios-ongetekend
+          path: app/ios/App/BOINK-ios-ongetekend.ipa
+          if-no-files-found: error

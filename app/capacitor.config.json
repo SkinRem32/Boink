@@ -8,5 +8,10 @@
   "android": {
     "backgroundColor": "#1b1340",
     "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#1b1340",
+    "contentInset": "never",
+    "scrollEnabled": false
   }
 }

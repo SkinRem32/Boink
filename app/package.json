@@ -2,10 +2,11 @@
   "name": "boink-app",
   "version": "1.0.0",
   "private": true,
-  "description": "BOINK! als Android-app",
+  "description": "BOINK! als Android- en iOS-app",
   "dependencies": {
     "@capacitor/android": "^6.2.0",
-    "@capacitor/core": "^6.2.0"
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
