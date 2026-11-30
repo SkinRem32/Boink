@@ -160,7 +160,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
 .icons{gap:6px;width:100%;max-width:360px}.icons .ib{min-width:0;flex:1 1 0;font-size:11.5px}.icons .ib span{width:52px;height:52px;border-radius:17px}.icons .ib svg{width:25px;height:25px}
 
-.menu2{display:grid;grid-template-rows:auto auto auto 1fr auto;justify-content:stretch;align-items:stretch;padding:0;gap:0;text-align:center}
+.menu2{display:grid;grid-template-rows:auto auto auto 1fr auto auto;justify-content:stretch;align-items:stretch;padding:0;gap:0;text-align:center}
 .menu2 .logo{font-size:clamp(42px,13vw,62px);margin:4px 0 0;text-shadow:0 4px 0 var(--co),0 8px 0 var(--co2),0 14px 22px #1b134070}
 .menu2 .logo small{font-size:.26em;letter-spacing:2px;margin-top:6px}
 .topbar{display:flex;gap:5px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
@@ -191,9 +191,25 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .tb em{font-style:normal;color:#fffaf0}
 #toShop{color:#ffc531}#toDoel{color:#5ff0b0}#toRank{color:#ff7a95}
 .links[hidden]{display:none}
+.doelgroep{display:grid;gap:8px;width:100%}
+.doelgroep[hidden]{display:none}
+.vandaag{width:min(90%,330px);margin:6px auto 8px;background:#1b1340d4;border:1.5px solid #ffffff3a;border-radius:18px;padding:10px 13px 12px;box-shadow:0 6px 18px #0b0a2055;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;cursor:pointer;color:#fffaf0}
+.vandaag:active{transform:scale(.985)}
+.vkop{display:flex;justify-content:space-between;align-items:center;font:900 10.5px Nunito,sans-serif;letter-spacing:.9px;opacity:.9;margin-bottom:8px}
+.vkop b:last-child{color:#ffc531}
+.vkop b:last-child::after{content:' \203a';opacity:.75;font-size:14px}
+.vmis{display:grid;gap:7px}
+.vrij{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}
+.vrij b{grid-column:1;font:900 11.5px Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrij em{grid-column:2;font-style:normal;font:900 10px Nunito,sans-serif;opacity:.7}
+.vbar{grid-column:1/3;height:5px;border-radius:3px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff14;overflow:hidden}
+.vbar i{display:block;height:100%;min-width:0;border-radius:3px;background:linear-gradient(90deg,#3ddc97,#ffc531);transition:width .3s}
+.vrij.klaar b{opacity:.55}
+.vrij.klaar em{color:#5ff0b0;opacity:1}
 .fresh{animation:fresh 1s ease-in-out 4}
 @keyframes fresh{0%,100%{filter:none}50%{filter:brightness(1.7) drop-shadow(0 0 10px #ffe14f)}}
-@media(max-height:680px){.menu2 .logo{font-size:36px}.menu2 .logo small{display:none}.hero canvas{width:118px;height:118px}.heroSub{display:none}.bottom{gap:5px}.bottom .btn{min-height:54px}}
+@media(max-height:680px){.menu2 .logo{font-size:36px}.menu2 .logo small{display:none}.hero canvas{width:100px;height:100px}.heroSub{display:none}.heroName{font-size:17px}.bottom{gap:5px}.bottom .btn{min-height:54px}.vandaag{padding:7px 10px 8px;margin-top:3px}.vmis{gap:5px}}
+@media(max-height:600px){.vandaag .vrij:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -218,10 +234,14 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <span class="heroName" id="heroName">Boink</span>
       <span class="heroSub">Tik om te wisselen</span>
     </button>
+    <div class="vandaag" id="vandaag">
+      <div class="vkop"><b>VANDAAG</b><b id="vTel"></b></div>
+      <div class="vmis" id="vMis"></div>
+    </div>
     <div class="bottom">
-      <button class="btn m" id="torenBtn" hidden>Dagelijkse Toren</button>
+      <button class="btn m" id="torenBtn">Dagelijkse Toren</button>
       <button class="btn" id="play">SPELEN</button>
-      <div class="links" id="links"><button class="chipb" id="startHi" hidden>Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button></div>
+      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button></div>
       <button class="link" id="verBtn">Testversie</button>
       <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toDoel"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Doelen</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
     </div>
@@ -286,18 +306,24 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   <div class="ov dim" id="doelP" hidden>
     <div class="panel"><h2 id="doelT">Doelen</h2>
       <div class="tabs"><button class="tab on" data-dt="mis">Missies</button><button class="tab" data-dt="bek">Bekers</button><button class="tab" data-dt="pas">Pas</button></div>
-      <div id="doelBox" style="width:100%"></div>
+      <div id="doelBox" style="width:100%">
+        <div id="doelMis" class="doelgroep">
+          <p class="note" id="misIntro">Elke dag 3 nieuwe missies. Haal ze en pak je munten!</p>
+          <div id="misList" style="width:100%;display:grid;gap:8px"></div>
+        </div>
+        <div id="doelBek" class="doelgroep" hidden>
+          <p class="line" id="bekCount"></p>
+          <div id="bekList" style="width:100%;display:grid;gap:8px"></div>
+        </div>
+        <div id="doelPas" class="doelgroep" hidden>
+          <p class="line" id="pasInfo"></p>
+          <div class="bar" id="pasBarWrap" style="width:100%;height:10px"><i id="pasBar"></i></div>
+          <div class="pashead" id="pasHead"><span>Trede</span><span>Gratis</span><span>PRO</span></div>
+          <div id="pasList" class="paslist"></div>
+          <p class="note" id="pasNote">Verdien XP door te klimmen (1 XP per 10 m), eindbazen (+40) en missies (+60). Elke maand een nieuwe pas!</p>
+        </div>
+      </div>
       <button class="btn" id="doelBack">TERUG</button></div>
-  </div>
-
-  <div class="ov dim" id="bekP" hidden>
-    <div class="panel"><p class="line" id="bekCount"></p><div id="bekList" style="width:100%;display:grid;gap:8px"></div><button class="btn" id="bekBack">TERUG</button></div>
-  </div>
-
-  <div class="ov dim" id="pasP" hidden>
-    <div class="panel"><p class="line" id="pasInfo"></p><div class="bar" id="pasBarWrap" style="width:100%;height:10px"><i id="pasBar"></i></div>
-      <div class="pashead" id="pasHead"><span>Trede</span><span>Gratis</span><span>PRO</span></div><div id="pasList" class="paslist"></div>
-      <p class="note" id="pasNote">Verdien XP door te klimmen (1 XP per 10 m), eindbazen (+40) en missies (+60). Elke maand een nieuwe pas!</p><button class="btn" id="pasBack">TERUG</button></div>
   </div>
 
   <div class="ov dim" id="torenP" hidden>
@@ -317,10 +343,6 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
   <div class="ov dim" id="startP" hidden>
     <div class="panel"><h2>Start hoger</h2><p class="note">Begin direct op een level dat je al gehaald hebt. Je record telt gewoon mee!</p><div class="grid" id="startList"></div><p class="note" id="stMsg" style="color:#ff8a9a"></p><button class="btn" id="startBack">TERUG</button></div>
-  </div>
-
-  <div class="ov dim" id="missions" hidden>
-    <div class="panel"><p class="note" id="misIntro">Elke dag 3 nieuwe missies. Haal ze en pak je munten!</p><div id="misList" style="width:100%;display:grid;gap:8px"></div><button class="btn" id="misBack">TERUG</button></div>
   </div>
 
   <div class="ov dim" id="rank" hidden>
@@ -539,7 +561,8 @@ const EN={
   '50 monsters kapotschieten':'Shoot 50 monsters','10 schatkisten openen':'Open 10 treasure chests','De Ruimte halen':'Reach Space','Het Zwarte Gat halen':'Reach the Black Hole',
   'Randje-landingen':'Edge landings','Randje-reeks van ':'Edge streak of ',' m zonder power-ups':' m without power-ups',
   'Monsters pletten':'Stomp monsters','Eindbazen verslaan':'Defeat bosses','Eindbazen zonder klap':'Bosses without a hit','Monsters kapotschieten':'Shoot monsters','Schatkisten openen':'Open treasure chests',
-  'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Beste spelers van vandaag':'Best players today',' \u00b7 Toren ':' \u00b7 Tower ','Pogingen over':'Tries left','Jouw beste vandaag':'Your best today','DELEN':'SHARE','GEKOPIEERD!':'COPIED!',
+  'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Beste spelers van vandaag':'Best players today','VANDAAG':'TODAY',
+  'Je hebt nog \u00e9\u00e9n level ontdekt. Kom hoger in het spel, dan kun je hier later direct op een hoger level beginnen.':'You have discovered one level so far. Climb higher in the game and you can start on a higher level from here.',' \u00b7 Toren ':' \u00b7 Tower ','Pogingen over':'Tries left','Jouw beste vandaag':'Your best today','DELEN':'SHARE','GEKOPIEERD!':'COPIED!',
   'beloning klaar!':'reward ready!','gespeeld':'played',
   'Iedereen op de wereld speelt vandaag precies dezelfde toren. Je hebt drie pogingen. Je beste telt.':'Everyone in the world plays the exact same tower today. You get three tries. Your best one counts.',
   'Je drie pogingen zitten erop. Morgen staat er een nieuwe toren klaar.':'That was your three tries. A new tower is ready tomorrow.',
@@ -691,6 +714,7 @@ function renderTorenLijst(){
 const startPrijs=L=>Math.round(L*150*(pro()?.5:1));
 function renderStart(){
   const max=Math.min(save.werelden,FASEN.length);
+  $('stMsg').textContent=max<2?'Je hebt nog één level ontdekt. Kom hoger in het spel, dan kun je hier later direct op een hoger level beginnen.':'';
   $('startList').innerHTML=Array.from({length:max},(_,i)=>i+1).map(L=>{const f=FASEN[L-1],pr=L===1?0:startPrijs(L);
     return `<button class="item lvl" data-lvl="${L}"><b>Level ${L}</b><span>${f.naam}</span><span class="pr">${pr?'<i class="coin"></i>'+pr:'Gratis'}</span></button>`}).join('');
 }
@@ -1726,7 +1750,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['menu','dead','shop','rank','paused','ad','missions','torenP','startP','chalP','codeP','weekP','bekP','pasP','doelP'];
+const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();readyY=START_Y;startLvl=typeof L==='number'?L:1;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -1736,17 +1760,21 @@ $('pauseBtn').onclick=pause;
 $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
 $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-const UNLOCK={torenBtn:1,toShop:1,toDoel:3,toRank:5,weekBtn:6,codeBtn:6};
 function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
-  const n=save.tries||0;save.gezien=save.gezien||[];let nieuw=null;
-  for(const id in UNLOCK){const open=n>=UNLOCK[id];$(id).hidden=!open;
-    if(open&&!save.gezien.includes(id)){save.gezien.push(id);nieuw=id}}
-  $('links').hidden=n<UNLOCK.weekBtn&&save.werelden<2;
-  $('tabbar').hidden=n<UNLOCK.toShop;
-  if(nieuw){store();const el=$(nieuw);el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),4000);tune([523,659,784,1046])}$('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
-    $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}$('startHi').hidden=save.werelden<2;
-  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v12.0 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
+  $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
+    $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
+  renderVandaag();
+  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v12.1 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
 $('verBtn').onclick=()=>{save.versie=pro()?'gratis':'betaald';store();showMenu()};
+/* De kaart 'Vandaag' op het menu: je ziet je drie missies meteen,
+   zonder ergens op te hoeven klikken. */
+function renderVandaag(){
+  const ms=missions(),klaar=ms.filter(m=>m.klaar).length;
+  $('vTel').textContent=klaar+' / '+ms.length;
+  $('vMis').innerHTML=ms.map(m=>{const pr=Math.min(100,Math.round(m.prog/m.doel*100));
+    return `<div class="vrij${m.klaar?' klaar':''}"><b>${m.tekst}</b><em>${m.klaar?(m.op?'&#10003;':'OPHALEN'):Math.floor(m.prog)+' / '+m.doel}</em><div class="vbar"><i style="width:${pr}%"></i></div></div>`}).join('');
+}
+$('vandaag').onclick=()=>{audioOn();openDoel('mis')};
 function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Stil':save.sfeerUit?'Effecten':'Alles aan'}
 $('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute()};
 
@@ -1827,14 +1855,15 @@ $('weekBtn').onclick=()=>{renderWeek();show('weekP')};$('weekBack').onclick=show
 $('weekGo').onclick=()=>start(1,{mode:'week',seed:(weekNr()*7919)%1000000,mod:weekTwist()});
 let dtab='mis';const DTITEL={mis:'Missies',bek:'Bekers',pas:'Seizoenspas'};
 function renderDoel(){
-  const box=$('doelBox');$('doelT').textContent=DTITEL[dtab];
-  if(dtab==='mis'){renderMissions();box.innerHTML='';box.appendChild($('misIntro'));box.appendChild($('misList'))}
-  if(dtab==='bek'){renderTrophies();box.innerHTML='';box.appendChild($('bekCount'));box.appendChild($('bekList'))}
-  if(dtab==='pas'){renderPass();box.innerHTML='';for(const id of ['pasInfo','pasBarWrap','pasHead','pasList','pasNote'])box.appendChild($(id))}
+  $('doelT').textContent=DTITEL[dtab];
+  $('doelMis').hidden=dtab!=='mis';$('doelBek').hidden=dtab!=='bek';$('doelPas').hidden=dtab!=='pas';
+  if(dtab==='mis')renderMissions();
+  if(dtab==='bek')renderTrophies();
+  if(dtab==='pas')renderPass();
 }
-$('toDoel').onclick=()=>{renderDoel();show('doelP')};$('doelBack').onclick=showMenu;
+function openDoel(tab){if(tab)dtab=tab;document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x.dataset.dt===dtab));renderDoel();show('doelP')}
+$('toDoel').onclick=()=>openDoel();$('doelBack').onclick=showMenu;
 document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{dtab=b.dataset.dt;document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x===b));renderDoel()});
-for(const b of ['misBack','bekBack','pasBack'])$(b).onclick=()=>show('doelP');
 $('pasList').addEventListener('click',e=>{const g=e.target.closest('[data-pg]'),q=e.target.closest('[data-pp]'),P=pas(),t=pasTrede();
   if(g){const n=+g.dataset.pg;if(n>t||P.g.includes(n))return;P.g.push(n);save.coins+=PAS_GRATIS(n)}
   if(q){const n=+q.dataset.pp;if(n>t||P.p.includes(n)||!pro())return;P.p.push(n);const r=PAS_PRO(n);if(r.skin){if(!save.owned.includes(r.skin))save.owned.push(r.skin)}else save.coins+=r.munten}
