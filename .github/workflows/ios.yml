@@ -5,13 +5,10 @@ name: iPhone-app bouwen
 # dus hij is nog niet direct op een iPhone te zetten. Deze bouw bewijst wel
 # dat de app goed in elkaar zit en klaar is voor TestFlight en de App Store,
 # zodra het Apple-account er is.
+# Alleen handmatig starten: Actions -> "iPhone-app bouwen" -> "Run workflow".
+# De Macs bij GitHub staan vaak in de wachtrij en lieten de bouw soms vallen.
+# Zolang er geen Apple-account is hoeft dit ook niet bij elke wijziging.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'app/**'
-      - '.github/workflows/ios.yml'
   workflow_dispatch:
 
 jobs:

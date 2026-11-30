@@ -57,3 +57,25 @@ $$;
 grant execute on function public.submit_tower(text, text, integer, text) to anon, authenticated;
 
 -- Klaar. Het spel vult de lijst vanzelf zodra je dit hebt gedraaid.
+
+-- ============================================================
+--  Recht om vergeten te worden
+--  Hiermee kan een speler in het spel zelf zijn naam en score
+--  van de ranglijst halen. De knop staat onder Ranking.
+-- ============================================================
+
+create or replace function public.delete_score(p_device text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_device is null or length(p_device) < 8 then
+    raise exception 'ongeldige code';
+  end if;
+  delete from public.scores where device_id = p_device;
+end;
+$$;
+
+grant execute on function public.delete_score(text) to anon, authenticated;

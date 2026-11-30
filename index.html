@@ -350,13 +350,14 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <div class="tabs"><button class="tab on" data-rt="wereld">Wereld</button><button class="tab" data-rt="maand">Maand</button></div>
       <div id="liveBox" style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
         <p class="line" id="liveKop"></p>
-        <div class="naamrij" id="naamRij"><input id="liveNaam" class="codein naam" placeholder="Jouw naam" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn y" id="naamOk">DOE MEE</button></div>
+        <div class="naamrij" id="naamRij"><input id="liveNaam" class="codein naam" placeholder="Verzin een naam" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn y" id="naamOk">DOE MEE</button></div>
         <p class="note" id="liveJij"></p>
         <p class="note" id="liveFout" hidden style="color:#ff8a9a">Geen verbinding met de ranglijst. Probeer het later nog eens.</p>
         <ol class="rk" id="liveList"></ol>
       </div>
       <div id="monthBox" hidden style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
-      <button class="btn" id="rankBack">TERUG</button></div>
+      <button class="btn" id="rankBack">TERUG</button>
+      <button class="link" id="wisData" style="font-size:11.5px;opacity:.6">Mijn gegevens wissen</button></div>
   </div>
 </div>
 <script>
@@ -561,7 +562,9 @@ const EN={
   '50 monsters kapotschieten':'Shoot 50 monsters','10 schatkisten openen':'Open 10 treasure chests','De Ruimte halen':'Reach Space','Het Zwarte Gat halen':'Reach the Black Hole',
   'Randje-landingen':'Edge landings','Randje-reeks van ':'Edge streak of ',' m zonder power-ups':' m without power-ups',
   'Monsters pletten':'Stomp monsters','Eindbazen verslaan':'Defeat bosses','Eindbazen zonder klap':'Bosses without a hit','Monsters kapotschieten':'Shoot monsters','Schatkisten openen':'Open treasure chests',
-  'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Beste spelers van vandaag':'Best players today','VANDAAG':'TODAY',
+  'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Mijn gegevens wissen':'Delete my data','Zeker weten? Tik nog een keer. Dit kan niet terug.':'Are you sure? Tap once more. This cannot be undone.',
+  'Gewist. Het spel start opnieuw op.':'Deleted. The game will restart.','Bezig...':'Working...','Verzin een naam':'Pick a nickname',
+  'Verzin hierboven een naam om mee te doen. Gebruik niet je echte naam: iedereen kan de lijst zien.':'Pick a nickname above to join. Do not use your real name: everyone can see the list.','Beste spelers van vandaag':'Best players today','VANDAAG':'TODAY',
   'Je hebt nog \u00e9\u00e9n level ontdekt. Kom hoger in het spel, dan kun je hier later direct op een hoger level beginnen.':'You have discovered one level so far. Climb higher in the game and you can start on a higher level from here.',' \u00b7 Toren ':' \u00b7 Tower ','Pogingen over':'Tries left','Jouw beste vandaag':'Your best today','DELEN':'SHARE','GEKOPIEERD!':'COPIED!',
   'beloning klaar!':'reward ready!','gespeeld':'played',
   'Iedereen op de wereld speelt vandaag precies dezelfde toren. Je hebt drie pogingen. Je beste telt.':'Everyone in the world plays the exact same tower today. You get three tries. Your best one counts.',
@@ -869,6 +872,9 @@ const tune=ns=>ns.forEach((f,k)=>setTimeout(()=>snd(f,.16,'triangle',.07,f*1.02)
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---- staat ---- */
+/* Zet TESTMODUS op false voordat je het spel in de winkel zet.
+   Dan verdwijnt de knop om tussen gratis en betaald te wisselen. */
+const TESTMODUS=true;
 let state='menu',p,plats,coins,mons,items,parts,txt,camY,topY,height,coinsRun=0,shake=0,flash=0,time=0,banner=null,deadT=0,revived=false,passedR,segNr,keyDir=0;
 let safeT=0,safeB=0;
 let randReeks=0,randRun=0;  // randje-landen
@@ -1764,8 +1770,11 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
   $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
-  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v12.1 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
-$('verBtn').onclick=()=>{save.versie=pro()?'gratis':'betaald';store();showMenu()};
+  $('proBadge').hidden=!pro();updDot();
+  $('verBtn').textContent=TESTMODUS?'v12.2 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v12.2';
+  $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
+  setMute()}
+$('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
 /* De kaart 'Vandaag' op het menu: je ziet je drie missies meteen,
    zonder ergens op te hoeven klikken. */
 function renderVandaag(){
@@ -1821,6 +1830,18 @@ $('grid').addEventListener('click',e=>{
   if(ub){const u=UPGRADES.find(k=>k.id===ub.dataset.upg),l=lv(u.id);if(l>=u.max)return;if(!buy(upPrijs(u,l)))return;save.lv[u.id]=l+1}
   store();renderShop();
 });
+/* Recht om vergeten te worden: wist je naam en score van de ranglijst
+   en alles wat dit spel op je telefoon heeft opgeslagen. */
+let wisStap=0;
+$('wisData').onclick=async()=>{
+  if(wisStap===0){wisStap=1;$('wisData').textContent='Zeker weten? Tik nog een keer. Dit kan niet terug.';$('wisData').style.opacity='1';$('wisData').style.color='#ff8a9a';
+    setTimeout(()=>{if(wisStap===1){wisStap=0;$('wisData').textContent='Mijn gegevens wissen';$('wisData').style.opacity='.6';$('wisData').style.color=''}},6000);return}
+  $('wisData').textContent='Bezig...';
+  try{if(liveAan())await supaRPC('delete_score',{p_device:deviceId()})}catch(e){}
+  try{localStorage.removeItem('boink')}catch(e){}
+  $('wisData').textContent='Gewist. Het spel start opnieuw op.';
+  setTimeout(()=>location.reload(),1200);
+};
 $('toLive').onclick=()=>{rankFrom='dead';rtab='wereld';openRank()};
 let rankFrom='menu';
 $('shopBack').onclick=()=>shopFrom==='dead'?show('dead'):showMenu();
@@ -1942,7 +1963,7 @@ function renderLive(){
   $('naamRij').hidden=!!save.naam;
   $('liveJij').innerHTML=save.naam
     ? '<b>'+esc(save.naam)+'</b> &middot; '+(w?save.best:monthBest())+' m'
-    : 'Kies hierboven een naam om mee te doen.';
+    : 'Verzin hierboven een naam om mee te doen. Gebruik niet je echte naam: iedereen kan de lijst zien.';
   $('liveFout').hidden=!boards.fout;
 }
 async function openRank(){
