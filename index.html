@@ -327,6 +327,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 const VERSIE='gratis';
 const SPEL={
   zwaartekracht:1750, sprong:840, veer:1.7,
+  stilTijd:5,                                        // na zoveel seconden niet klimmen komt het beeld omhoog
+  stilSnelheid:150,                                  // hoe snel het beeld dan omhoog kruipt
   stuurStart:150, stuurMax:440, stuurVersnelling:400, remmen:9,
   dagCadeau:50,
   reclameElke:4                // gratis versie: reclame na elke 4 potjes (later echte reclame)
@@ -495,7 +497,7 @@ const EN={
   'EINDBAAS VERSLAGEN':'BOSS DEFEATED','EINDBAAS':'BOSS','GELUK GEHAD!':'LUCKY!','Baas ontweken':'Boss dodged','Spring op zijn hoofd!':'Jump on its head!','Op zijn hoofd!':'On its head!',
   'RAAK!':'HIT!','PLET! +':'SQUASH! +','MISSIE KLAAR!':'MISSION COMPLETE!','Schild kapot!':'Shield broken!','SCHILD!':'SHIELD!','RAKET!!!':'ROCKET!!!','RAKET':'ROCKET',
   'Daar gaan we weer!':'Here we go again!','DUBBELE MUNTEN + MAGNEET':'DOUBLE COINS + MAGNET','GOUDKOORTS!':'GOLD RUSH!','GOUDKOORTS x2':'GOLD RUSH x2','JOUW RECORD':'YOUR RECORD',
-  'Weekuitdaging':'Weekly challenge','Wereld':'World','Oefenen':'Practice','Jouw naam':'Your name','DOE MEE':'JOIN','Hoogste ooit, wereldwijd':'Highest ever, worldwide','Kies hierboven een naam om mee te doen.':'Pick a name above to join in.','Geen verbinding met de ranglijst. Probeer het later nog eens.':'No connection to the leaderboard. Try again later.','Nog geen scores. Wees de eerste!':'No scores yet. Be the first!','Laden...':'Loading...','Zet in de wereldranglijst':'Add to the world ranking','Kies een naam van minstens 2 letters.':'Pick a name of at least 2 letters.','Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.':'At the end of the month the prizes go to the best players.','Deze tegenstanders zijn verzonnen om tegen te oefenen.':'These rivals are made up so you have something to practise against.','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
+  'Weekuitdaging':'Weekly challenge','KLIMMEN!':'CLIMB!','Wereld':'World','Oefenen':'Practice','Jouw naam':'Your name','DOE MEE':'JOIN','Hoogste ooit, wereldwijd':'Highest ever, worldwide','Kies hierboven een naam om mee te doen.':'Pick a name above to join in.','Geen verbinding met de ranglijst. Probeer het later nog eens.':'No connection to the leaderboard. Try again later.','Nog geen scores. Wees de eerste!':'No scores yet. Be the first!','Laden...':'Loading...','Zet in de wereldranglijst':'Add to the world ranking','Kies een naam van minstens 2 letters.':'Pick a name of at least 2 letters.','Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.':'At the end of the month the prizes go to the best players.','Deze tegenstanders zijn verzonnen om tegen te oefenen.':'These rivals are made up so you have something to practise against.','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
   'Stuur deze code naar een vriend. Hij speelt precies hetzelfde parcours en moet jouw hoogte verslaan!':'Send this code to a friend. They play the exact same course and have to beat your height!',
   'Kopieer bericht':'Copy message','Deel scorekaart':'Share score card','Tip: houd het plaatje ingedrukt om het op te slaan.':'Tip: press and hold the picture to save it.',
   'Houd het plaatje ingedrukt om het op te slaan.':'Press and hold the picture to save it.','Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.':'Got a code from a friend? Enter it and play their course.',
@@ -756,7 +758,7 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---- staat ---- */
 let state='menu',p,plats,coins,mons,items,parts,txt,camY,topY,height,coinsRun=0,shake=0,flash=0,time=0,banner=null,deadT=0,revived=false,passedR,segNr,keyDir=0;
-let nets=0,netT=0,bonusT=0,starTrail=[],friendBeat=false;
+let stil=0,stilWarn=0,grondWeg=false,nets=0,netT=0,bonusT=0,starTrail=[],friendBeat=false;
 let hitStop=0,bullets=[],gunT=0,coinStreak=0,lastCoin=0,fever=0,playStart=0,lastMile=0,trail=[];
 let boss=null,hold=null,bossDone,bombs,bolts,meteors,boltT,meteorT,rain,skyFlash=0,games=0;
 const clouds=Array.from({length:9},(_,i)=>({x:rnd(-40,W),y:i*130+rnd(0,60),s:rnd(.6,1.3),z:rnd(.12,.3)}));
@@ -765,7 +767,7 @@ function reset(){
   p={x:W/2,y:START_Y-PH/2,vy:0,vx:0,sq:0,blink:2,gun:0,combo:0,par:0,schoen:0,helm:0,boost:1,jetMax:2.6,shield:lv('schild')?1:0,inv:0,jet:0,prop:0,look:0};
   plats=[{x:-20,y:START_Y,w:W+40,type:'grond'}];coins=[];mons=[];items=[];parts=[];txt=[];bombs=[];bolts=[];meteors=[];bullets=[];
   camY=START_Y-H*.72;topY=START_Y;height=0;coinsRun=0;banner=null;revived=false;passedR=[];segNr=1;
-  nets=lv('vangnet');netT=0;bonusT=0;starTrail=[];friendBeat=false;runT=0;ghostRec=[];ghostT=0;grand=mulberry(run.seed);
+  stil=0;stilWarn=0;grondWeg=false;nets=lv('vangnet');netT=0;bonusT=0;starTrail=[];friendBeat=false;runT=0;ghostRec=[];ghostT=0;grand=mulberry(run.seed);
   boss=null;hold=null;bossDone={};boltT=3;meteorT=2;skyFlash=0;fever=0;lastMile=0;trail=[];
   rain=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*900,v:rnd(700,1000)}));
   gen();
@@ -939,7 +941,17 @@ function update(dt){
   }
   // camera, hoogte, fases
   const tgt=p.y-H*.42;if(tgt<camY)camY+=(tgt-camY)*Math.min(1,dt*14);
-  height=Math.max(height,mAt(p.y+PH/2));
+  const hNu=mAt(p.y+PH/2);
+  if(hNu>height+.3){height=hNu;stil=0}else stil+=dt;
+  const baasBezig=(boss&&boss.active&&!boss.dead)||p.par>0||bonusT>0;
+  if(stil>SPEL.stilTijd&&!baasBezig&&state==='play'){
+    camY-=Math.min(SPEL.stilSnelheid,30+(stil-SPEL.stilTijd)*45)*dt;
+    stilWarn=Math.min(1,stilWarn+dt*2);
+  }else stilWarn=Math.max(0,stilWarn-dt*3);
+  height=Math.max(height,hNu);
+  if(!grondWeg&&height>14){grondWeg=true;
+    for(const q of plats)if(q.type==='grond'){for(let k=0;k<26;k++)parts.push({x:rnd(0,W),y:q.y+rnd(0,14),vx:rnd(-70,70),vy:rnd(-40,120),t:.8,t0:.8,c:k%2?'#8ee08a':'#5bb85a',s:rnd(4,9)})}
+    plats=plats.filter(q=>q.type!=='grond')}
   if(run.mode==='vriend'&&!friendBeat&&height>=run.doel){friendBeat=true;banner={t:2.6,k:'UITDAGING GEHAALD',s:'Vriend verslagen!'};tune([523,659,784,1046,1318]);buzz([60,40,100])}
   if(run.mode==='week'&&!run.weekHit&&height>=WEEK_DOEL){run.weekHit=true;banner={t:2.4,k:'WEEKDOEL GEHAALD',s:WEEK_DOEL+' m!'};tune([659,784,988,1318])}
   fever=Math.max(0,fever-dt);
@@ -1545,6 +1557,12 @@ function draw(){
     ctx.fillStyle=bg;ctx.strokeStyle='#ffffff60';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-tw/2,-26,tw,52,16);ctx.fill();ctx.stroke();
     ctx.font='900 10.5px Nunito,sans-serif';ctx.fillStyle='#ffe3e8';ctx.fillText(banner.k,0,-9);outlined(banner.s,0,17,24,'#ffc531',5);ctx.restore();ctx.globalAlpha=1}
   if(state==='play'&&p.y-camY>H*.82&&p.vy>0){ctx.fillStyle='rgba(255,60,90,'+(.15+Math.sin(time*16)*.08)+')';ctx.fillRect(-20,H*.85,W+40,H*.2)}
+  if(stilWarn>0&&state==='play'){const a=stilWarn*(.75+Math.sin(time*9)*.25);ctx.globalAlpha=a;ctx.textAlign='center';
+    ctx.fillStyle='rgba(27,19,64,.72)';ctx.beginPath();ctx.roundRect(W/2-92,H*.5-30,184,52,16);ctx.fill();
+    outlined('KLIMMEN!',W/2,H*.5+6,32,'#ff6b85',7);
+    ctx.fillStyle='#ff6b85';for(let k=0;k<3;k++){const yy=H*.5-46-k*13+Math.sin(time*7-k)*3;ctx.globalAlpha=a*(1-k*.25);
+      ctx.beginPath();ctx.moveTo(W/2,yy-10);ctx.lineTo(W/2+12,yy+2);ctx.lineTo(W/2-12,yy+2);ctx.closePath();ctx.fill()}
+    ctx.globalAlpha=1}
   const vg=ctx.createRadialGradient(W/2,H*.45,H*.32,W/2,H*.5,H*.78);
   vg.addColorStop(0,'rgba(27,19,64,0)');vg.addColorStop(1,'rgba(27,19,64,.3)');ctx.fillStyle=vg;ctx.fillRect(-20,-20,W+40,H+40);
   if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*2+')';ctx.fillRect(-20,-20,W+40,H+40)}
