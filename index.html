@@ -1610,7 +1610,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
   $('links').hidden=n<UNLOCK.weekBtn&&save.werelden<2;
   $('tabbar').hidden=n<UNLOCK.toShop;
   if(nieuw){store();const el=$(nieuw);el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),4000);tune([523,659,784,1046])}$('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const d=daily();$('daily').hidden=d.klaar;$('daily').textContent='Dagbeloning: dag '+d.dag+' van 7';}$('startHi').hidden=save.werelden<2;
-  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v10 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
+  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v10.2 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
 $('verBtn').onclick=()=>{save.versie=pro()?'gratis':'betaald';store();showMenu()};
 function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Stil':save.sfeerUit?'Effecten':'Alles aan'}
 $('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute()};
@@ -1795,6 +1795,20 @@ function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;musicTick();if(!$(
 setLang(save.taal||((navigator.language||'nl').toLowerCase().startsWith('nl')?'nl':'en'));
 new MutationObserver(ms=>{if(i18nBusy||lang!=='en')return;for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(a.nodeValue.trim())trNode(a)}else if(a.nodeType===1)trAll(a)}}).observe(document.querySelector('.app'),{childList:true,subtree:true});
 $('langBtn').onclick=()=>{save.taal=lang==='nl'?'en':'nl';store();setLang(save.taal);showMenu()};
+/* Terugknop van de telefoon: naar pauze of menu, niet meteen de app uit */
+const inApp=(typeof window!=='undefined'&&!!window.Capacitor)||(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches);
+if(inApp){let reserve=0;
+  const duw=()=>{try{history.pushState({b:1},'');reserve++}catch(e){}};
+  const show0=show;
+  show=function(id){show0(id);if(id!=='menu'&&reserve<1)duw()};
+  addEventListener('popstate',()=>{
+    reserve=Math.max(0,reserve-1);
+    if(state==='play'){pause();return}
+    if(state==='ready'||state==='paused'||state==='dead'||state==='ad'){showMenu();return}
+    const open=OVS.find(o=>o!=='menu'&&!$(o).hidden);
+    if(open)showMenu();
+    /* in het menu: nog een keer terug sluit de app */
+  });}
 resize();showMenu();requestAnimationFrame(loop);
 document.fonts&&document.fonts.ready.then(()=>{if(!$('shop').hidden)renderShop()});
 }

@@ -2,7 +2,7 @@
 
 Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 levels, eindbazen en power-ups.
 
-**Spelen in je browser:** https://skinrem32.github.io/boink/
+**Spelen in je browser:** https://skinrem32.github.io/Boink/
 
 ---
 
@@ -15,6 +15,8 @@ Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 levels, eindbazen 
 | `sw.js` | Zorgt dat het spel ook zonder internet werkt. |
 | `icon-*.png` | De app-iconen. |
 | `app/` | De instellingen om er een echte Android-app van te maken. |
+| `app/VERSION` | Het versienummer van de app. |
+| `app/patch-android.js` | Zet de app rechtop, schermvullend en met het juiste versienummer. |
 | `.github/workflows/android.yml` | GitHub bouwt hiermee automatisch de app. |
 
 ## Hoe zet ik het spel online?
@@ -24,27 +26,45 @@ Eenmalig instellen:
 1. Ga in deze repository naar **Settings** → **Pages**.
 2. Bij *Source* kies je **Deploy from a branch**.
 3. Bij *Branch* kies je **main** en map **/ (root)**. Klik op **Save**.
-4. Wacht een minuut. Je spel staat dan op **https://skinrem32.github.io/boink/**
+4. Wacht een minuut. Je spel staat dan op **https://skinrem32.github.io/Boink/**
 
 Daarna gaat het vanzelf: elke wijziging staat binnen een minuut online.
 
 ## Hoe krijg ik de app op mijn telefoon?
 
-1. Ga naar het tabblad **Actions**.
-2. Klik op de bovenste run van **Android-app bouwen**.
-3. Scroll naar beneden naar **Artifacts** en download **BOINK-app-apk**.
-4. Pak het zip-bestand uit, stuur de `.apk` naar je Android-telefoon en open hem.
-5. Je telefoon vraagt om apps uit "onbekende bronnen" toe te staan. Zeg ja.
+**Vaste downloadlink (altijd de nieuwste versie):**
 
-De app wordt automatisch opnieuw gebouwd bij elke wijziging.
+https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
 
-## Later: naar de Play Store
+1. Open die link op je Android-telefoon.
+2. Open het gedownloade bestand.
+3. Android vraagt eenmalig om installeren uit deze bron toe te staan. Toestaan.
+4. Klaar. BOINK! staat tussen je apps.
 
-Voor de Play Store heb je een `.aab`-bestand nodig dat **ondertekend** is met jouw eigen sleutel.
-De `.aab` die hier wordt gebouwd is nog niet ondertekend. Dat regelen we als je een
-Google Play-ontwikkelaarsaccount hebt (eenmalig 25 dollar).
+Die link mag je zo doorsturen naar vrienden. Hij wijst altijd naar de nieuwste versie.
+Alle versies staan onder het tabblad **Releases**.
 
-⚠️ Bewaar je ondertekensleutel later héél goed. Zonder die sleutel kun je geen updates meer uitbrengen.
+**Op de pc?** Android-apps draaien niet op Windows. Open daar
+https://skinrem32.github.io/Boink/ en kies in Chrome of Edge *Installeren*
+(het icoontje in de adresbalk). Dan staat BOINK! als los programma op je pc.
+
+## Over de ondertekensleutel
+
+Een Android-app moet ondertekend zijn. Nu wordt `app/boink-test.keystore` gebruikt,
+een **testsleutel** die open in deze repository staat. Prima om te testen en rond te sturen.
+
+Voor de Play Store maken we een eigen, geheime sleutel. Die zet je dan als
+*secret* in GitHub onder **Settings** → **Secrets and variables** → **Actions**:
+
+| Secret | Wat erin komt |
+|---|---|
+| `ANDROID_KEYSTORE_B64` | je sleutelbestand, omgezet naar base64 |
+| `ANDROID_KEYSTORE_PASS` | het wachtwoord van die sleutel |
+| `ANDROID_KEYSTORE_ALIAS` | de naam van de sleutel (bijv. `boink`) |
+
+Staan die erin, dan gebruikt de bouwer automatisch jouw sleutel in plaats van de testsleutel.
+
+⚠️ Bewaar die sleutel daarna héél goed. Zonder die sleutel kun je geen updates meer uitbrengen.
 
 ## Het spel aanpassen
 

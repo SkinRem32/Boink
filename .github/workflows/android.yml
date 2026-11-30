@@ -2,12 +2,17 @@ name: Android-app bouwen
 
 # Draait automatisch bij elke wijziging op main, en je kunt hem ook zelf starten
 # via het tabblad "Actions" -> "Android-app bouwen" -> "Run workflow".
+# Als hij klaar is staat de app onder "Releases" met een vaste downloadlink:
+#   https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
 on:
   push:
     branches: [main]
     paths-ignore:
       - 'README.md'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,6 +31,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: Versienummer bepalen
+        id: ver
+        run: |
+          VERSIE=$(cat app/VERSION | tr -d '[:space:]')
+          echo "versie=$VERSIE" >> $GITHUB_OUTPUT
+          echo "build=${{ github.run_number }}" >> $GITHUB_OUTPUT
+          echo "BOINK! versie $VERSIE (bouw ${{ github.run_number }})"
 
       - name: Spel klaarzetten voor de app
         run: |
@@ -46,32 +59,100 @@ jobs:
         continue-on-error: true
         run: npx capacitor-assets generate --android --iconBackgroundColor '#1b1340' --splashBackgroundColor '#1b1340'
 
+      - name: App afmaken (rechtop, schermvullend, versienummer)
+        working-directory: app
+        env:
+          BOINK_VERSIE: ${{ steps.ver.outputs.versie }}
+          BOINK_BUILD: ${{ steps.ver.outputs.build }}
+        run: node patch-android.js
+
       - name: Spel in het project zetten
         working-directory: app
         run: npx cap sync android
 
-      - name: APK bouwen (om te testen op je telefoon)
+      - name: Ondertekensleutel klaarzetten
+        working-directory: app
+        env:
+          EIGEN_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          EIGEN_WW: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          EIGEN_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+        run: |
+          if [ -n "$EIGEN_B64" ]; then
+            printf '%s' "$EIGEN_B64" | tr -d '[:space:]' | base64 -d > sleutel.keystore
+            echo "SLEUTEL_WW=$EIGEN_WW" >> $GITHUB_ENV
+            echo "SLEUTEL_ALIAS=${EIGEN_ALIAS:-boink}" >> $GITHUB_ENV
+            echo "Eigen sleutel uit GitHub-secrets gebruikt."
+          else
+            cp boink-test.keystore sleutel.keystore
+            echo "SLEUTEL_WW=boinktest2026" >> $GITHUB_ENV
+            echo "SLEUTEL_ALIAS=boink" >> $GITHUB_ENV
+            echo "Testsleutel uit de map app/ gebruikt."
+          fi
+          echo "SLEUTEL_PAD=$(pwd)/sleutel.keystore" >> $GITHUB_ENV
+
+      - name: APK bouwen (om te installeren op je telefoon)
         working-directory: app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$SLEUTEL_PAD" \
+            -Pandroid.injected.signing.store.password="$SLEUTEL_WW" \
+            -Pandroid.injected.signing.key.alias="$SLEUTEL_ALIAS" \
+            -Pandroid.injected.signing.key.password="$SLEUTEL_WW"
 
       - name: AAB bouwen (voor de Play Store)
         working-directory: app/android
         continue-on-error: true
-        run: ./gradlew bundleRelease --no-daemon
+        run: |
+          ./gradlew bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$SLEUTEL_PAD" \
+            -Pandroid.injected.signing.store.password="$SLEUTEL_WW" \
+            -Pandroid.injected.signing.key.alias="$SLEUTEL_ALIAS" \
+            -Pandroid.injected.signing.key.password="$SLEUTEL_WW"
 
-      - name: APK klaarzetten om te downloaden
+      - name: Controleren en netjes benoemen
+        run: |
+          mkdir -p uit
+          APK=$(find app/android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "Gevonden: $APK"
+          cp "$APK" uit/BOINK.apk
+          AAB=$(find app/android/app/build/outputs/bundle/release -name '*.aab' 2>/dev/null | head -1 || true)
+          if [ -n "$AAB" ]; then cp "$AAB" uit/BOINK-playstore.aab; fi
+          ls -la uit/
+          echo "--- is de app ondertekend? ---"
+          "$JAVA_HOME/bin/jarsigner" -verify -verbose:summary uit/BOINK.apk | tail -5
+          echo "--- vingerafdruk ---"
+          "$JAVA_HOME/bin/keytool" -printcert -jarfile uit/BOINK.apk | grep -i 'SHA256\|Owner' | head -4
+
+      - name: Download-release maken
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.versie }}-b${{ steps.ver.outputs.build }}
+          name: BOINK! v${{ steps.ver.outputs.versie }}
+          body: |
+            ## BOINK! v${{ steps.ver.outputs.versie }} — Android-app
+
+            **Installeren op je telefoon**
+            1. Tik hieronder op **BOINK.apk**.
+            2. Open het bestand als het gedownload is.
+            3. Android vraagt eenmalig om installeren uit deze bron toe te staan. Toestaan.
+            4. Klaar — BOINK! staat tussen je apps.
+
+            **Doorsturen naar vrienden?** Stuur ze deze link:
+            `https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk`
+            Die link wijst altijd naar de nieuwste versie.
+
+            **Liever zonder installeren (ook op pc):** https://skinrem32.github.io/Boink/
+
+            Bouw ${{ steps.ver.outputs.build }}
+          files: |
+            uit/BOINK.apk
+            uit/BOINK-playstore.aab
+          fail_on_unmatched_files: false
+
+      - name: APK ook als losse download bij deze bouw
         uses: actions/upload-artifact@v4
         with:
           name: BOINK-app-apk
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: uit/BOINK.apk
           if-no-files-found: error
-
-      - name: AAB klaarzetten om te downloaden
-        uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: BOINK-app-aab-ongetekend
-          path: app/android/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: warn
