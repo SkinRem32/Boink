@@ -167,7 +167,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
 .icons{gap:6px;width:100%;max-width:360px}.icons .ib{min-width:0;flex:1 1 0;font-size:11.5px}.icons .ib span{width:52px;height:52px;border-radius:17px}.icons .ib svg{width:25px;height:25px}
 
-.menu2{display:grid;grid-template-rows:auto auto auto 1fr auto auto;justify-content:stretch;align-items:stretch;padding:0;gap:0;text-align:center}
+.menu2{display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;align-items:stretch;padding:0;gap:0;text-align:center}
 .menu2 .logo{font-size:clamp(38px,11.5vw,56px);margin:10px 0 0;text-shadow:0 4px 0 var(--co),0 8px 0 var(--co2),0 14px 22px #1b134070}
 .menu2 .logo small{font-size:.26em;letter-spacing:2px;margin-top:6px}
 .topbar{display:flex;gap:5px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
@@ -200,6 +200,9 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .tb em{font-style:normal;color:#fffaf0}
 .tb{color:#cfc6ea}.tb em{opacity:.85}.tb:active{color:var(--yel)}.tb:active em{opacity:1}
 .links[hidden]{display:none}
+.menuscroll{display:grid;grid-template-rows:auto auto 1fr auto auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.menuscroll::-webkit-scrollbar{display:none}
+.hero{min-height:0}
 .mijnrij{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:2px 0 4px}
 .mijnrij div{background:#ffffff14;border-radius:12px;padding:7px 3px;text-align:center}
 .mijnrij small{display:block;font:900 8.5px Nunito,sans-serif;opacity:.7;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px}
@@ -240,6 +243,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         <button class="rb" id="langBtn" aria-label="Taal / Language">NL</button>
       </div>
     </div>
+    <div class="menuscroll">
     <h1 class="logo">BOINK!<span class="pro" id="proBadge" hidden>PRO</span><small>SPRING. HOGER. HOGERRR.</small></h1>
     <div class="stats"><span class="chip">Record <b id="mBest">0</b> m</span><span class="chip">Level <b id="mWorlds">1</b> / 10</span></div>
     <button class="hero" id="heroBtn" aria-label="Kies je poppetje">
@@ -256,8 +260,10 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
       <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button></div>
       <button class="link" id="verBtn">Testversie</button>
-      <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toMis"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1.4 1.6L8 3.8M4 12l1.4 1.6L8 10.8M4 19l1.4 1.6L8 17.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Missies</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toBek"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Bekers</em></button><button class="tb" id="toPas"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><em>Pas</em></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
+</div>
     </div>
+    <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toMis"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1.4 1.6L8 3.8M4 12l1.4 1.6L8 10.8M4 19l1.4 1.6L8 17.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Missies</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toBek"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Bekers</em></button><button class="tb" id="toPas"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><em>Pas</em></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
+
   </div>
 
   <div class="ov dim" id="dead" hidden>
@@ -446,6 +452,7 @@ const MISSIES=[
   {stat:'kist',      tekst:'Schatkisten openen: {n}',        doelen:[1,2,4]},
   {stat:'puur',      tekst:'Haal {n} m zonder power-ups',  doelen:[300,700,1200],max:true},
   {stat:'combo',     tekst:'Haal een combo van {n}',       doelen:[2,3,5],max:true}];
+const MIS_VERSIE=MISSIES.map(m=>m.stat).join(',');
 const MISSIE_BELONING=[80,160,300];
 // Maandklassement: beloningen (worden echt uitgedeeld zodra het online klassement er is)
 const MAAND_PRIJZEN=[
@@ -634,6 +641,9 @@ const store=()=>{try{localStorage.setItem('boink',JSON.stringify(save))}catch(e)
 save.lv=save.lv||{};if(save.upg&&save.upg.schild)save.lv.schild=1;if(save.upg&&save.upg.magneet&&!save.lv.magneet)save.lv.magneet=1;save.upg={};
 /* Zeven upgrades werden er vier. Wie al had gekocht, raakt niets kwijt:
    oude niveaus worden omgerekend en naar boven afgerond. */
+/* Bekers stonden op nummer in de opslag. Eenmalig omzetten naar namen, op
+   basis van wat je volgens je statistieken al echt had gehaald. */
+if(!save.bek2){const st0=save.st||{};save.bek=PRESTATIES.filter(b=>(st0[b.stat]||0)>=b.doel).map(b=>b.naam);save.bek2=1;store();}
 if(!save.upg2){const o=save.lv,n3=v=>Math.min(3,Math.ceil((v||0)*3/5));
   const nw={vlieg:n3(Math.max(o.jet||0,o.prop||0)),vuur:n3(o.blaster||0),munt:n3(Math.max(o.koorts||0,o.magneet||0)),
             redding:Math.min(3,(o.schild?1:0)+(o.vangnet||0))};
@@ -826,11 +836,11 @@ function parseCode(c){const m=String(c||'').trim().toUpperCase().replace(/\s/g,'
 const MAXSTAT=['hoog','combo','randreeks','puur','geenplet','sprint'];
 function life(stat,n){save.st=save.st||{};const max=MAXSTAT.includes(stat);save.st[stat]=max?Math.max(save.st[stat]||0,n):(save.st[stat]||0)+n;
   save.bek=save.bek||[];
-  PRESTATIES.forEach((b,i)=>{if(b.stat===stat&&!save.bek.includes(i)&&save.st[stat]>=b.doel){save.bek.push(i);save.coins+=b.beloning;
+  PRESTATIES.forEach(b=>{if(b.stat===stat&&!save.bek.includes(b.naam)&&save.st[stat]>=b.doel){save.bek.push(b.naam);save.coins+=b.beloning;
     if(state==='play'||state==='dead'){banner={t:2.6,k:'BEKER GEWONNEN · +'+b.beloning,s:b.naam};tune([523,659,784,1046,1318])}}})}
 function renderTrophies(){
   const st=save.st||{},bek=save.bek||[];
-  $('bekList').innerHTML=PRESTATIES.map((b,i)=>{const have=bek.includes(i),v=Math.min(b.doel,st[b.stat]||0);
+  $('bekList').innerHTML=PRESTATIES.map(b=>{const have=bek.includes(b.naam),v=Math.min(b.doel,st[b.stat]||0);
     return `<div class="mis${have?' op':''}"><div><b>${have?'&#127942; ':''}${b.naam}</b><small style="display:block;opacity:.72;margin:1px 0 3px">${b.uitleg}</small><div class="bar"><i style="width:${Math.round(v/b.doel*100)}%"></i></div><small>${v} / ${b.doel}</small></div><span class="rw"><i class="coin"></i>${b.beloning}</span></div>`}).join('');
   $('bekCount').textContent=bek.length+' / '+PRESTATIES.length;
 }
@@ -1238,10 +1248,10 @@ function updateBoss(dt){
 function dayHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function missions(){
   const d=today();
-  if(!save.mis||save.mis.dag!==d){
+  if(!save.mis||save.mis.dag!==d||save.mis.v!==MIS_VERSIE){
     let h=dayHash(d);const pool=[...MISSIES.keys()],pick=[];
     while(pick.length<3){h=(h*1103515245+12345)>>>0;const i=pool.splice(h%pool.length,1)[0];pick.push(i)}
-    save.mis={dag:d,lijst:pick.map((i,k)=>{const M=MISSIES[i];return{stat:M.stat,doel:M.doelen[k],prog:0,klaar:false,op:false,max:!!M.max,beloning:MISSIE_BELONING[k],tekst:M.tekst.replace('{n}',M.doelen[k])}})};
+    save.mis={dag:d,v:MIS_VERSIE,lijst:pick.map((i,k)=>{const M=MISSIES[i];return{stat:M.stat,doel:M.doelen[k],prog:0,klaar:false,op:false,max:!!M.max,beloning:MISSIE_BELONING[k],tekst:M.tekst.replace('{n}',M.doelen[k])}})};
     store();
   }
   return save.mis.lijst;
@@ -1837,7 +1847,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.2 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.2';
+  $('verBtn').textContent=TESTMODUS?'v13.3 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.3';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
