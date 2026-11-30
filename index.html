@@ -46,6 +46,12 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .code{font:400 38px 'Lilita One',sans-serif;letter-spacing:3px;color:var(--yel);background:#ffffff14;border-radius:16px;padding:6px 18px}
 .codein{font:400 28px 'Lilita One',sans-serif;text-align:center;letter-spacing:3px;width:100%;padding:10px;border-radius:14px;border:2px solid #ffffff50;background:#ffffff15;color:#fffaf0;text-transform:uppercase;user-select:text;-webkit-user-select:text}
 .codein:focus{outline:3px solid var(--yel)}
+.naamrij{display:flex;gap:6px;width:100%;align-items:stretch}
+.naamrij[hidden]{display:none}
+.codein.naam{font-size:19px;letter-spacing:1px;text-transform:none;flex:1;padding:8px 10px}
+.naamrij .btn{width:auto;min-height:46px;font-size:16px;padding:0 16px;flex:none}
+#liveBox[hidden]{display:none!important}
+.rk{max-height:46vh;overflow:auto}
 .paslist{width:100%;display:grid;gap:6px;max-height:40vh;overflow:auto}
 .pasrow,.pashead{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;width:100%}
 .pasrow{background:#ffffff0d;border-radius:12px;padding:5px 8px;opacity:.6}.pasrow.open{opacity:1}.pasrow b{font:400 19px 'Lilita One',sans-serif;color:var(--yel);text-align:center}
@@ -223,6 +229,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="btn m" id="revive">DOORGAAN (1x)</button>
       <button class="btn" id="again">NOG 1 KEER</button>
       <div class="row"><button class="btn y" id="toShop2">Winkel</button><button class="btn y" id="dare">Uitdagen</button></div>
+      <button class="btn m" id="toLive" hidden>Zet in de wereldranglijst</button>
       <p class="note" id="dNote"></p>
       <button class="link" id="toMenu">Terug naar menu</button>
     </div>
@@ -297,8 +304,15 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
   <div class="ov dim" id="rank" hidden>
     <div class="panel"><h2>Ranking</h2>
-      <div class="tabs"><button class="tab on" data-rt="riv">Tegenstanders</button><button class="tab" data-rt="maand">Maand</button></div>
-      <p class="note" id="rivNote">Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.</p>
+      <div class="tabs"><button class="tab on" data-rt="wereld">Wereld</button><button class="tab" data-rt="maand">Maand</button><button class="tab" data-rt="oefen">Oefenen</button></div>
+      <div id="liveBox" style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
+        <p class="line" id="liveKop"></p>
+        <div class="naamrij" id="naamRij"><input id="liveNaam" class="codein naam" placeholder="Jouw naam" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn y" id="naamOk">DOE MEE</button></div>
+        <p class="note" id="liveJij"></p>
+        <p class="note" id="liveFout" hidden style="color:#ff8a9a">Geen verbinding met de ranglijst. Probeer het later nog eens.</p>
+        <ol class="rk" id="liveList"></ol>
+      </div>
+      <p class="note" id="rivNote" hidden>Deze tegenstanders zijn verzonnen om tegen te oefenen.</p>
       <ol class="rk" id="rkList"></ol><div id="monthBox" hidden style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
       <button class="btn" id="rankBack">TERUG</button></div>
   </div>
@@ -481,7 +495,7 @@ const EN={
   'EINDBAAS VERSLAGEN':'BOSS DEFEATED','EINDBAAS':'BOSS','GELUK GEHAD!':'LUCKY!','Baas ontweken':'Boss dodged','Spring op zijn hoofd!':'Jump on its head!','Op zijn hoofd!':'On its head!',
   'RAAK!':'HIT!','PLET! +':'SQUASH! +','MISSIE KLAAR!':'MISSION COMPLETE!','Schild kapot!':'Shield broken!','SCHILD!':'SHIELD!','RAKET!!!':'ROCKET!!!','RAKET':'ROCKET',
   'Daar gaan we weer!':'Here we go again!','DUBBELE MUNTEN + MAGNEET':'DOUBLE COINS + MAGNET','GOUDKOORTS!':'GOLD RUSH!','GOUDKOORTS x2':'GOLD RUSH x2','JOUW RECORD':'YOUR RECORD',
-  'Weekuitdaging':'Weekly challenge','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
+  'Weekuitdaging':'Weekly challenge','Wereld':'World','Oefenen':'Practice','Jouw naam':'Your name','DOE MEE':'JOIN','Hoogste ooit, wereldwijd':'Highest ever, worldwide','Kies hierboven een naam om mee te doen.':'Pick a name above to join in.','Geen verbinding met de ranglijst. Probeer het later nog eens.':'No connection to the leaderboard. Try again later.','Nog geen scores. Wees de eerste!':'No scores yet. Be the first!','Laden...':'Loading...','Zet in de wereldranglijst':'Add to the world ranking','Kies een naam van minstens 2 letters.':'Pick a name of at least 2 letters.','Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.':'At the end of the month the prizes go to the best players.','Deze tegenstanders zijn verzonnen om tegen te oefenen.':'These rivals are made up so you have something to practise against.','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
   'Stuur deze code naar een vriend. Hij speelt precies hetzelfde parcours en moet jouw hoogte verslaan!':'Send this code to a friend. They play the exact same course and have to beat your height!',
   'Kopieer bericht':'Copy message','Deel scorekaart':'Share score card','Tip: houd het plaatje ingedrukt om het op te slaan.':'Tip: press and hold the picture to save it.',
   'Houd het plaatje ingedrukt om het op te slaan.':'Press and hold the picture to save it.','Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.':'Got a code from a friend? Enter it and play their course.',
@@ -844,6 +858,7 @@ function die(cause){
     if(h>=WEEK_DOEL&&!save.week.claimed){save.week.claimed=true;save.coins+=WEEK_BELONING;extra=' · +'+WEEK_BELONING+' weekbeloning!'}}
   if(run.mode==='vriend')extra=h>=run.doel?' · Vriend verslagen!':' · Nog '+Math.ceil(run.doel-h)+' m tot je vriend';
   if(h>monthBest())save.maand={k:monthKey(),best:h};track('potjes',1);track('hoog',h);store();
+  if(normal&&h>0)stuurScore(h);
   $('dT').textContent=rec?'NIEUW RECORD!':pickOne(DOOD[cause]);
   $('dScore').textContent=h;$('dBest').textContent=save.best;$('dNew').hidden=!rec;
   const md=[...MEDAILLES].reverse().find(x=>h>=x.vanaf),el=$('medal');
@@ -852,6 +867,7 @@ function die(cause){
   const nx=segs[segs.indexOf(sg)+1]||segAt(sg.end);
   $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+extra;
   $('dNote').textContent='';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Level '+lvl(nx)+' ':'Volgende: Level '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
+  $('toLive').hidden=!!save.naam||!liveAan()||h<1;
   $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';$('dNote').textContent='';
   setTimeout(()=>{if(state==='dead')$('dead').hidden=false},800);
 }
@@ -1065,7 +1081,7 @@ function renderMonth(){
   $('monthBox').innerHTML=`<p class="line">Klassement van ${monthName()}</p>
   <div class="scorebox" style="grid-template-columns:1fr"><div class="nums"><small>Jouw beste hoogte deze maand</small><b>${monthBest()}</b><b style="font-size:22px"> m</b></div></div>
   <ol class="rk">${MAAND_PRIJZEN.map(x=>`<li style="grid-template-columns:78px 1fr"><span style="color:var(--yel)">${x.plek}</span><span style="white-space:normal;text-align:left;font-size:13px">${x.prijs}</span></li>`).join('')}</ol>
-  <p class="note">Het wereldwijde klassement komt in de app-versie. Dan strijd je echt tegen iedereen, en aan het eind van de maand worden de prijzen uitgedeeld.</p>`;
+  <p class="note">Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.</p>`;
 }
 /* ---- blaster ---- */
 function updateGun(dt){
@@ -1432,11 +1448,12 @@ function drawCoin(c){
 function outlined(s,x,y,size,fill,lw){ctx.font=size+'px "Lilita One",sans-serif';ctx.lineWidth=lw||size*.16;ctx.strokeStyle=OUT;ctx.lineJoin='round';ctx.strokeText(s,x,y);ctx.fillStyle=fill;ctx.fillText(s,x,y)}
 function flags(){
   const list=RIVALEN.map(r=>({n:r.naam,m:r.m,me:false}));if(save.best>0&&run.mode==='normaal')list.push({n:'JOUW RECORD',m:save.best,me:true});
+  if(wereldTop&&run.mode==='normaal')list.push({n:'#1 '+wereldTop.naam.toUpperCase(),m:wereldTop.score,me:false,top:true});
   if(run.mode==='vriend'&&run.doel)list.push({n:'VRIEND',m:run.doel,me:true});if(run.mode==='week')list.push({n:'WEEKDOEL',m:WEEK_DOEL,me:true});
   for(const f of list){const y=yAt(f.m)-camY;if(y<-20||y>H+20)continue;
-    ctx.strokeStyle=f.me?'#ffc531cc':'#ffffff55';ctx.lineWidth=f.me?2:1.5;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=f.me?'#ffc531cc':f.top?'#ff4d6dcc':'#ffffff55';ctx.lineWidth=f.me?2:1.5;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
     ctx.font='800 10px Nunito,sans-serif';const t=f.n+' · '+f.m+' m',tw=ctx.measureText(t).width+14;
-    ctx.fillStyle=f.me?'#ffc531dd':'#1b134070';ctx.beginPath();ctx.roundRect(W-tw-6,y-17,tw,15,7.5);ctx.fill();
+    ctx.fillStyle=f.me?'#ffc531dd':f.top?'#ff4d6dcc':'#1b134070';ctx.beginPath();ctx.roundRect(W-tw-6,y-17,tw,15,7.5);ctx.fill();
     ctx.fillStyle=f.me?OUT:'#fffaf0';ctx.textAlign='left';ctx.fillText(t,W-tw+1,y-6)}
 }
 function draw(){
@@ -1575,7 +1592,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
   $('links').hidden=n<UNLOCK.weekBtn&&save.werelden<2;
   $('tabbar').hidden=n<UNLOCK.toShop;
   if(nieuw){store();const el=$(nieuw);el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),4000);tune([523,659,784,1046])}$('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const d=daily();$('daily').hidden=d.klaar;$('daily').textContent='Dagbeloning: dag '+d.dag+' van 7';}$('startHi').hidden=save.werelden<2;
-  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v9 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
+  $('proBadge').hidden=!pro();updDot();$('verBtn').textContent='v10 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)';setMute()}
 $('verBtn').onclick=()=>{save.versie=pro()?'gratis':'betaald';store();showMenu()};
 function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Stil':save.sfeerUit?'Effecten':'Alles aan'}
 $('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute()};
@@ -1616,15 +1633,23 @@ $('grid').addEventListener('click',e=>{
   if(ub){const u=UPGRADES.find(k=>k.id===ub.dataset.upg),l=lv(u.id);if(l>=u.max)return;if(!buy(upPrijs(u,l)))return;save.lv[u.id]=l+1}
   store();renderShop();
 });
+$('toLive').onclick=()=>{rankFrom='dead';rtab='wereld';openRank()};
+let rankFrom='menu';
 $('shopBack').onclick=()=>shopFrom==='dead'?show('dead'):showMenu();
 $('play').onclick=()=>start(1);$('again').onclick=again;$('toMenu').onclick=showMenu;
 $('revive').onclick=()=>{state='ad';reclame(3,revive)};
 $('heroBtn').onclick=()=>{tab='skins';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab==='skins'));showShop('menu')};
 $('toShop').onclick=()=>showShop('menu');$('toShop2').onclick=()=>showShop('dead');
-$('toRank').onclick=()=>{renderRank();renderMonth();show('rank')};
+let rtab='wereld';
+$('toRank').onclick=openRank;
+$('naamOk').onclick=()=>{const v=$('liveNaam').value.replace(/[^a-zA-Z0-9 _.-]/g,'').trim().slice(0,16);
+  if(v.length<2){$('liveJij').textContent='Kies een naam van minstens 2 letters.';return}
+  save.naam=v;store();renderLive();if(save.best>0)stuurScore(save.best);if(monthBest()>0)stuurScore(monthBest())};
+$('liveNaam').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('naamOk').click()});
 
 $('misList').addEventListener('click',e=>{const b=e.target.closest('.claim');if(!b)return;const m=missions()[+b.dataset.i];if(!m||!m.klaar||m.op)return;m.op=true;addXP(60);save.coins+=m.beloning*(pro()?2:1);store();tune([523,659,784,1046]);renderMissions()});
-document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.rt==='maand';$('rkList').hidden=m;$('monthBox').hidden=!m;$('rivNote').hidden=m});$('rankBack').onclick=showMenu;
+document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));rtab=b.dataset.rt;rankTabs();
+  if(rtab!=='oefen'){renderLive();laadBoards().then(renderLive)}});$('rankBack').onclick=()=>{const f=rankFrom;rankFrom='menu';f==='dead'?show('dead'):showMenu()};
 $('dare').onclick=()=>{$('chalCode').textContent=codeOf(run.seed,height);$('chalNote').textContent='Tip: houd het plaatje ingedrukt om het op te slaan.';try{$('cardImg').src=scoreCard()}catch(e){}show('chalP')};
 $('chalBack').onclick=()=>show('dead');
 $('chalCopy').onclick=async()=>{const c=codeOf(run.seed,height),h=Math.floor(height);
@@ -1654,9 +1679,73 @@ $('pasList').addEventListener('click',e=>{const g=e.target.closest('[data-pg]'),
   if(g){const n=+g.dataset.pg;if(n>t||P.g.includes(n))return;P.g.push(n);save.coins+=PAS_GRATIS(n)}
   if(q){const n=+q.dataset.pp;if(n>t||P.p.includes(n)||!pro())return;P.p.push(n);const r=PAS_PRO(n);if(r.skin){if(!save.owned.includes(r.skin))save.owned.push(r.skin)}else save.coins+=r.munten}
   store();tune([523,659,784,1046]);renderPass()});
+/* ================= LIVE RANKING (Supabase) ================= */
+// Hier staan de gegevens van je eigen Supabase-project.
+// De sleutel hieronder is de "publishable key" en is bedoeld om in een app te staan.
+const SUPA={
+  url:'https://nbnhmtxtaoovdwswltzm.supabase.co',
+  key:'sb_publishable_cZCTV8FNri8I0eO3t4ov_A_yukM5B7f'
+};
+const liveAan=()=>!!(SUPA.url&&SUPA.key);
+function deviceId(){
+  if(!save.dev){save.dev=(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,32);store()}
+  return save.dev;
+}
+const supaHead=()=>({'apikey':SUPA.key,'Authorization':'Bearer '+SUPA.key,'Content-Type':'application/json'});
+async function supaRPC(fn,body){
+  const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:supaHead(),body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('http '+r.status);return true;
+}
+async function supaBoard(maand,limit){
+  const r=await fetch(SUPA.url+'/rest/v1/scores?select=naam,score&maand=eq.'+encodeURIComponent(maand)+'&order=score.desc&limit='+(limit||100),{headers:supaHead()});
+  if(!r.ok)throw new Error('http '+r.status);return await r.json();
+}
+let boards={alltime:null,maand:null},boardT=0,wereldTop=null;
+async function laadBoards(force){
+  if(!liveAan())return;
+  const nu=Date.now();if(!force&&nu-boardT<60000)return;boardT=nu;
+  try{
+    const [a,m]=await Promise.all([supaBoard('alltime',100),supaBoard(monthKey(),100)]);
+    boards.alltime=a;boards.maand=m;wereldTop=a&&a[0]?a[0]:null;
+  }catch(e){boards.fout=true}
+}
+async function stuurScore(h){
+  if(!liveAan()||!save.naam||h<1)return;
+  try{await supaRPC('submit_score',{p_device:deviceId(),p_naam:save.naam,p_score:Math.floor(h)});boardT=0;laadBoards(true)}catch(e){}
+}
+function rkRegels(lijst,mijn){
+  if(!lijst)return boards.fout?'':'<li><span></span><span>Laden...</span><span></span></li>';
+  if(!lijst.length)return '<li><span></span><span>Nog geen scores. Wees de eerste!</span><span></span></li>';
+  let out=lijst.map((r,i)=>{const ik=save.naam&&r.naam===save.naam&&r.score===mijn;
+    return `<li class="${ik?'me':''}"><span>${i+1}</span><span>${esc(r.naam)}</span><span>${r.score} m</span></li>`}).join('');
+  const pos=lijst.findIndex(r=>save.naam&&r.naam===save.naam);
+  if(pos<0&&mijn>0&&save.naam)out+=`<li class="me"><span>?</span><span>${esc(save.naam)}</span><span>${mijn} m</span></li>`;
+  return out;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderRank(){
-  const list=[...RIVALEN.map(r=>({n:r.naam,m:r.m,me:false})),{n:'Jij',m:save.best,me:true}].sort((a,b)=>b.m-a.m||(a.me?-1:1));
-  $('rkList').innerHTML=list.map((r,i)=>`<li class="${r.me?'me':r.m<=save.best?'beat':''}"><span>${i+1}</span><span>${r.n}</span><span>${r.m} m</span></li>`).join('');
+  const lijst=[...RIVALEN.map(r=>({n:r.naam,m:r.m,me:false})),{n:'Jij',m:save.best,me:true}].sort((a,b)=>b.m-a.m||(a.me?-1:1));
+  $('rkList').innerHTML=lijst.map((r,i)=>`<li class="${r.me?'me':r.m<=save.best?'beat':''}"><span>${i+1}</span><span>${tt(r.n)}</span><span>${r.m} m</span></li>`).join('');
+}
+function rankTabs(){
+  const oe=rtab==='oefen',mm=rtab==='maand';
+  $('liveBox').hidden=oe;$('rkList').hidden=!oe;$('rivNote').hidden=!oe;$('monthBox').hidden=!mm;
+  document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x.dataset.rt===rtab));
+}
+function renderLive(){
+  const w=rtab==='wereld';
+  $('liveList').innerHTML=rkRegels(w?boards.alltime:boards.maand,w?save.best:monthBest());
+  $('liveKop').textContent=w?'Hoogste ooit, wereldwijd':'Klassement van '+monthName();
+  $('liveNaam').value=save.naam||'';
+  $('naamRij').hidden=!!save.naam;
+  $('liveJij').innerHTML=save.naam
+    ? '<b>'+esc(save.naam)+'</b> &middot; '+(w?save.best:monthBest())+' m'
+    : 'Kies hierboven een naam om mee te doen.';
+  $('liveFout').hidden=!boards.fout;
+}
+async function openRank(){
+  show('rank');renderRank();renderMonth();rankTabs();renderLive();
+  await laadBoards();renderLive();
 }
 
 function drawMenuChar(){
