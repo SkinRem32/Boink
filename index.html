@@ -596,7 +596,8 @@ const EN={
   'Randje-landingen':'Edge landings','Randje-reeks van ':'Edge streak of ',' m zonder power-ups':' m without power-ups',
   'Monsters pletten':'Stomp monsters','Eindbazen verslaan':'Defeat bosses','Eindbazen zonder klap':'Bosses without a hit','Monsters kapotschieten':'Shoot monsters','Schatkisten openen':'Open treasure chests',
   'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Mijn gegevens wissen':'Delete my data','Zeker weten? Tik nog een keer. Dit kan niet terug.':'Are you sure? Tap once more. This cannot be undone.',
-  'Gewist. Het spel start opnieuw op.':'Deleted. The game will restart.','Bezig...':'Working...','Verzin een naam':'Pick a nickname','Deze maand':'This month','Toren vandaag':"Today's tower",'Wereldplek':'World rank','Record':'Best','Jouw spelerscode':'Your player code','KOPIEER':'COPY','GEKOPIEERD':'COPIED','GEBRUIK':'USE','CODE HIER':'CODE HERE',
+  'Gewist. Het spel start opnieuw op.':'Deleted. The game will restart.','Bezig...':'Working...','Oefenpotje: telt niet voor je record.':'Practice run: does not count towards your record.',
+  'Verzin een naam':'Pick a nickname','Deze maand':'This month','Toren vandaag':"Today's tower",'Wereldplek':'World rank','Record':'Best','Jouw spelerscode':'Your player code','KOPIEER':'COPY','GEKOPIEERD':'COPIED','GEBRUIK':'USE','CODE HIER':'CODE HERE',
   'Speel je op een ander apparaat? Vul daar deze code in, dan ben je dezelfde speler.':'Playing on another device? Enter this code there and you are the same player.',
   'Die code klopt niet. Het zijn 12 tekens.':'That code is not right. It has 12 characters.','Dit is je eigen code al.':'That is already your own code.',
   'Geen speler met die code gevonden. Controleer hem nog even.':'No player found with that code. Please check it.',
@@ -1029,20 +1030,27 @@ function die(cause){
   state='dead';deadT=0;shake=.6;flash=cause==='val'?0:.3;buzz([100,50,150]);snd(cause==='val'?400:160,.6,'sawtooth',.09,60);
   $('pauseBtn').hidden=true;p.jet=0;p.prop=0;
   if(cause!=='val')for(let k=0;k<26;k++)parts.push({x:p.x,y:p.y,vx:rnd(-280,280),vy:rnd(-360,80),t:1,t0:1,c:pickOne([skin().kleur,'#fffaf0','#ffc531']),s:rnd(4,9),round:Math.random()<.5});
-  save.tries++;games++;const h=Math.floor(height),normal=run.mode==='normaal',rec=normal&&h>save.best&&h>0;if(rec)save.best=h;
-  addXP(h/25);
+  save.tries++;games++;const h=Math.floor(height),normal=run.mode==='normaal';
+  /* Begin je hoger via "Start hoger", dan krijg je die meters cadeau. Dat is
+     oefenen, geen prestatie: zo'n potje telt niet voor je record, je maandscore,
+     je bekers of de wereldranglijst. XP krijg je wel, over wat je echt klom. */
+  const vanafNul=startLvl===1, geklommen=Math.max(0,h-Math.floor(startH));
+  const rec=normal&&vanafNul&&h>save.best&&h>0;if(rec)save.best=h;
+  addXP(geklommen/25);
   if(normal&&startLvl===1&&h>((save.ghost&&save.ghost.h)||0)&&ghostRec.length>4)save.ghost={h,pts:ghostRec};
   let extra='';
   if(run.mode==='toren')extra=torenKlaar(h);
   if(run.mode==='week'){const wk=weekNr();if(!save.week||save.week.k!==wk)save.week={k:wk,best:0,claimed:false};save.week.best=Math.max(save.week.best,h);
     if(h>=WEEK_DOEL&&!save.week.claimed){save.week.claimed=true;save.coins+=WEEK_BELONING;extra=' · +'+WEEK_BELONING+' weekbeloning!'}}
   if(run.mode==='vriend')extra=h>=run.doel?' · Vriend verslagen!':' · Nog '+Math.ceil(run.doel-h)+' m tot je vriend';
-  if(h>monthBest())save.maand={k:monthKey(),best:h};track('potjes',1);track('hoog',h);
-  if(puurRun)track('puur',h);
-  if(pletRun===0)track('geenplet',h);
-  track('sprint',runT<=60?h:sprintH);
+  if(normal&&vanafNul&&h>monthBest())save.maand={k:monthKey(),best:h};
+  track('potjes',1);
+  if(vanafNul){track('hoog',h);
+    if(puurRun)track('puur',h);
+    if(pletRun===0)track('geenplet',h);
+    track('sprint',runT<=60?h:sprintH);}
   store();
-  if(normal&&h>0)stuurScore(h);
+  if(normal&&vanafNul&&h>0)stuurScore(h);
   $('dT').textContent=rec?'NIEUW RECORD!':pickOne(DOOD[cause]);
   $('dScore').textContent=h;$('dBest').textContent=save.best;$('dNew').hidden=!rec;
   const el=$('medal'),pl=wereldPlek();
@@ -1051,9 +1059,9 @@ function die(cause){
   const sg=segAt(Math.max(0,height));
   const nx=segs[segs.indexOf(sg)+1]||segAt(sg.end);
   $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+extra;
-  $('dNote').textContent='';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Level '+lvl(nx)+' ':'Volgende: Level '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
+  $('dNote').textContent=vanafNul?'':'Oefenpotje: telt niet voor je record.';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Level '+lvl(nx)+' ':'Volgende: Level '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
   $('toLive').hidden=!!save.naam||!liveAan()||h<1;
-  $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';$('dNote').textContent='';
+  $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';
   setTimeout(()=>{if(state==='dead')$('dead').hidden=false},800);
 }
 const lvl=sg=>Math.min(sg.nr,FASEN.length);
@@ -1834,8 +1842,8 @@ addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<
 /* ---- schermen ---- */
 const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
-let startLvl=1;
-function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();readyY=START_Y;startLvl=typeof L==='number'?L:1;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
+let startLvl=1,startH=0;
+function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
 function again(){const o=run.mode==='normaal'?null:{mode:run.mode,seed:run.seed,mod:run.mod,doel:run.doel};if(!pro()&&games>0&&games%SPEL.reclameElke===0){state='ad';reclame(3,()=>start(1,o))}else start(1,o)}
 function pause(){if(state!=='play')return;state='paused';fingers.clear();show('paused');$('pauseBtn').hidden=true}
 $('pauseBtn').onclick=pause;
@@ -1847,7 +1855,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.3 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.3';
+  $('verBtn').textContent=TESTMODUS?'v13.4 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.4';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
