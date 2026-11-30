@@ -168,7 +168,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .icons{gap:6px;width:100%;max-width:360px}.icons .ib{min-width:0;flex:1 1 0;font-size:11.5px}.icons .ib span{width:52px;height:52px;border-radius:17px}.icons .ib svg{width:25px;height:25px}
 
 .menu2{display:grid;grid-template-rows:auto auto auto 1fr auto auto;justify-content:stretch;align-items:stretch;padding:0;gap:0;text-align:center}
-.menu2 .logo{font-size:clamp(42px,13vw,62px);margin:4px 0 0;text-shadow:0 4px 0 var(--co),0 8px 0 var(--co2),0 14px 22px #1b134070}
+.menu2 .logo{font-size:clamp(38px,11.5vw,56px);margin:10px 0 0;text-shadow:0 4px 0 var(--co),0 8px 0 var(--co2),0 14px 22px #1b134070}
 .menu2 .logo small{font-size:.26em;letter-spacing:2px;margin-top:6px}
 .topbar{display:flex;gap:5px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
 .topbar .chip{font-size:15px;padding:6px 12px;flex:none;gap:5px}
@@ -188,16 +188,22 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .bottom{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0}
 .bottom .btn{width:min(86%,300px)}
 .bottom #verBtn{font-size:12px;opacity:.65;min-height:30px;padding:0}
-.tabbar{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;background:#1b1340d9;border-top:1.5px solid #ffffff22;padding:7px 4px calc(7px + env(safe-area-inset-bottom));margin-top:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;background:#1b1340d9;border-top:1.5px solid #ffffff22;padding:7px 4px calc(7px + env(safe-area-inset-bottom));margin-top:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tabbar[hidden]{display:none}
-.tb{position:relative;background:none;border:0;color:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 10.5px Nunito,sans-serif;cursor:pointer;min-height:48px;padding:4px 0;border-radius:12px}
-.tb svg{width:24px;height:24px}
+.tb{position:relative;background:none;border:0;color:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 9.5px Nunito,sans-serif;cursor:pointer;min-height:48px;padding:4px 0;border-radius:12px}
+.tb em{font-style:normal;letter-spacing:.2px}
+.tb:active{background:#ffffff1a}
+.tb svg{width:22px;height:22px}
 .tb:active{background:#ffffff1a;transform:scale(.95)}
 .tb .dot{top:2px;right:calc(50% - 20px)}
 .tb[hidden]{visibility:hidden}
 .tb em{font-style:normal;color:#fffaf0}
-#toShop{color:#ffc531}#toDoel{color:#5ff0b0}#toRank{color:#ff7a95}
+.tb{color:#cfc6ea}.tb em{opacity:.85}.tb:active{color:var(--yel)}.tb:active em{opacity:1}
 .links[hidden]{display:none}
+.mijnrij{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:2px 0 4px}
+.mijnrij div{background:#ffffff14;border-radius:12px;padding:7px 3px;text-align:center}
+.mijnrij small{display:block;font:900 8.5px Nunito,sans-serif;opacity:.7;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px}
+.mijnrij b{font:900 15px Nunito,sans-serif;color:var(--yel)}
 .doelgroep{display:grid;gap:8px;width:100%}
 .doelgroep[hidden]{display:none}
 .vandaag{width:min(90%,330px);margin:6px auto 8px;background:#1b1340d4;border:1.5px solid #ffffff3a;border-radius:18px;padding:10px 13px 12px;box-shadow:0 6px 18px #0b0a2055;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;cursor:pointer;color:#fffaf0}
@@ -250,7 +256,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
       <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button></div>
       <button class="link" id="verBtn">Testversie</button>
-      <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toDoel"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Doelen</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
+      <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toMis"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1.4 1.6L8 3.8M4 12l1.4 1.6L8 10.8M4 19l1.4 1.6L8 17.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Missies</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toBek"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Bekers</em></button><button class="tb" id="toPas"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><em>Pas</em></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
     </div>
   </div>
 
@@ -358,12 +364,18 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <div id="liveBox" style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
         <p class="line" id="liveKop"></p>
         <div class="naamrij" id="naamRij"><input id="liveNaam" class="codein naam" placeholder="Verzin een naam" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn y" id="naamOk">DOE MEE</button></div>
+        <div class="mijnrij" id="mijnRij">
+          <div><small>Record</small><b id="mRec">0</b></div>
+          <div><small>Deze maand</small><b id="mMaand">0</b></div>
+          <div><small>Toren vandaag</small><b id="mToren">0</b></div>
+          <div><small>Wereldplek</small><b id="mPlek">-</b></div>
+        </div>
         <p class="note" id="liveJij"></p>
         <div id="spidBox" hidden style="width:100%;margin:2px 0 4px">
           <p class="note" style="margin-bottom:3px">Jouw spelerscode</p>
           <div class="naamrij"><b id="spidCode" style="flex:1;font:900 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;background:#ffffff14;border-radius:12px;padding:9px 10px;text-align:center"></b><button class="btn y" id="spidKopie">KOPIEER</button></div>
           <p class="note" style="margin:5px 0 3px">Speel je op een ander apparaat? Vul daar deze code in, dan ben je dezelfde speler.</p>
-          <div class="naamrij"><input id="spidIn" class="codein" placeholder="CODE VAN JE ANDERE APPARAAT" maxlength="14" autocomplete="off" spellcheck="false"><button class="btn" id="spidOk">GEBRUIK</button></div>
+          <div class="naamrij"><input id="spidIn" class="codein" placeholder="CODE HIER" maxlength="14" autocomplete="off" spellcheck="false" style="font-size:16px"><button class="btn y" id="spidOk">GEBRUIK</button></div>
           <p class="note" id="spidMsg"></p>
         </div>
         <p class="note" id="liveFout" hidden style="color:#ff8a9a">Geen verbinding met de ranglijst. Probeer het later nog eens.</p>
@@ -533,7 +545,7 @@ const EN={
   'Duiveltje':'Little Devil','Engel':'Angel','Koning':'King','Goudhaan':'Golden Boy','Diamant':'Diamond',
   // ranking, missies, maand
   'Tegenstanders':'Rivals','Maand':'Month','Jij':'You','Opa Kees':'Grandpa Kees','Tante Riet':'Aunt Riet','De Kampioen':'The Champion','Legende Lisa':'Legend Lisa','De Onsterfelijke':'The Immortal',
-  'Missies van vandaag':"Today's missions",'Elke dag 3 nieuwe missies. Haal ze en pak je munten!':'3 new missions every day. Complete them and grab your coins!',
+  'Missies van vandaag':"Today's missions",'Bekers':'Trophies','Pas':'Pass','Elke dag 3 nieuwe missies. Haal ze en pak je munten!':'3 new missions every day. Complete them and grab your coins!',
   'Plet ':'Stomp ','Verzamel ':'Collect ','Haal een combo van ':'Get a combo of ','Haal ':'Reach ',' m in één potje':' m in one run','Versla ':'Defeat ',' eindbazen':' bosses',
   'Speel ':'Play ',' potjes':' runs','Gebruik ':'Use ',' springveren':' springs','Schiet ':'Shoot ',' monsters kapot':' monsters',
   'Klassement van ':'Leaderboard of ','Jouw beste hoogte deze maand':'Your best height this month',
@@ -550,7 +562,7 @@ const EN={
   'EINDBAAS VERSLAGEN':'BOSS DEFEATED','EINDBAAS':'BOSS','GELUK GEHAD!':'LUCKY!','Baas ontweken':'Boss dodged','Spring op zijn hoofd!':'Jump on its head!','Op zijn hoofd!':'On its head!',
   'RAAK!':'HIT!','PLET! +':'SQUASH! +','MISSIE KLAAR!':'MISSION COMPLETE!','Schild kapot!':'Shield broken!','SCHILD!':'SHIELD!','RAKET!!!':'ROCKET!!!','RAKET':'ROCKET',
   'Daar gaan we weer!':'Here we go again!','DUBBELE MUNTEN + MAGNEET':'DOUBLE COINS + MAGNET','GOUDKOORTS!':'GOLD RUSH!','GOUDKOORTS x2':'GOLD RUSH x2','JOUW RECORD':'YOUR RECORD',
-  'Weekuitdaging':'Weekly challenge','KLIMMEN!':'CLIMB!','Wereld':'World','Oefenen':'Practice','Jouw naam':'Your name','DOE MEE':'JOIN','Hoogste ooit, wereldwijd':'Highest ever, worldwide','Kies hierboven een naam om mee te doen.':'Pick a name above to join in.','Geen verbinding met de ranglijst. Probeer het later nog eens.':'No connection to the leaderboard. Try again later.','Nog geen scores. Wees de eerste!':'No scores yet. Be the first!','Laden...':'Loading...','Zet in de wereldranglijst':'Add to the world ranking','Kies een naam van minstens 2 letters.':'Pick a name of at least 2 letters.','Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.':'At the end of the month the prizes go to the best players.','Deze tegenstanders zijn verzonnen om tegen te oefenen.':'These rivals are made up so you have something to practise against.','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
+  'Weekuitdaging':'Weekly challenge','KLIMMEN!':'CLIMB!','Wereld':'World','Oefenen':'Practice','Jouw naam':'Your name','DOE MEE':'JOIN','Hoogste ooit, wereldwijd':'Highest ever, worldwide','Kies hierboven een naam om mee te doen.':'Pick a name above to join in.','Geen verbinding met de ranglijst. Probeer het later nog eens.':'No connection to the leaderboard. Try again later.','Nog niemand in deze lijst. Zet jezelf erin!':'Nobody here yet. Put yourself on the board!','Laden...':'Loading...','Zet in de wereldranglijst':'Add to the world ranking','Kies een naam van minstens 2 letters.':'Pick a name of at least 2 letters.','Aan het eind van de maand worden de prijzen uitgedeeld onder de besten.':'At the end of the month the prizes go to the best players.','Deze tegenstanders zijn verzonnen om tegen te oefenen.':'These rivals are made up so you have something to practise against.','Deze tegenstanders zijn verzonnen om tegen te oefenen. De echte live ranking komt in de app-versie.':'These rivals are made up so you have something to practise against. The real live ranking is coming in the app version.','Tik om te wisselen':'Tap to switch','Doelen':'Goals','Missies':'Missions','Bekers':'Trophies','Code invoeren':'Enter code','Bekers':'Trophies','Pas':'Pass','Seizoenspas':'Season pass','Sterren':'Stars',
   'Stuur deze code naar een vriend. Hij speelt precies hetzelfde parcours en moet jouw hoogte verslaan!':'Send this code to a friend. They play the exact same course and have to beat your height!',
   'Kopieer bericht':'Copy message','Deel scorekaart':'Share score card','Tip: houd het plaatje ingedrukt om het op te slaan.':'Tip: press and hold the picture to save it.',
   'Houd het plaatje ingedrukt om het op te slaan.':'Press and hold the picture to save it.','Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.':'Got a code from a friend? Enter it and play their course.',
@@ -577,7 +589,7 @@ const EN={
   'Randje-landingen':'Edge landings','Randje-reeks van ':'Edge streak of ',' m zonder power-ups':' m without power-ups',
   'Monsters pletten':'Stomp monsters','Eindbazen verslaan':'Defeat bosses','Eindbazen zonder klap':'Bosses without a hit','Monsters kapotschieten':'Shoot monsters','Schatkisten openen':'Open treasure chests',
   'RANDJE!':'EDGE!','Dagelijkse Toren':'Daily Tower','Mijn gegevens wissen':'Delete my data','Zeker weten? Tik nog een keer. Dit kan niet terug.':'Are you sure? Tap once more. This cannot be undone.',
-  'Gewist. Het spel start opnieuw op.':'Deleted. The game will restart.','Bezig...':'Working...','Verzin een naam':'Pick a nickname','Jouw spelerscode':'Your player code','KOPIEER':'COPY','GEKOPIEERD':'COPIED','GEBRUIK':'USE','CODE VAN JE ANDERE APPARAAT':'CODE FROM YOUR OTHER DEVICE',
+  'Gewist. Het spel start opnieuw op.':'Deleted. The game will restart.','Bezig...':'Working...','Verzin een naam':'Pick a nickname','Deze maand':'This month','Toren vandaag':"Today's tower",'Wereldplek':'World rank','Record':'Best','Jouw spelerscode':'Your player code','KOPIEER':'COPY','GEKOPIEERD':'COPIED','GEBRUIK':'USE','CODE HIER':'CODE HERE',
   'Speel je op een ander apparaat? Vul daar deze code in, dan ben je dezelfde speler.':'Playing on another device? Enter this code there and you are the same player.',
   'Die code klopt niet. Het zijn 12 tekens.':'That code is not right. It has 12 characters.','Dit is je eigen code al.':'That is already your own code.',
   'Geen speler met die code gevonden. Controleer hem nog even.':'No player found with that code. Please check it.',
@@ -1822,7 +1834,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.0 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.0';
+  $('verBtn').textContent=TESTMODUS?'v13.1 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.1';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -1956,7 +1968,7 @@ function renderDoel(){
   if(dtab==='pas')renderPass();
 }
 function openDoel(tab){if(tab)dtab=tab;document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x.dataset.dt===dtab));renderDoel();show('doelP')}
-$('toDoel').onclick=()=>openDoel();$('doelBack').onclick=showMenu;
+$('toMis').onclick=()=>openDoel('mis');$('toBek').onclick=()=>openDoel('bek');$('toPas').onclick=()=>openDoel('pas');$('doelBack').onclick=showMenu;
 document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{dtab=b.dataset.dt;document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x===b));renderDoel()});
 $('pasList').addEventListener('click',e=>{const g=e.target.closest('[data-pg]'),q=e.target.closest('[data-pp]'),P=pas(),t=pasTrede();
   if(g){const n=+g.dataset.pg;if(n>t||P.g.includes(n))return;P.g.push(n);save.coins+=PAS_GRATIS(n)}
@@ -2046,7 +2058,7 @@ async function stuurScore(h){
 }
 function rkRegels(lijst,mijn){
   if(!lijst)return boards.fout?'':'<li><span></span><span>Laden...</span><span></span></li>';
-  if(!lijst.length)return '<li><span></span><span>Nog geen scores. Wees de eerste!</span><span></span></li>';
+  if(!lijst.length)return '<li><span></span><span>Nog niemand in deze lijst. Zet jezelf erin!</span><span></span></li>';
   let out=lijst.map((r,i)=>{const ik=save.naam&&r.naam===save.naam&&r.score===mijn;
     return `<li class="${ik?'me':''}"><span>${i+1}</span><span>${esc(r.naam)}</span><span>${r.score} m</span></li>`}).join('');
   const pos=lijst.findIndex(r=>save.naam&&r.naam===save.naam);
@@ -2069,6 +2081,10 @@ function renderLive(){
     ? '<b>'+esc(save.naam)+'</b> &middot; '+(w?save.best:monthBest())+' m'
     : 'Verzin hierboven een naam om mee te doen. Gebruik niet je echte naam: iedereen kan de lijst zien.';
   $('liveFout').hidden=!boards.fout;
+  $('mRec').textContent=save.best||0;
+  $('mMaand').textContent=monthBest()||0;
+  $('mToren').textContent=toren().best||0;
+  const pl2=wereldPlek();$('mPlek').textContent=pl2?'#'+pl2:'-';
   $('spidBox').hidden=!save.naam;
   if(save.naam)$('spidCode').textContent=codeToon(deviceId());
 }
