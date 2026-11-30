@@ -95,6 +95,12 @@ Staan die erin, dan gebruikt de bouwer automatisch jouw sleutel in plaats van de
 
 ⚠️ Bewaar die sleutel daarna héél goed. Zonder die sleutel kun je geen updates meer uitbrengen.
 
+## Optioneel: dagklassement voor de Dagelijkse Toren
+
+De Toren werkt gewoon zonder dit. Wil je ook een lijstje met de beste spelers
+van vandaag, plak dan `supabase/toren.sql` in Supabase → SQL Editor → Run.
+Eén keer, daarna gaat het vanzelf.
+
 ## Het spel aanpassen
 
 Bijna alle instellingen staan bovenaan het `<script>`-gedeelte in `index.html`,
@@ -106,3 +112,4 @@ in gewone lijstjes met Nederlandse namen:
 - `BAZEN` – hoe sterk elke eindbaas is
 - `PRESTATIES` – de bekers
 - `SPEL` – springkracht, snelheid, zwaartekracht
+- `TOREN_POG` – aantal pogingen per dag in de Dagelijkse Toren
