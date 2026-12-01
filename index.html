@@ -421,7 +421,9 @@ const FASEN=[
   {naam:'Noorderlicht', tot:4200,decor:'noorderlicht', lucht:['#0b2a3a','#1f5a5a'],gat:[74,158], breed:59, beweeg:.24,verdwijn:.2, breek:.29,lift:.14,veer:.07,monster:.06,vleer:.04,spook:.07,bliksem:false,meteoor:false,zw:1,  snel:1.25,gevaar:1,  zuig:0, baas:{naam:'IJskoning',    kleur:['#e8fbff','#5ab0d8']}},
   {naam:'Ruimte',       tot:5200,decor:'ruimte',       lucht:['#04041a','#1c1250'],gat:[80,175], breed:55, beweeg:.27,verdwijn:.21,breek:.32,lift:.15,veer:.06,monster:.06,vleer:0,  spook:.06,bliksem:false,meteoor:true, zw:.8, snel:1.35,gevaar:1.1,zuig:0, baas:{naam:'Ruimte-Mopper',kleur:['#7fffb0','#1f7a5a']}},
   {naam:'Melkweg',      tot:6300,decor:'melkweg',      lucht:['#1a0630','#4a1460'],gat:[88,180], breed:51, beweeg:.3, verdwijn:.24,breek:.36,lift:.16,veer:.05,monster:.07,vleer:.04,spook:.07,bliksem:false,meteoor:true, zw:.82,snel:1.45,gevaar:1.3,zuig:0, baas:{naam:'Sterrenvreter',kleur:['#ff9ae8','#6a2a9c']}},
-  {naam:'Zwart Gat',    tot:7800,decor:'zwartgat',     lucht:['#000000','#16002a'],gat:[110,185],breed:44, beweeg:.34,verdwijn:.32,breek:.5, lift:.2, veer:.03,monster:.1, vleer:.06,spook:.09,bliksem:true, meteoor:true, zw:.85,snel:1.75,gevaar:1.9,zuig:38,baas:{naam:'De Leegte',    kleur:['#9a6aff','#1a0030']}}];
+  {naam:'Zwart Gat',    tot:7800,decor:'zwartgat',     lucht:['#000000','#16002a'],gat:[110,185],breed:44, beweeg:.34,verdwijn:.32,breek:.5, lift:.2, veer:.03,monster:.1, vleer:.06,spook:.09,bliksem:true, meteoor:true, zw:.85,snel:1.75,gevaar:1.9,zuig:38,baas:{naam:'De Leegte',    kleur:['#9a6aff','#1a0030']}},
+  {naam:'De Andere Kant',tot:9100, decor:'anderekant',  lucht:['#fff4e2','#ffcdeb'],gat:[100,168],breed:46, beweeg:.30,verdwijn:.26,breek:.40,lift:.26,veer:.17,monster:.08,vleer:.05,spook:.12,bliksem:false,meteoor:false,zw:.70,snel:1.55,gevaar:1.6,zuig:0, baas:{naam:'Spiegelwachter',kleur:['#ffffff','#ff8ad0']}},
+  {naam:'Het Weefsel',  tot:10600,decor:'weefsel',     lucht:['#04101a','#0a3442'],gat:[108,170],breed:42, beweeg:.36,verdwijn:.34,breek:.52,lift:.22,veer:.05,monster:.11,vleer:.07,spook:.14,bliksem:true, meteoor:true, zw:.90,snel:1.85,gevaar:2.0,zuig:26,baas:{naam:'De Wever',      kleur:['#46f5d0','#0b3a4a']}}];
 const LEVEL10_STUK=1500;
 // Eindbazen per level: hp = hoeveel klappen, snel = hoe snel hij beweegt,
 // schiet = om de hoeveel seconden hij bommen gooit (0 = nooit), bommen = hoeveel tegelijk.
@@ -434,7 +436,10 @@ const BAZEN={
   7:{hp:4,snel:105,schiet:1.9,bommen:2},
   8:{hp:4,snel:115,schiet:1.6,bommen:2},
   9:{hp:5,snel:130,schiet:1.3,bommen:3},
-  10:{hp:6,snel:150,schiet:1, bommen:3}};
+  10:{hp:6,snel:150,schiet:1, bommen:3},
+  11:{hp:6,snel:140,schiet:1.2,bommen:3},
+  12:{hp:7,snel:165,schiet:.9, bommen:4}};
+const BAAS_LAATSTE=BAZEN[Math.max(...Object.keys(BAZEN).map(Number))];
 const BLASTER_TIJD=6;
 const FEVER_TIJD=6;            // GOUDKOORTS: zo lang dubbele munten + magneet
 const FEVER_REEKS=8;           // zoveel munten snel achter elkaar = GOUDKOORTS
@@ -561,10 +566,12 @@ const EN={
   // levels en bazen
   'Weide':'Meadow','Boomtoppen':'Treetops','Wolkenland':'Cloudland','Snoepland':'Candyland','Zonsondergang':'Sunset','Onweer':'Thunderstorm','Noorderlicht':'Northern Lights',
   'Ruimte':'Space','Melkweg':'Milky Way','Zwart Gat':'Black Hole',
+  'De Andere Kant':'The Other Side','Het Weefsel':'The Weave',
   'Boomgrom':'Grumbletree','Wolkenreus':'Cloud Giant','Suikerspin':'Cotton Candy','Zonnekoning':'Sun King','Donderbol':'Thunderball','IJskoning':'Ice King',
   'Ruimte-Mopper':'Space Grump','Sterrenvreter':'Star Eater','De Leegte':'The Void',
+  'Spiegelwachter':'Mirror Keeper','De Wever':'The Weaver',' · Diepte ':' · Depth ',
   // in het spel
-  'TIK LINKS OF RECHTS':'TAP LEFT OR RIGHT','Inhouden = steeds sneller':'Hold = faster and faster','LEVEL 1 · 10 levels te gaan':'LEVEL 1 · 10 levels to go',
+  'TIK LINKS OF RECHTS':'TAP LEFT OR RIGHT','Inhouden = steeds sneller':'Hold = faster and faster',' levels te gaan':' levels to go',
   'START OP LEVEL ':'START AT LEVEL ',' ONTDEKT!':' DISCOVERED!','LEVEL 10 · NOG HOGER':'LEVEL 10 · EVEN HIGHER','JE VERSLOEG':'YOU BEAT','NIEUW RECORD':'NEW RECORD','Ga zo door!':'Keep going!',
   'EINDBAAS VERSLAGEN':'BOSS DEFEATED','EINDBAAS':'BOSS','GELUK GEHAD!':'LUCKY!','Baas ontweken':'Boss dodged','Spring op zijn hoofd!':'Jump on its head!','Op zijn hoofd!':'On its head!',
   'RAAK!':'HIT!','PLET! +':'SQUASH! +','MISSIE KLAAR!':'MISSION COMPLETE!','Schild kapot!':'Shield broken!','SCHILD!':'SHIELD!','RAKET!!!':'ROCKET!!!','RAKET':'ROCKET',
@@ -663,8 +670,14 @@ const segs=[];
 function segAt(m){
   while(!segs.length||segs[segs.length-1].end<=m){
     const i=segs.length;
-    if(i<FASEN.length)segs.push({def:FASEN[i],start:i?FASEN[i-1].tot:0,end:FASEN[i].tot,ronde:1,nr:i+1});
-    else{const prev=segs[i-1];segs.push({def:FASEN[FASEN.length-1],start:prev.end,end:prev.end+LEVEL10_STUK,ronde:i-FASEN.length+2,nr:i+1})}
+    if(i<FASEN.length)segs.push({def:FASEN[i],start:i?FASEN[i-1].tot:0,end:FASEN[i].tot,ronde:1,nr:i+1,wereld:i+1});
+    else{
+      // Voorbij de laatste wereld begint Diepte 2: alle werelden opnieuw, maar zwaarder.
+      // nr blijft doorlopen, want daarmee wordt onthouden welke eindbaas al verslagen is.
+      const prev=segs[i-1], k=(i-FASEN.length)%FASEN.length;
+      segs.push({def:FASEN[k],start:prev.end,end:prev.end+LEVEL10_STUK,
+                 ronde:((i-FASEN.length)/FASEN.length|0)+2,nr:i+1,wereld:k+1});
+    }
   }
   return segs.find(s=>m>=s.start&&m<s.end)||segs[0];
 }
@@ -782,7 +795,9 @@ const SFEER={
   noorderlicht: {akkoord:[62,65,69,74],tinkel:true},
   ruimte:       {akkoord:[48,55,62],brom:true,tinkel:true},
   melkweg:      {akkoord:[52,59,64,71],brom:true,tinkel:true},
-  zwartgat:     {akkoord:[43,46,50],brom:true,donker:true}};
+  zwartgat:     {akkoord:[43,46,50],brom:true,donker:true},
+  anderekant:   {akkoord:[64,68,71,75],tinkel:true},
+  weefsel:      {akkoord:[45,52,57,64],brom:true,tinkel:true,donker:true}};
 const mf=n=>440*Math.pow(2,(n-69)/12);
 let amb=null;
 function ambInit(){
@@ -954,8 +969,8 @@ function genLoop(){
         const ay=by+135,a1={x:rndg(20,110),y:ay,by:ay,w:80,type:'normaal'},a2={x:rndg(W-190,W-100),y:ay+40,by:ay+40,w:80,type:'normaal'};plats=plats.filter(q=>![a1,a2].some(a=>Math.abs(q.y-a.y)<28&&q.x<a.x+a.w+10&&q.x+q.w>a.x-10));plats.push(a1,a2);
         items.push({k:'blaster',pl:grand()<.5?a1:a2,dx:40});
         topY=Math.min(topY,ay);hold=seg.nr;
-        const st=bossStats(seg.nr,seg.ronde);
-        boss={nr:seg.nr,def:seg.def.baas,x:W/2,y:by,hp:st.hp,max:st.hp,vx:st.snel*(grand()<.5?-1:1),schiet:st.schiet,bommen:st.bommen,inv:0,shootT:2.5,active:false,dead:false,dy:0,ronde:seg.ronde,enter:0,flashT:0};
+        const st=bossStats(seg.wereld,seg.ronde);
+        boss={nr:seg.nr,wereld:seg.wereld,def:seg.def.baas,x:W/2,y:by,hp:st.hp,max:st.hp,vx:st.snel*(grand()<.5?-1:1),schiet:st.schiet,bommen:st.bommen,inv:0,shootT:2.5,active:false,dead:false,dy:0,ronde:seg.ronde,enter:0,flashT:0};
         break;
       }
     }
@@ -1065,8 +1080,8 @@ function die(cause){
   $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';
   setTimeout(()=>{if(state==='dead')$('dead').hidden=false},800);
 }
-const lvl=sg=>Math.min(sg.nr,FASEN.length);
-const faseLabel=sg=>'Level '+lvl(sg)+' · '+sg.def.naam+(sg.ronde>1?' '+sg.ronde:'');
+const lvl=sg=>sg.wereld||Math.min(sg.nr,FASEN.length);
+const faseLabel=sg=>'Level '+lvl(sg)+' · '+sg.def.naam+(sg.ronde>1?' · Diepte '+sg.ronde:'');
 function revive(){
   revived=true;state='play';show('');$('pauseBtn').hidden=false;
   const y=camY+H*.72;mons=mons.filter(m=>Math.abs(m.y-y)>220);bombs=[];bolts=[];meteors=[];
@@ -1214,8 +1229,8 @@ function update(dt){
   gen();
   if(p.y-PH/2>camY+H+10-leegte){if(nets>0)rescue();else die('val')}
 }
-function bossStats(nr,ronde){
-  const L=Math.min(nr,FASEN.length),B=BAZEN[L]||BAZEN[BAZEN.length-1],extra=Math.min(3,ronde-1);
+function bossStats(wereld,ronde){
+  const L=Math.min(wereld,FASEN.length),B=BAZEN[L]||BAAS_LAATSTE,extra=Math.min(3,ronde-1);
   return{hp:B.hp+extra,snel:B.snel+extra*10,schiet:B.schiet?Math.max(.8,B.schiet-extra*.15):0,bommen:B.bommen};
 }
 function bossHit(dmg,fromStomp){
@@ -1227,7 +1242,7 @@ function bossHit(dmg,fromStomp){
   else if(fromStomp)txt.push(pop('RAAK!',b.x,b.y-80,true));
 }
 function bossDefeat(){
-  const b=boss;b.dead=true;b.dy=-260;bossDone[b.nr]=true;hold=null;bombs=[];const v=addCoins(15+Math.min(b.nr,10)*5);
+  const b=boss;b.dead=true;b.dy=-260;bossDone[b.nr]=true;hold=null;bombs=[];const v=addCoins(15+Math.min(b.wereld||b.nr,FASEN.length)*5+((b.ronde||1)-1)*15);
   track('baas',1);if(!baasRaak)track('schoonbaas',1);addXP(20);hitStop=.15;
   banner={t:2.6,k:'EINDBAAS VERSLAGEN',s:'+'+v+' munten'};tune([523,659,784,1046,1318]);flash=.25;shake=.5;jump(1.5);p.inv=1;
   for(let k=0;k<40;k++)parts.push({x:b.x,y:b.y,vx:rnd(-320,320),vy:rnd(-420,100),t:1.1,t0:1.1,c:pickOne(['#ffd75e',b.def.kleur[0],'#fffaf0','#ff4d6d']),s:rnd(5,11),round:true});
@@ -1248,7 +1263,7 @@ function updateBoss(dt){
     banner={t:2.4,k:'GELUK GEHAD!',s:'Baas ontweken'};tune([659,784,988]);gen();return}
   const dx=p.x-b.x,dy=p.y-b.y,R=48;
   if(Math.abs(dx)<R+12&&dy<-R*.35&&dy>-R-30&&p.vy>0&&b.inv<=0)bossHit(1,true);
-  else if(Math.hypot(dx,dy)<R+12&&b.inv<=0&&p.inv<=0){p.vx=Math.sign(dx||1)*380;if(Math.min(b.nr,FASEN.length)>=4)hurt('baas');else{p.vy=Math.max(p.vy,200);p.inv=.5;txt.push(pop('Op zijn hoofd!',p.x,p.y-40,true))}}
+  else if(Math.hypot(dx,dy)<R+12&&b.inv<=0&&p.inv<=0){p.vx=Math.sign(dx||1)*380;if((b.wereld||Math.min(b.nr,FASEN.length))>=4)hurt('baas');else{p.vy=Math.max(p.vy,200);p.inv=.5;txt.push(pop('Op zijn hoofd!',p.x,p.y-40,true))}}
   for(const bm of bombs){bm.vy+=500*dt;bm.y+=bm.vy*dt;bm.x+=bm.vx*dt;if(Math.hypot(p.x-bm.x,p.y-bm.y)<22){bm.hit=true;hurt('baas')}}
   bombs=bombs.filter(bm=>!bm.hit&&bm.y<camY+H+40);
 }
@@ -1453,6 +1468,107 @@ const DECOR={
     layer(.12,1100,(k,y)=>{const x=W*.25+hash(k)*W*.5;ctx.save();ctx.translate(x,y);ctx.rotate(time*.1);for(let arm=0;arm<2;arm++){for(let i=0;i<40;i++){const t=i/40*4,rr=t*20;ctx.globalAlpha=a*(1-i/40)*.8;ctx.fillStyle=i%3?'#ffd6ff':'#bfe8ff';ctx.beginPath();ctx.arc(Math.cos(t+arm*Math.PI)*rr,Math.sin(t+arm*Math.PI)*rr*.5,2.4-i/25,0,7);ctx.fill()}}ctx.restore();ctx.globalAlpha=a;
       const cg=ctx.createRadialGradient(x,y,2,x,y,22);cg.addColorStop(0,'#fff');cg.addColorStop(1,'rgba(255,220,255,0)');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.fill()});
     if(shoot&&shoot.t>0){ctx.strokeStyle='rgba(255,255,255,'+shoot.t+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-60,shoot.y-30);ctx.stroke()}
+  },
+
+  /* WERELD 11 - DE ANDERE KANT
+     Je bent door het zwarte gat heen en komt er aan de andere kant uit.
+     Alles is omgedraaid: licht in plaats van donker, en de zon hangt onder je. */
+  anderekant(a){
+    const cx=W/2, cy=H*.80;
+    // zon onder je, met zachte rand
+    const zon=ctx.createRadialGradient(cx,cy,10,cx,cy,H*.72);
+    zon.addColorStop(0,'rgba(255,255,255,'+(.95*a)+')');
+    zon.addColorStop(.18,'rgba(255,240,200,'+(.7*a)+')');
+    zon.addColorStop(.52,'rgba(255,190,225,'+(.3*a)+')');
+    zon.addColorStop(1,'rgba(255,210,235,0)');
+    ctx.fillStyle=zon;ctx.fillRect(0,0,W,H);
+    // stralen die langzaam draaien
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(time*.06);
+    for(let i=0;i<14;i++){
+      ctx.rotate(Math.PI*2/14);
+      ctx.fillStyle='rgba(255,255,255,'+(.055*a*(.6+.4*Math.sin(time*.8+i)))+')';
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-26,-H*1.15);ctx.lineTo(26,-H*1.15);ctx.fill();
+    }
+    ctx.restore();
+    // spiegelscherven die zachtjes zweven
+    for(let i=0;i<13;i++){
+      const sx=((i*149+((time*9+i*31)%420))%(W+140))-70;
+      const sy=((i*97+time*5)%(H+180))-90;
+      const r=time*(.25+i%4*.08)+i;
+      const g=10+(i%5)*5;
+      ctx.save();ctx.translate(sx,sy);ctx.rotate(r);
+      ctx.fillStyle='rgba(255,255,255,'+(.26*a)+')';
+      ctx.beginPath();ctx.moveTo(0,-g);ctx.lineTo(g*.62,0);ctx.lineTo(0,g);ctx.lineTo(-g*.62,0);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(255,160,220,'+(.5*a)+')';ctx.lineWidth=1.1;ctx.stroke();
+      ctx.restore();
+    }
+    // omgekeerde heuvels die van bovenaf naar beneden hangen
+    const top=-((camY*.12)%180);
+    ctx.fillStyle='rgba(255,255,255,'+(.17*a)+')';
+    ctx.beginPath();ctx.moveTo(-20,top);
+    for(let x=-20;x<=W+20;x+=26)ctx.lineTo(x,top+34+Math.sin(x*.035+1.7)*20);
+    ctx.lineTo(W+20,top-60);ctx.lineTo(-20,top-60);ctx.fill();
+  },
+
+  /* WERELD 12 - HET WEEFSEL
+     De wereld zelf valt uit elkaar. Je ziet de draden waar alles van gemaakt is,
+     en sommige knappen terwijl je klimt. */
+  weefsel(a){
+    starsDraw(a*.25,.012);
+    // donkere rand eromheen, dan springen de draden eruit
+    const vig=ctx.createRadialGradient(W/2,H*.45,H*.2,W/2,H*.45,H*.8);
+    vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,'+(.55*a)+')');
+    ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+    const S=52, off=(camY*.3)%S, t=time;
+    // het weefsel zelf
+    ctx.lineCap='round';
+    for(let gx=-S;gx<=W+S;gx+=S){
+      const w=.30+.26*Math.sin(t*1.1+gx*.05);
+      ctx.strokeStyle='rgba(90,255,218,'+(w*a)+')';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(gx+Math.sin(t*.6+gx)*4,0);
+      ctx.bezierCurveTo(gx-6,H*.33,gx+6,H*.66,gx-Math.sin(t*.6+gx)*4,H);ctx.stroke();
+    }
+    for(let gy=-S;gy<=H+S;gy+=S){
+      const y=gy+off, w=.26+.24*Math.cos(t*.9+y*.04);
+      ctx.strokeStyle='rgba(90,255,218,'+(w*a)+')';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(0,y+Math.cos(t*.5+y)*3);
+      ctx.bezierCurveTo(W*.33,y-4,W*.66,y+4,W,y-Math.cos(t*.5+y)*3);ctx.stroke();
+    }
+    // knooppunten die oplichten
+    for(let gx=-S;gx<=W+S;gx+=S)for(let gy=-S;gy<=H+S;gy+=S){
+      const y=gy+off, pl=.5+.5*Math.sin(t*2+gx*.07+y*.05);
+      if(pl<.45)continue;
+      const k=(pl-.45)/.55;
+      ctx.fillStyle='rgba(200,255,246,'+(k*.9*a)+')';
+      ctx.beginPath();ctx.arc(gx,y,1.8+k*3.4,0,7);ctx.fill();
+      if(k>.75){ctx.strokeStyle='rgba(120,255,230,'+((k-.75)*2*a)+')';ctx.lineWidth=1;
+        ctx.beginPath();ctx.arc(gx,y,6+k*5,0,7);ctx.stroke()}
+    }
+    // gaten in het weefsel, met licht erachter
+    for(let i=0;i<3;i++){
+      const ph=((t*.16+i*.37)%1);
+      if(ph>.8)continue;
+      const k=Math.sin(ph/.8*Math.PI);
+      const hx=((i*157+83)%(W-60))+30, hy=((i*211+camY*.3)%(H+160))-80;
+      const gg=ctx.createRadialGradient(hx,hy,1,hx,hy,26+k*16);
+      gg.addColorStop(0,'rgba(255,255,255,'+(k*.5*a)+')');
+      gg.addColorStop(.5,'rgba(120,255,230,'+(k*.22*a)+')');
+      gg.addColorStop(1,'rgba(10,52,66,0)');
+      ctx.fillStyle=gg;ctx.beginPath();ctx.arc(hx,hy,26+k*16,0,7);ctx.fill();
+    }
+    // draden die losscheuren
+    for(let i=0;i<5;i++){
+      const ph=(t*.24+i*.21)%1;
+      if(ph>.7)continue;
+      const f=1-ph/.7;
+      const sx=((i*263+41)%W), sy=((i*191+camY*.3)%(H+140))-70;
+      ctx.strokeStyle='rgba(255,130,195,'+(f*.8*a)+')';
+      ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(sx,sy);
+      let px=sx,py=sy;
+      for(let k=0;k<7;k++){px+=Math.sin(i*3+k*1.9)*22;py+=15;ctx.lineTo(px,py)}
+      ctx.stroke();
+    }
+    ctx.lineCap='butt';
   }
 };
 let leaves=Array.from({length:14},()=>({x:Math.random()*W,y:Math.random()*900,r:Math.random()*6,v:rnd(40,80)})),farBolt=null,shoot=null;
@@ -1676,6 +1792,7 @@ function drawCoin(c){
     ctx.beginPath();ctx.moveTo(sx,sy-z);ctx.lineTo(sx+z*.35,sy);ctx.lineTo(sx,sy+z);ctx.lineTo(sx-z*.35,sy);ctx.closePath();ctx.fill()}
 }
 function outlined(s,x,y,size,fill,lw){ctx.font=size+'px "Lilita One",sans-serif';ctx.lineWidth=lw||size*.16;ctx.strokeStyle=OUT;ctx.lineJoin='round';ctx.strokeText(s,x,y);ctx.fillStyle=fill;ctx.fillText(s,x,y)}
+function omrand(s,x,y,fill,lw){ctx.lineWidth=lw||3;ctx.strokeStyle=OUT;ctx.lineJoin='round';ctx.strokeText(s,x,y);ctx.fillStyle=fill;ctx.fillText(s,x,y)}
 function drawLeegte(){
   if(leegte<1||state==='menu')return;
   const top=H-leegte;
@@ -1754,11 +1871,12 @@ function draw(){
     const sg=segAt(Math.max(0,height)),pr=clamp((height-sg.start)/(sg.end-sg.start),0,1),bw=110,bx=W/2-bw/2;
     ctx.fillStyle='#1b134050';ctx.beginPath();ctx.roundRect(bx,58,bw,5,2.5);ctx.fill();
     ctx.fillStyle=sg.def.baas?'#ff4d6d':'#3ddc97';ctx.beginPath();ctx.roundRect(bx,58,Math.max(5,bw*pr),5,2.5);ctx.fill();
-    ctx.font='900 9.5px Nunito,sans-serif';ctx.fillStyle='#fffaf0';ctx.globalAlpha=.85;ctx.fillText('LV '+lvl(sg)+' · '+sg.def.naam.toUpperCase(),W/2,75);ctx.globalAlpha=1;
+    ctx.font='900 9.5px Nunito,sans-serif';ctx.globalAlpha=.85;
+    omrand('LV '+lvl(sg)+' · '+sg.def.naam.toUpperCase()+(sg.ronde>1?' · DIEPTE '+sg.ronde:''),W/2,75,'#fffaf0',2.6);ctx.globalAlpha=1;
     // munten
-    ctx.textAlign='left';ctx.fillStyle='#1b134048';ctx.beginPath();ctx.roundRect(12,15,74,26,13);ctx.fill();
+    ctx.textAlign='left';ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(12,15,74,26,13);ctx.fill();
     const cg=ctx.createRadialGradient(22,25,1,25,28,8);cg.addColorStop(0,'#fff1a8');cg.addColorStop(1,'#e0a000');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(25,28,7.5,0,7);ctx.fill();
-    ctx.font='15px "Lilita One",sans-serif';ctx.fillStyle='#ffc531';ctx.fillText(save.coins,37,34);
+    outlined(save.coins,37,34,15,'#ffc531',2.6);
     if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.fillText('PRO',14,54)}
     if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.fillText('RANDJE x'+randReeks,14,pro()?68:56)}
     if(p.shield>0){ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(98,17);ctx.lineTo(108,21);ctx.lineTo(107,32);ctx.lineTo(98,38);ctx.lineTo(89,32);ctx.lineTo(88,21);ctx.closePath();ctx.fill();ctx.stroke()}
@@ -1794,7 +1912,7 @@ function draw(){
       ctx.beginPath();ctx.moveTo(cx+s2*26,cy);ctx.lineTo(cx-s2*14,cy-28);ctx.lineTo(cx-s2*14,cy+28);ctx.closePath();ctx.fill()}
     ctx.globalAlpha=1;
     ctx.textAlign='center';ctx.globalAlpha=.75+Math.sin(time*5)*.25;outlined('TIK LINKS OF RECHTS',W/2,H*.6,28,'#fffaf0',6);ctx.globalAlpha=1;
-    ctx.font='800 15px Nunito,sans-serif';ctx.fillStyle='#fffaf0';ctx.fillText('Inhouden = steeds sneller',W/2,H*.6+26);
+    ctx.font='800 15px Nunito,sans-serif';omrand('Inhouden = steeds sneller',W/2,H*.6+26,'#fffaf0',3);
     const hx=W/2+(Math.sin(time*2.5)>0?1:-1)*110,hy=H*.68;ctx.fillStyle='#fffaf0';ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(hx-12,hy,24,40,12);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(hx,hy-4,6,0,7);ctx.fill();ctx.stroke();
   }
   if(banner){const a=clamp(Math.min(banner.t*3,(2.6-banner.t)*7),0,1),y=H*.2;ctx.globalAlpha=a;ctx.textAlign='center';
@@ -1822,7 +1940,7 @@ function toX(e){const r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.w
 const fingers=new Map();
 function steer(){let d=0,t=-1;for(const f of fingers.values())if(f.t>t){t=f.t;d=f.d}d=d||keyDir;return state==='play'&&modNow().spiegel?-d:d}
 let tapFx=0,tapT=0;
-function begin(){playStart=time;state='play';$('pauseBtn').hidden=false;jump(1);banner=startLvl>1?{t:2.6,k:'START OP LEVEL '+startLvl,s:FASEN[startLvl-1].naam}:{t:2.6,k:'LEVEL 1 · 10 levels te gaan',s:FASEN[0].naam}}
+function begin(){playStart=time;state='play';$('pauseBtn').hidden=false;jump(1);banner=startLvl>1?{t:2.6,k:'START OP LEVEL '+startLvl,s:FASEN[startLvl-1].naam}:{t:2.6,k:'LEVEL 1 · '+FASEN.length+' levels te gaan',s:FASEN[0].naam}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();
   if(state==='dead'){if(deadT>1&&!$('dead').hidden)again();return}
   if(state==='ready')begin();
@@ -1856,7 +1974,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.5 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.5';
+  $('verBtn').textContent=TESTMODUS?'v13.6 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.6';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
