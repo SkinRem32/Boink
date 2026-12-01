@@ -11,6 +11,9 @@ name: iPhone-app bouwen
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -109,3 +112,22 @@ jobs:
           name: BOINK-ios-ongetekend
           path: app/ios/App/BOINK-ios-ongetekend.ipa
           if-no-files-found: error
+
+      # Zet het iPhone-bestand ook bij de nieuwste release, naast de Android-app,
+      # zodat alles op een plek staat. Lukt dat niet (nog geen release), dan
+      # blijft het bestand gewoon hierboven als download staan.
+      - name: Bij de nieuwste release zetten
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: app/ios/App
+        run: |
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+          if [ -z "$TAG" ]; then
+            echo "Nog geen release gevonden - overgeslagen."
+            exit 0
+          fi
+          echo "Uploaden naar release $TAG"
+          gh release upload "$TAG" BOINK-ios-ongetekend.ipa \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Klaar. Staat nu bij https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"

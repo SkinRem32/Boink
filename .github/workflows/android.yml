@@ -130,19 +130,47 @@ jobs:
           tag_name: v${{ steps.ver.outputs.versie }}-b${{ steps.ver.outputs.build }}
           name: BOINK! v${{ steps.ver.outputs.versie }}
           body: |
-            ## BOINK! v${{ steps.ver.outputs.versie }} — Android-app
+            ## BOINK! v${{ steps.ver.outputs.versie }}
 
-            **Installeren op je telefoon**
-            1. Tik hieronder op **BOINK.apk**.
+            ### 👉 Doorsturen naar vrienden? Stuur ze deze ene link:
+            ### **https://skinrem32.github.io/Boink/downloaden.html**
+            Die pagina ziet zelf of iemand Android of een iPhone heeft en wijst
+            de goede weg. Werkt ook op de pc.
+
+            ---
+
+            ### 🤖 Android — echte app
+            1. Download hieronder **BOINK.apk**.
             2. Open het bestand als het gedownload is.
-            3. Android vraagt eenmalig om installeren uit deze bron toe te staan. Toestaan.
+            3. Android waarschuwt dat de app niet uit de Play Store komt.
+               Kies **Toch downloaden** → **Instellingen** → schuif aan →
+               **Toch installeren**. Dat hoeft maar één keer.
             4. Klaar — BOINK! staat tussen je apps.
 
-            **Doorsturen naar vrienden?** Stuur ze deze link:
+            Directe link die altijd naar de nieuwste versie wijst:
             `https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk`
-            Die link wijst altijd naar de nieuwste versie.
 
-            **Liever zonder installeren (ook op pc):** https://skinrem32.github.io/Boink/
+            ### 🍎 iPhone & iPad — op je beginscherm
+            Apple staat zelf installeren niet toe, dus zo gaat het op een iPhone:
+            1. Open **https://skinrem32.github.io/Boink/** in **Safari**.
+            2. Tik onderin op het deel-knopje (vierkantje met pijltje omhoog).
+            3. Kies **Zet op beginscherm** → **Voeg toe**.
+
+            Je krijgt een eigen icoontje, schermvullend, en je hoogscores blijven
+            bewaard. Precies hetzelfde als de app. Een echte App Store-app kan
+            zodra er een Apple-ontwikkelaarsaccount is.
+
+            Staat er een `BOINK-ios-ongetekend.ipa` bij deze release? Dat is de
+            iOS-bouw voor ontwikkelaars (Xcode of sideloaden) — die kan je niet
+            zomaar op een iPhone zetten.
+
+            ### 💻 Zonder iets te installeren
+            https://skinrem32.github.io/Boink/
+
+            ---
+
+            `BOINK-playstore.aab` is alleen voor Google Play — dat bestand kan je
+            niet installeren.
 
             Bouw ${{ steps.ver.outputs.build }}
           files: |

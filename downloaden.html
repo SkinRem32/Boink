@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BOINK! downloaden</title>
+<meta name="description" content="BOINK! op je telefoon zetten — Android of iPhone.">
+<meta name="theme-color" content="#1b1340">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="BOINK! downloaden">
+<meta property="og:description" content="Zet BOINK! op je telefoon — Android of iPhone.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1340;--mayo:#fffaf0;--yel:#ffc531;--yel2:#ffd34a;--co:#ff4d6d;--co2:#d93a56;--mint:#3ddc97;--sky:#7fe3ff;--grey:#c9ced6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:
+  radial-gradient(1100px 620px at 50% -12%,#3b2a78 0%,#1b1340 62%),
+  var(--ink);
+  font:16px/1.55 Nunito,system-ui,-apple-system,sans-serif;color:var(--mayo);
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  padding:calc(26px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+header{text-align:center;margin-bottom:26px}
+.logo{display:inline-block;font:400 clamp(54px,17vw,86px)/.9 "Lilita One",sans-serif;color:var(--yel);
+  letter-spacing:2px;text-shadow:0 5px 0 var(--co),0 10px 0 var(--co2),0 18px 28px #1b134070;transform:rotate(-4deg)}
+.tag{margin-top:16px;font-weight:800;font-size:16px;color:#fffaf0cc;letter-spacing:.3px}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;max-width:340px;
+  font:400 23px "Lilita One",sans-serif;letter-spacing:1px;text-decoration:none;color:#1b1340;
+  background:linear-gradient(var(--yel2),var(--yel));border-radius:19px;min-height:60px;padding:0 22px;
+  box-shadow:0 6px 0 #d19a17,0 12px 20px #1b134066,inset 0 2px 0 #ffffff80}
+.play:active{transform:translateY(3px);box-shadow:0 3px 0 #d19a17,0 6px 12px #1b134066,inset 0 2px 0 #ffffff80}
+.of{text-align:center;margin:26px 0 18px;font-weight:900;font-size:13px;letter-spacing:2.4px;color:#fffaf073}
+.of span{display:inline-block;padding:0 14px;position:relative}
+.of span::before,.of span::after{content:"";position:absolute;top:50%;width:48px;height:2px;background:#fffaf024;border-radius:2px}
+.of span::before{right:100%}.of span::after{left:100%}
+.cards{display:grid;gap:16px}
+@media(min-width:620px){.cards{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:#ffffff0f;border:2px solid #ffffff1f;border-radius:22px;padding:20px 18px 18px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:relative}
+.card.jouw{border-color:var(--mint);background:#3ddc9714;box-shadow:0 0 0 4px #3ddc9722}
+.vlag{display:none;position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--mint);color:#0d3b28;font:900 11px Nunito,sans-serif;letter-spacing:1.3px;
+  padding:4px 12px;border-radius:99px;white-space:nowrap}
+.card.jouw .vlag{display:block}
+.kop{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.kop svg{width:30px;height:30px;flex:none}
+.kop h2{font:400 26px "Lilita One",sans-serif;letter-spacing:.6px;color:var(--mayo)}
+.sub{font-weight:800;font-size:14px;color:#fffaf0a6;margin-bottom:16px}
+.knop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-height:62px;text-decoration:none;border:0;border-radius:18px;cursor:pointer;
+  font:400 22px "Lilita One",sans-serif;letter-spacing:.8px;color:#fff;
+  background:linear-gradient(#ff7088,var(--co));box-shadow:0 5px 0 var(--co2),0 10px 18px #1b134055,inset 0 2px 0 #ffffff66;
+  text-shadow:0 2px 0 #0003;padding:9px 14px}
+.knop:active{transform:translateY(3px);box-shadow:0 2px 0 var(--co2),0 5px 10px #1b134055,inset 0 2px 0 #ffffff66}
+.knop b{font:900 11.5px Nunito,sans-serif;letter-spacing:1.4px;text-shadow:none;color:#fff0f3;opacity:.92}
+ol{margin:0;padding-left:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:0 0 13px 38px;font-size:14.5px;color:#fffaf0dd}
+ol li:last-child{padding-bottom:0}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:9px;
+  background:var(--sky);color:#0d2d3b;font:900 14px Nunito,sans-serif;display:flex;align-items:center;justify-content:center}
+ol li b{color:var(--yel);font-weight:900}
+details{margin-top:15px;border-top:2px solid #ffffff1a;padding-top:13px}
+summary{cursor:pointer;font-weight:900;font-size:14px;color:var(--yel);list-style:none;display:flex;align-items:center;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details .in{padding-top:13px}
+.mt{margin-top:13px}
+.waarsch{background:#ffc5311a;border-left:3px solid var(--yel);border-radius:0 11px 11px 0;padding:11px 13px;
+  font-size:13.5px;color:#fffaf0d6;margin-top:13px}
+.waarsch b{color:var(--yel)}
+.klein{font-size:12.5px;color:#fffaf082;line-height:1.5}
+footer{margin-top:30px;text-align:center;font-size:13px;color:#fffaf078}
+footer a{color:#fffaf0b4;text-decoration:none;border-bottom:1px solid #fffaf040;padding-bottom:1px}
+footer a:active{color:var(--yel)}
+.punt{margin:0 7px;opacity:.5}
+.taal{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:9;
+  min-width:52px;min-height:40px;border-radius:14px;border:1.5px solid #ffffff5c;background:#1b1340a8;
+  color:var(--mayo);font:400 17px "Lilita One",sans-serif;letter-spacing:1px;cursor:pointer;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+</style>
+</head>
+<body>
+<button class="taal" id="taal" aria-label="Taal wisselen">EN</button>
+
+<div class="wrap">
+<header>
+  <div class="logo">BOINK!</div>
+  <p class="tag" data-nl="Spring zo hoog als je kan. Gratis, geen account nodig." data-en="Jump as high as you can. Free, no account needed.">Spring zo hoog als je kan. Gratis, geen account nodig.</p>
+  <a class="play" href="index.html">
+    <span data-nl="Nu spelen" data-en="Play now">Nu spelen</span>
+  </a>
+  <p class="klein" style="margin-top:11px" data-nl="Werkt direct in je browser, op elke telefoon en computer." data-en="Works right in your browser, on any phone or computer.">Werkt direct in je browser, op elke telefoon en computer.</p>
+</header>
+
+<div class="of"><span data-nl="of zet hem op je telefoon" data-en="or put it on your phone">of zet hem op je telefoon</span></div>
+
+<div class="cards">
+
+  <!-- ANDROID -->
+  <section class="card" id="kaartAndroid">
+    <div class="vlag" data-nl="DIT IS JOUW TELEFOON" data-en="THIS IS YOUR PHONE">DIT IS JOUW TELEFOON</div>
+    <div class="kop">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 9.5h14v8.2a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 17.7V9.5Z" fill="#3ddc97"/>
+        <path d="M5 9.5a7 7 0 0 1 14 0" fill="#3ddc97"/>
+        <circle cx="9.3" cy="6.6" r=".95" fill="#1b1340"/><circle cx="14.7" cy="6.6" r=".95" fill="#1b1340"/>
+        <path d="M7.2 4 6.1 2.3M16.8 4l1.1-1.7" stroke="#3ddc97" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="1.4" y="10.3" width="2.5" height="6.6" rx="1.25" fill="#3ddc97"/>
+        <rect x="20.1" y="10.3" width="2.5" height="6.6" rx="1.25" fill="#3ddc97"/>
+        <rect x="7.6" y="19.4" width="2.5" height="4.2" rx="1.25" fill="#3ddc97"/>
+        <rect x="13.9" y="19.4" width="2.5" height="4.2" rx="1.25" fill="#3ddc97"/>
+      </svg>
+      <h2>Android</h2>
+    </div>
+    <p class="sub" data-nl="Een echte app, ook zonder internet." data-en="A real app, works without internet too.">Een echte app, ook zonder internet.</p>
+
+    <a class="knop" id="apk" href="https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk">
+      <span data-nl="App downloaden" data-en="Download the app">App downloaden</span>
+      <b id="apkinfo">BOINK.apk</b>
+    </a>
+
+    <div class="waarsch">
+      <b data-nl="Let op:" data-en="Heads up:">Let op:</b>
+      <span data-nl="je telefoon waarschuwt dat de app niet uit de Play Store komt. Dat hoort zo — hij staat er nog niet in. Lees hieronder hoe je er doorheen komt." data-en="your phone will warn that the app is not from the Play Store. That is expected — it is not in there yet. Read below how to get past it.">je telefoon waarschuwt dat de app niet uit de Play Store komt. Dat hoort zo — hij staat er nog niet in. Lees hieronder hoe je er doorheen komt.</span>
+    </div>
+
+    <details>
+      <summary data-nl="Het lukt niet — wat nu?" data-en="It is not working — now what?">Het lukt niet — wat nu?</summary>
+      <div class="in">
+        <ol>
+          <li data-nl="<b>&quot;Dit bestand kan schadelijk zijn&quot;</b> — tik op het pijltje naast de melding en kies <b>Toch downloaden</b>." data-en="<b>&quot;This file may be harmful&quot;</b> — tap the arrow next to the message and choose <b>Download anyway</b>."><b>"Dit bestand kan schadelijk zijn"</b> — tik op het pijltje naast de melding en kies <b>Toch downloaden</b>.</li>
+          <li data-nl="<b>&quot;Je mag geen onbekende apps installeren&quot;</b> — tik op <b>Instellingen</b> in die melding en zet de schuif aan voor je browser. Ga terug en tik nog eens op het bestand." data-en="<b>&quot;You can't install unknown apps&quot;</b> — tap <b>Settings</b> in that message and turn on the switch for your browser. Go back and tap the file again."><b>"Je mag geen onbekende apps installeren"</b> — tik op <b>Instellingen</b> in die melding en zet de schuif aan voor je browser. Ga terug en tik nog eens op het bestand.</li>
+          <li data-nl="<b>&quot;Onveilige app geblokkeerd&quot;</b> — tik op <b>Meer details</b> en dan op <b>Toch installeren</b>." data-en="<b>&quot;Unsafe app blocked&quot;</b> — tap <b>More details</b> and then <b>Install anyway</b>."><b>"Onveilige app geblokkeerd"</b> — tik op <b>Meer details</b> en dan op <b>Toch installeren</b>.</li>
+          <li data-nl="Vind je het bestand niet terug? Open <b>Downloads</b> of <b>Bestanden</b> op je telefoon en tik op <b>BOINK.apk</b>." data-en="Can't find the file? Open <b>Downloads</b> or <b>Files</b> on your phone and tap <b>BOINK.apk</b>.">Vind je het bestand niet terug? Open <b>Downloads</b> of <b>Bestanden</b> op je telefoon en tik op <b>BOINK.apk</b>.</li>
+        </ol>
+        <p class="klein mt" data-nl="Nog steeds niks? Tik dan hierboven op <b>Nu spelen</b> — dat werkt altijd." data-en="Still nothing? Then tap <b>Play now</b> above — that always works.">Nog steeds niks? Tik dan hierboven op <b>Nu spelen</b> — dat werkt altijd.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- IPHONE -->
+  <section class="card" id="kaartIos">
+    <div class="vlag" data-nl="DIT IS JOUW TELEFOON" data-en="THIS IS YOUR PHONE">DIT IS JOUW TELEFOON</div>
+    <div class="kop">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="6.1" y="1.6" width="11.8" height="20.8" rx="2.9" fill="#c9ced6"/>
+        <rect x="7.4" y="3.5" width="9.2" height="16.2" rx="1.1" fill="#1b1340"/>
+        <rect x="10.4" y="2.4" width="3.2" height=".8" rx=".4" fill="#1b1340"/>
+        <circle cx="12" cy="21" r=".85" fill="#1b1340"/>
+        <path d="M12 7.2c.9-1.1 2.5-1.3 3.3-.3-1.5.9-1.3 3 .2 3.6-.5 1.4-1.6 2.9-2.5 2.9-.6 0-.8-.4-1.5-.4s-.9.4-1.5.4c-1 0-2.5-2.2-2.5-4 0-1.9 1.3-2.9 2.5-2.9.7 0 1.2.4 1.5.7Z" fill="#ffc531"/>
+      </svg>
+      <h2>iPhone &amp; iPad</h2>
+    </div>
+    <p class="sub" data-nl="Zet hem op je beginscherm, met eigen icoontje." data-en="Add it to your home screen, with its own icon.">Zet hem op je beginscherm, met eigen icoontje.</p>
+
+    <ol>
+      <li data-nl="Open deze pagina in <b>Safari</b> (niet in Chrome)." data-en="Open this page in <b>Safari</b> (not in Chrome).">Open deze pagina in <b>Safari</b> (niet in Chrome).</li>
+      <li data-nl="Tik onderin op het <b>deel-knopje</b> — het vierkantje met het pijltje omhoog." data-en="Tap the <b>share button</b> at the bottom — the square with the arrow pointing up.">Tik onderin op het <b>deel-knopje</b> — het vierkantje met het pijltje omhoog.</li>
+      <li data-nl="Kies <b>Zet op beginscherm</b>." data-en="Choose <b>Add to Home Screen</b>.">Kies <b>Zet op beginscherm</b>.</li>
+      <li data-nl="Tik op <b>Voeg toe</b>. Klaar — BOINK! staat nu tussen je apps." data-en="Tap <b>Add</b>. Done — BOINK! now sits with your apps.">Tik op <b>Voeg toe</b>. Klaar — BOINK! staat nu tussen je apps.</li>
+    </ol>
+
+    <div class="waarsch">
+      <b data-nl="Net als een echte app:" data-en="Just like a real app:">Net als een echte app:</b>
+      <span data-nl="eigen icoontje, schermvullend, en je voortgang en hoogscores blijven bewaard." data-en="its own icon, full screen, and your progress and high scores are kept.">eigen icoontje, schermvullend, en je voortgang en hoogscores blijven bewaard.</span>
+    </div>
+
+    <details>
+      <summary data-nl="Waarom geen app uit de App Store?" data-en="Why not an App Store app?">Waarom geen app uit de App Store?</summary>
+      <div class="in">
+        <p class="klein" data-nl="Apple staat niet toe dat je een app zelf op een iPhone zet. Dat mag alleen via de App Store of via TestFlight, en daar is een Apple-ontwikkelaarsaccount voor nodig (ongeveer 99 euro per jaar). Zodra dat er is kan je meetesten via TestFlight. Tot die tijd werkt de versie op je beginscherm precies hetzelfde als de app." data-en="Apple does not allow you to put an app on an iPhone yourself. That only works through the App Store or TestFlight, which needs an Apple developer account (about 99 euros a year). Once that is in place you can test along through TestFlight. Until then, the home screen version works exactly like the app.">Apple staat niet toe dat je een app zelf op een iPhone zet. Dat mag alleen via de App Store of via TestFlight, en daar is een Apple-ontwikkelaarsaccount voor nodig (ongeveer 99 euro per jaar). Zodra dat er is kan je meetesten via TestFlight. Tot die tijd werkt de versie op je beginscherm precies hetzelfde als de app.</p>
+        <p class="klein mt" data-nl="Bouw je zelf apps? Bij elke release staat ook een <b>ongetekend iOS-bestand</b> dat je met Xcode of een sideload-programma op een toestel kan zetten." data-en="Build apps yourself? Every release also carries an <b>unsigned iOS build</b> you can put on a device with Xcode or a sideloading tool.">Bouw je zelf apps? Bij elke release staat ook een <b>ongetekend iOS-bestand</b> dat je met Xcode of een sideload-programma op een toestel kan zetten.</p>
+      </div>
+    </details>
+  </section>
+
+</div>
+
+<footer>
+  <a href="index.html" data-nl="Spelen" data-en="Play">Spelen</a><span class="punt">·</span>
+  <a href="privacy.html" data-nl="Privacy" data-en="Privacy">Privacy</a><span class="punt">·</span>
+  <a href="https://github.com/SkinRem32/Boink">GitHub</a>
+  <p style="margin-top:12px" id="vers">BOINK!</p>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---- taal ---- */
+let taal = (navigator.language||'nl').toLowerCase().startsWith('nl') ? 'nl' : 'en';
+try{ const t=localStorage.getItem('boink_taal'); if(t==='nl'||t==='en') taal=t; }catch(e){}
+function zetTaal(t){
+  taal=t;
+  document.documentElement.lang=t;
+  $$('[data-nl]').forEach(el=>{ el.innerHTML = el.dataset[t] || el.dataset.nl; });
+  $('#taal').textContent = t==='nl' ? 'EN' : 'NL';
+  try{ localStorage.setItem('boink_taal',t); }catch(e){}
+}
+$('#taal').addEventListener('click',()=>zetTaal(taal==='nl'?'en':'nl'));
+zetTaal(taal);
+
+/* ---- welke telefoon heb je? ---- */
+const ua=navigator.userAgent||'';
+const iOS = /iPad|iPhone|iPod/.test(ua) ||
+            (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const android = /Android/.test(ua);
+if(android) $('#kaartAndroid').classList.add('jouw');
+else if(iOS) $('#kaartIos').classList.add('jouw');
+/* op een computer blijven beide kaarten gelijk */
+
+/* zet de kaart van jouw telefoon bovenaan op een smal scherm */
+if(iOS && !android){
+  const c=$('#kaartIos').parentNode;
+  c.insertBefore($('#kaartIos'), $('#kaartAndroid'));
+}
+
+/* ---- versie en grootte ophalen bij de nieuwste release ---- */
+const mb=b=>(b/1048576).toFixed(1).replace('.',taal==='nl'?',':'.')+' MB';
+fetch('https://api.github.com/repos/SkinRem32/Boink/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+ .then(r=>r.ok?r.json():Promise.reject())
+ .then(d=>{
+   const apk=(d.assets||[]).find(a=>a.name==='BOINK.apk');
+   const v=String(d.tag_name||'').replace(/^v/,'').split('-')[0];
+   if(apk){
+     $('#apk').href=apk.browser_download_url;
+     $('#apkinfo').textContent='BOINK.apk · '+mb(apk.size)+(v?' · v'+v:'');
+   }
+   if(v) $('#vers').textContent='BOINK! v'+v;
+ })
+ .catch(()=>{ /* geen internet of API vol: de vaste link hierboven werkt gewoon */ });
+}
+</script>
+</body>
+</html>

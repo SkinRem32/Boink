@@ -8,11 +8,23 @@ telt, en je score deel je met één tik. Er is een wereldranglijst, een
 maandklassement en een weekuitdaging. Je **spelerscode** zorgt dat je op je
 telefoon en je pc dezelfde speler bent.
 
-**Spelen in je browser:** https://skinrem32.github.io/Boink/
+## ⬇️ Downloaden
 
-**Android-app downloaden:** https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
+### 👉 **https://skinrem32.github.io/Boink/downloaden.html**
 
-Die link wijst altijd naar de nieuwste versie, dus je kunt hem zo doorsturen.
+Dit is de link om door te sturen. De pagina ziet zelf of iemand Android of een
+iPhone heeft en wijst meteen de goede weg. Ook in het Engels.
+
+| | |
+|---|---|
+| 🤖 **Android** | [BOINK.apk downloaden](https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk) — een echte app, werkt ook zonder internet. Je telefoon waarschuwt één keer dat hij niet uit de Play Store komt; op de downloadpagina staat stap voor stap hoe je daar doorheen komt. |
+| 🍎 **iPhone & iPad** | Open https://skinrem32.github.io/Boink/ in **Safari** → deel-knopje → **Zet op beginscherm**. Je krijgt een eigen icoontje, schermvullend, hoogscores blijven bewaard. Apple staat zelf installeren niet toe, dus een App Store-app kan pas met een Apple-ontwikkelaarsaccount. |
+| 💻 **Pc of zonder installeren** | https://skinrem32.github.io/Boink/ |
+
+De APK-link wijst altijd naar de nieuwste versie, dus die kan je zo doorsturen.
+Het bestand `BOINK-playstore.aab` bij een release is alleen voor Google Play en
+kan je niet installeren. Staat er een `BOINK-ios-ongetekend.ipa` bij? Dat is de
+iOS-bouw voor ontwikkelaars (Xcode of sideloaden).
 
 ---
 
@@ -21,6 +33,7 @@ Die link wijst altijd naar de nieuwste versie, dus je kunt hem zo doorsturen.
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | Het hele spel. Alles zit in dit ene bestand. |
+| `downloaden.html` | De downloadpagina met de keuze Android of iPhone. |
 | `manifest.webmanifest` | Maakt er een installeerbare app van (naam, icoon, kleuren). |
 | `sw.js` | Zorgt dat het spel ook zonder internet werkt. |
 | `icon-*.png` | De app-iconen. |
