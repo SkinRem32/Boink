@@ -159,6 +159,10 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .item .pr .coin{width:12px;height:12px}
 .item.sel{border-color:var(--yel);background:#ffc53122}
 .item.lock canvas{filter:saturate(.25) brightness(.65)}
+.item.prolock{border-color:#ffc53180;background:#ffc5311a;position:relative;overflow:visible;
+  box-shadow:0 0 14px #ffc53126}
+.prohoek{position:absolute;top:-7px;right:7px;background:var(--yel);color:#1b1340;
+  font:900 8px Nunito,sans-serif;letter-spacing:.9px;padding:2px 6px;border-radius:99px}
 .rk{list-style:none;padding:0;width:100%;display:grid;gap:4px}
 .rk li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:#ffffff0d;font-weight:800}
 .rk li:nth-child(1) span:first-child{color:#ffd75e}.rk li:nth-child(2) span:first-child{color:#d6dde6}.rk li:nth-child(3) span:first-child{color:#f0a070}
@@ -2156,7 +2160,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.10 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.10';
+  $('verBtn').textContent=TESTMODUS?'v13.11 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.11';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2252,7 +2256,7 @@ function renderShop(){
   if(tab==='skins'){
     g.innerHTML=SKINS.map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
       const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':'<i class="coin"></i>'+s.prijs;
-      return `<button class="item${sel?' sel':''}${own?'':' lock'}" data-skin="${s.id}"><canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
+      return `<button class="item${sel?' sel':''}${own?'':(s.pro?' prolock':' lock')}" data-skin="${s.id}">${!own&&s.pro?'<span class="prohoek">PRO</span>':''}<canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
     tekenSkins();skinLusAan();
   }else if(tab==='pro'){
     const heeft=pro();
