@@ -365,6 +365,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         </div>
         <div id="doelPas" class="doelgroep" hidden>
           <p class="line" id="pasInfo"></p>
+          <p class="note" id="pasSeizoen" style="margin:-2px 0 6px"></p>
           <div class="bar" id="pasBarWrap" style="width:100%;height:10px"><i id="pasBar"></i></div>
           <div class="pashead" id="pasHead"><span>Trede</span><span>Gratis</span><span>PRO</span></div>
           <div id="pasList" class="paslist"></div>
@@ -552,7 +553,10 @@ const PRESTATIES=[
 // Seizoenspas: elke maand opnieuw. XP = 1 per 10 meter, +40 per eindbaas, +60 per missie.
 const PAS_TREDEN=20, PAS_XP=400;
 const PAS_GRATIS=n=>40+n*18;                          // munten op de gratis rij
-const PAS_PRO=n=>n%5===0?{skin:['neon','vuur','galaxy','legende'][n/5-1]}:{munten:60+n*20};
+const PAS_PRO=n=> n===10 ? {skin:seizoen().a.id}
+                : n===20 ? {skin:seizoen().b.id}
+                : n%5===0 ? {munten:400+n*30}
+                : {munten:60+n*20};
 //   // dag 1 t/m 7 op rij inloggen (dag 7 = ook gratis poppetje)
 const DOOD={val:['Naar beneden!','Dat ging snel...','Zwaartekracht wint.'],monster:['Opgepeuzeld!','Monster 1, jij 0.','Hap! Weg Boink.'],
   baas:['De baas won deze keer.','Bam! Baas-klap.'],bliksem:['Geflitst!','Zzzzap!'],meteoor:['Meteoor in je gezicht!','Ruimtepuin, au.']};
@@ -607,13 +611,17 @@ const EN={
   ' · hoogtebonus +':' · height bonus +',
   'Wat je krijgt met PRO':'What you get with PRO','Munten kopen':'Buy coins','BESTE KEUZE':'BEST VALUE',
   '+9% extra':'+9% extra','+18% extra':'+18% extra','+30% extra':'+30% extra','Je hebt PRO':'You have PRO','PRO NEMEN':'GET PRO',
-  'Acht eigen poppetjes':'Eight characters of your own',
-  'Zwart Gat, Magma, Prisma en Diamant meteen, en nog vier via de pas':'Black Hole, Magma, Prism and Diamond right away, plus four more through the pass',
+  'Elke maand twee nieuwe poppetjes':'Two new characters every month',
+  'Elk seizoen heeft een eigen thema met twee poppetjes die alleen die maand te halen zijn':'Every season has its own theme with two characters you can only get that month',
+  'Vier poppetjes meteen':'Four characters right away',
+  'Zwart Gat, Magma, Prisma en Diamant staan er zodra je PRO neemt':'Black Hole, Magma, Prism and Diamond are there the moment you take PRO',
   'Eigen spoor':'A trail of your own',
   'Een groen spoor achter je poppetje, de hele tijd zichtbaar':'A green trail behind your character, visible the whole time',
-  'De PRO-rij van de pas':'The PRO row of the pass',
+  'De PRO-rij van de pas':'The PRO row of the pass','Alles wat je haalt blijft':'What you earn, you keep',
+  'Een seizoenspoppetje dat je eenmaal hebt, houd je voor altijd':'A season character you have earned is yours forever',
   'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
-  'Geen reclame':'No ads','+ reclame':'+ ad',' is nu niveau ':' is now level ','Nooit meer wachten tussen potjes door':'Never wait between runs again',
+  'Geen reclame':'No ads','+ reclame':'+ ad',' · Seizoen ':' · Season ','Alleen deze maand: ':'This month only: ',
+  ' op trede 10 en ':' at tier 10 and ',' op trede 20. Volgende maand komen er twee andere.':' at tier 20. Next month brings two different ones.',' is nu niveau ':' is now level ','Nooit meer wachten tussen potjes door':'Never wait between runs again',
   'Gratis doorgaan':'Carry on for free',
   'Na doodgaan een keer gratis verder, zonder reclame te kijken':'Carry on once for free after dying, with no ad to watch',
   'Start hoger voor de helft':'Start higher for half price',
@@ -918,7 +926,12 @@ const pasTrede=()=>Math.min(PAS_TREDEN,Math.floor(pas().xp/PAS_XP));
 function addXP(n){pas().xp+=Math.max(0,Math.round(n))}
 function renderPass(){
   const P=pas(),t=pasTrede();
-  $('pasInfo').textContent=monthName()+' · trede '+t+' / '+PAS_TREDEN;
+  const sz=seizoen();
+  $('pasInfo').textContent=monthName()+' · Seizoen '+sz.naam+' · trede '+t+' / '+PAS_TREDEN;
+  const sA=SKINS.find(x=>x.id===sz.a.id), sB=SKINS.find(x=>x.id===sz.b.id);
+  $('pasSeizoen').textContent=(sA&&sB)
+    ? 'Alleen deze maand: '+sA.naam+' op trede 10 en '+sB.naam+' op trede 20. Volgende maand komen er twee andere.'
+    : '';
   $('pasBar').style.width=(t>=PAS_TREDEN?100:Math.round((P.xp%PAS_XP)/PAS_XP*100))+'%';
   $('pasList').innerHTML=Array.from({length:PAS_TREDEN},(_,i)=>i+1).map(n=>{
     const open=t>=n,gOk=P.g.includes(n),pOk=P.p.includes(n),pr=PAS_PRO(n),sk=pr.skin&&SKINS.find(s=>s.id===pr.skin);
@@ -952,6 +965,76 @@ function drawGhost(){
 }
 // sterren op poppetjes
 const starsOf=id=>(save.stars&&save.stars[id])||0;
+
+/* ============================================================
+   SEIZOENEN
+   Elke maand is een eigen seizoen met een thema en twee poppetjes.
+   Die twee zijn alleen die maand te halen, via trede 10 en trede 20
+   van de PRO-rij van de pas. Volgende maand komen er twee andere.
+
+   Wil je een seizoen aanpassen, verander dan hieronder de kleuren,
+   de naam of de deeltjes. Vier poppetjes uit de oude pas (Vuurbal,
+   Neon, Galaxy en Legende) zijn hier ingepast, zodat die ook nu nog
+   te halen blijven.
+   ============================================================ */
+const SEIZOENEN=[
+ {naam:'Vorst',
+  a:{id:'sz_sneeuwbal', naam:'Sneeuwbal',   kleur:'#f2fbff',kleur2:'#9fcbe8',hoed:'kuif'},
+  b:{id:'sz_vorstgeest',naam:'Vorstgeest',  kleur:'#cdeeff',kleur2:'#3d7fb5',hoed:'',
+     fx:'deeltjes',deel:{vorm:'ster',kleur:'#ffffff',n:10,sp:.45,gr:2.5,zwaai:12,draai:true}}},
+ {naam:'Hartjes',
+  a:{id:'sz_liefje',    naam:'Liefje',      kleur:'#ffc2d6',kleur2:'#d6537f',hoed:'kuif'},
+  b:{id:'sz_hartenkoning',naam:'Hartenkoning',kleur:'#ff6f96',kleur2:'#a81f48',hoed:'kroon',
+     fx:'deeltjes',deel:{vorm:'hart',kleur:'#ff9ebb',n:8,sp:.5,gr:3,zwaai:10,op:true}}},
+ {naam:'Wind',
+  a:{id:'sz_windvlaag', naam:'Windvlaag',   kleur:'#d8f0e4',kleur2:'#6fae92',hoed:'pet'},
+  b:{id:'sz_stormloper',naam:'Stormloper',  kleur:'#a9e2cf',kleur2:'#2f7d63',hoed:'',
+     fx:'deeltjes',deel:{vorm:'streep',kleur:'#eafff6',n:9,sp:1.1,gr:3.2,zwaai:14,op:true,a:.75}}},
+ {naam:'Regen',
+  a:{id:'sz_druppel',   naam:'Druppel',     kleur:'#bcd8ec',kleur2:'#5a7f9c',hoed:'pet'},
+  b:{id:'sz_regenmaker',naam:'Regenmaker',  kleur:'#7fb4d8',kleur2:'#2c5a7d',hoed:'',
+     fx:'deeltjes',deel:{vorm:'druppel',kleur:'#bfe4ff',n:11,sp:.95,gr:2.6,zwaai:5}}},
+ {naam:'Bloemen',
+  a:{id:'sz_bloempje',  naam:'Bloempje',    kleur:'#ffe0f0',kleur2:'#d98ab5',hoed:'kuif'},
+  b:{id:'sz_bloesem',   naam:'Bloesem',     kleur:'#ffd1e6',kleur2:'#c25f96',hoed:'halo',
+     fx:'deeltjes',deel:{vorm:'blad',kleur:'#ffb3d4',n:10,sp:.4,gr:3,zwaai:14,draai:true}}},
+ {naam:'Zon',
+  a:{id:'vuur',         naam:'Vuurbal'},
+  b:{id:'sz_zonnevlam', naam:'Zonnevlam',   kleur:'#ffdf7a',kleur2:'#e08500',hoed:'',
+     fx:'deeltjes',deel:{vorm:'ster',kleur:'#fff3b0',n:9,sp:.6,gr:2.4,zwaai:9,op:true,groei:true,draai:true}}},
+ {naam:'Strand',
+  a:{id:'sz_strandbal', naam:'Strandbal',   kleur:'#8ae8e0',kleur2:'#2a9d92',hoed:'pet'},
+  b:{id:'sz_zeebries',  naam:'Zeebries',    kleur:'#6fdcf0',kleur2:'#1d7f99',hoed:'',
+     fx:'deeltjes',deel:{vorm:'bel',kleur:'#d6fbff',n:10,sp:.5,gr:2.8,zwaai:11,op:true,groei:true,a:.8}}},
+ {naam:'Onweer',
+  a:{id:'neon',         naam:'Neon'},
+  b:{id:'sz_bliksem',   naam:'Bliksemschicht',kleur:'#4a4f7a',kleur2:'#16182e',hoed:'',
+     fx:'deeltjes',deel:{vorm:'flits',kleur:'#ffe14a',n:7,sp:1.3,gr:3.4,zwaai:13}}},
+ {naam:'Blad',
+  a:{id:'sz_herfstblad',naam:'Herfstblad',  kleur:'#f0b06a',kleur2:'#a3561f',hoed:'kuif'},
+  b:{id:'sz_bladerdans',naam:'Bladerdans',  kleur:'#e08a3c',kleur2:'#8a3d12',hoed:'',
+     fx:'deeltjes',deel:{vorm:'blad',kleur:'#ffb45c',n:11,sp:.45,gr:3.2,zwaai:15,draai:true}}},
+ {naam:'Spook',
+  a:{id:'galaxy',       naam:'Galaxy'},
+  b:{id:'sz_spookgeest',naam:'Spookgeest',  kleur:'#b79aff',kleur2:'#4a2b8a',hoed:'',
+     fx:'deeltjes',deel:{vorm:'bel',kleur:'#e2d4ff',n:8,sp:.4,gr:3.4,zwaai:13,op:true,groei:true,a:.7}}},
+ {naam:'Mist',
+  a:{id:'sz_mistflard', naam:'Mistflard',   kleur:'#d5dbe2',kleur2:'#7d8792',hoed:'pet'},
+  b:{id:'sz_nevelheer', naam:'Nevelheer',   kleur:'#aeb8c4',kleur2:'#525b66',hoed:'',
+     fx:'deeltjes',deel:{vorm:'bel',kleur:'#e8eef4',n:7,sp:.28,gr:5,zwaai:16,op:true,groei:true,a:.5}}},
+ {naam:'Feest',
+  a:{id:'legende',      naam:'Legende'},
+  b:{id:'sz_winterster',naam:'Winterster',  kleur:'#fff4cf',kleur2:'#c9a227',hoed:'kroon',
+     fx:'deeltjes',deel:{vorm:'ster',kleur:'#ffe9a3',n:11,sp:.5,gr:2.6,zwaai:12,draai:true}}}];
+
+// de seizoenspoppetjes in de winkel zetten, zonder bestaande dubbel te doen
+for(const sz of SEIZOENEN)for(const k of ['a','b']){
+  const d=sz[k];
+  if(SKINS.some(x=>x.id===d.id))continue;
+  SKINS.push(Object.assign({prijs:0,seizoen:true},d));
+}
+const seizoen=()=>SEIZOENEN[(datumDelen().maand-1)%SEIZOENEN.length];
+
 const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.35*(n+1))/10)*10);
 // schatkist
 function openChest(){
@@ -1746,6 +1829,51 @@ function fxAchter(c,sk,r){
     }
   }
 }
+/* Deeltjes rond een poppetje. Een motor, veel looks: de vorm, de kleur,
+   de richting en de snelheid komen uit het poppetje zelf. Zo kan elk
+   seizoen er anders uitzien zonder voor elk seizoen nieuwe code. */
+function fxDeeltjes(c,sk,r){
+  const o=sk.deel||{}, t=typeof time==='number'?time:0;
+  const n=o.n||7, sp=o.sp||.55, op=o.op?-1:1, kl=o.kleur||'#ffffff', gr=o.gr||3;
+  for(let i=0;i<n;i++){
+    const f=((t*sp+i/n)%1);
+    const zw=Math.sin(t*1.7+i*2.1)*(o.zwaai||9);
+    const x=zw+Math.cos(i*2.4)*r*.75;
+    const y=op*(r*1.25-f*(r*2.6));
+    const a=(f<.15?f/.15:f>.85?(1-f)/.15:1)*(o.a||.9);
+    const g=gr*(o.groei?(.5+f):1);
+    c.save();c.translate(x,y);c.globalAlpha=a;c.fillStyle=kl;
+    if(o.draai)c.rotate(t*2+i);
+    switch(o.vorm){
+      case 'hart':
+        c.beginPath();c.moveTo(0,g*.8);
+        c.bezierCurveTo(-g*1.4,-g*.3,-g*.5,-g*1.2,0,-g*.4);
+        c.bezierCurveTo(g*.5,-g*1.2,g*1.4,-g*.3,0,g*.8);
+        c.fill();break;
+      case 'ster':
+        c.beginPath();
+        for(let k=0;k<8;k++){const ang=k*Math.PI/4, rr=k%2?g*.4:g;
+          c.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr)}
+        c.closePath();c.fill();break;
+      case 'streep':
+        c.fillRect(-g*2.2,-g*.22,g*4.4,g*.44);break;
+      case 'druppel':
+        c.beginPath();c.moveTo(0,-g*1.5);
+        c.quadraticCurveTo(g*.85,0,0,g);c.quadraticCurveTo(-g*.85,0,0,-g*1.5);
+        c.fill();break;
+      case 'blad':
+        c.beginPath();c.ellipse(0,0,g*1.25,g*.55,.6,0,7);c.fill();break;
+      case 'flits':
+        c.beginPath();c.moveTo(-g*.5,-g*1.6);c.lineTo(g*.45,-g*.2);
+        c.lineTo(-g*.1,-g*.2);c.lineTo(g*.5,g*1.6);c.lineTo(-g*.45,g*.2);
+        c.lineTo(g*.1,g*.2);c.closePath();c.fill();break;
+      default: // bel
+        c.beginPath();c.arc(0,0,g,0,7);c.fill();
+    }
+    c.restore();
+  }
+  c.globalAlpha=1;
+}
 function fxOpBol(c,sk,r){
   const t=typeof time==='number'?time:0;
   if(sk.fx==='magma'){
@@ -1809,6 +1937,7 @@ function fxVoor(c,sk,r){
       c.beginPath();c.arc(Math.sin(i*2+t*.9)*13, r*.4+f*10, 3+f*7, 0, 7);c.fill();
     }
   }
+  if(sk.fx==='deeltjes'){fxDeeltjes(c,sk,r);return}
   if(sk.fx==='glans'){
     // goudhaan: fonkelingen
     for(let i=0;i<4;i++){
@@ -2160,7 +2289,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.11 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.11';
+  $('verBtn').textContent=TESTMODUS?'v13.12 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.12';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2238,9 +2367,11 @@ function koopMunten(code){
   $('sMsg').textContent='Kopen kan zodra het spel in de winkel staat.';
 }
 const PRO_VOORDELEN=[
-  {t:'Acht eigen poppetjes',      u:'Zwart Gat, Magma, Prisma en Diamant meteen, en nog vier via de pas'},
+  {t:'Elke maand twee nieuwe poppetjes',u:'Elk seizoen heeft een eigen thema met twee poppetjes die alleen die maand te halen zijn'},
+  {t:'Vier poppetjes meteen',     u:'Zwart Gat, Magma, Prisma en Diamant staan er zodra je PRO neemt'},
   {t:'Eigen spoor',               u:'Een groen spoor achter je poppetje, de hele tijd zichtbaar'},
   {t:'De PRO-rij van de pas',     u:'Elke trede geeft naast de gratis beloning ook een PRO-beloning'},
+  {t:'Alles wat je haalt blijft',  u:'Een seizoenspoppetje dat je eenmaal hebt, houd je voor altijd'},
   {t:'Geen reclame',              u:'Nooit meer wachten tussen potjes door'},
   {t:'Gratis doorgaan',           u:'Na doodgaan een keer gratis verder, zonder reclame te kijken'},
   {t:'Start hoger voor de helft', u:'Oefenen op een hoger level kost half zoveel munten'}];
