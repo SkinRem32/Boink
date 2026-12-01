@@ -1,8 +1,18 @@
 # BOINK! 🎮
 
-Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 levels, eindbazen en power-ups.
+Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 werelden, eindbazen
+en power-ups.
+
+Elke dag speelt iedereen dezelfde **Dagelijkse Toren**: drie pogingen, je beste
+telt, en je score deel je met één tik. Er is een wereldranglijst, een
+maandklassement en een weekuitdaging. Je **spelerscode** zorgt dat je op je
+telefoon en je pc dezelfde speler bent.
 
 **Spelen in je browser:** https://skinrem32.github.io/Boink/
+
+**Android-app downloaden:** https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
+
+Die link wijst altijd naar de nieuwste versie, dus je kunt hem zo doorsturen.
 
 ---
 
@@ -19,6 +29,9 @@ Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 levels, eindbazen 
 | `app/patch-android.js` | Zet de app rechtop, schermvullend en met het juiste versienummer. |
 | `.github/workflows/android.yml` | GitHub bouwt hiermee automatisch de Android-app. |
 | `.github/workflows/ios.yml` | GitHub bouwt hiermee de iPhone-app op een Mac. |
+| `privacy.html` | De privacyverklaring die Google verplicht stelt. |
+| `winkel/` | Alles voor de Play Store: teksten, schermafdrukken, uitgelichte afbeelding. |
+| `supabase/` | De database-code voor de ranglijst en de Dagelijkse Toren. |
 
 ## Hoe zet ik het spel online?
 
@@ -112,4 +125,8 @@ in gewone lijstjes met Nederlandse namen:
 - `BAZEN` – hoe sterk elke eindbaas is
 - `PRESTATIES` – de bekers
 - `SPEL` – springkracht, snelheid, zwaartekracht
+- `MISSIES` – de dagelijkse missies
+- `PAS_TREDEN` en `PAS_XP` – hoe lang de seizoenspas duurt
 - `TOREN_POG` – aantal pogingen per dag in de Dagelijkse Toren
+- `LAND_MARGE` – hoeveel je mag overhangen en toch nog op een platform landt
+- `TESTMODUS` – op `false` zetten voordat je het spel in de winkel zet

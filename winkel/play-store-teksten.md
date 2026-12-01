@@ -49,6 +49,10 @@ ECHTE TEGENSTANDERS
 De vlaggen in de wereld zijn geen verzonnen namen, maar echte spelers die net
 boven jou staan. Haal ze in en je ziet het meteen.
 
+JOUW SPELERSCODE
+Je score hoort bij jou, niet bij je telefoon. Vul je code in op een ander
+apparaat en je bent daar dezelfde speler, met dezelfde plek in de ranglijst.
+
 VERDER ZIT ERIN
 - Elke dag drie nieuwe missies
 - Twaalf bekers die je dwingen om anders te spelen: zonder power-ups, zonder een
@@ -66,14 +70,14 @@ Gratis te spelen. Geen account nodig.
 
 ### Wat is er nieuw (max 500 tekens) — 337 tekens
 ```
-Nieuw: de Dagelijkse Toren. Iedereen speelt elke dag dezelfde wereld, je hebt
-drie pogingen en je score deel je met één tik.
+Nieuw: je eigen spelerscode. Vul hem in op een ander apparaat en je bent daar
+dezelfde speler, met dezelfde plek in de ranglijst.
 
 Ook nieuw:
-- Land op het randje van een platform voor extra munten
-- De duisternis kruipt nu zichtbaar omhoog als je blijft hangen
-- Twaalf nieuwe bekers die je dwingen anders te spelen
-- Alles staat meteen open
+- Winkel, Missies, Bekers, Pas en Ranking staan nu los onderin
+- De blaster mikt vanzelf op de eindbaas
+- De bruine blokjes liggen niet meer in je klimroute
+- Opgelost: je stuiterde soms op niets als je langs een rand viel
 ```
 
 ---
@@ -121,6 +125,10 @@ REAL RIVALS
 The flags in the world are not made-up names. They are real players sitting just
 above you. Overtake them and you will see it happen.
 
+YOUR PLAYER CODE
+Your score belongs to you, not to your phone. Enter your code on another device
+and you are the same player there, with the same spot on the leaderboard.
+
 ALSO INSIDE
 - Three new missions every day
 - Twelve trophies that make you play differently: no power-ups, without taking a
@@ -138,14 +146,14 @@ Free to play. No account needed.
 
 ### What's new (max 500 characters) — 326 characters
 ```
-New: the Daily Tower. Everyone plays the same world each day, you get three
-tries, and you share your score with one tap.
+New: your own player code. Enter it on another device and you are the same
+player there, with the same spot on the leaderboard.
 
 Also new:
-- Land on the edge of a platform for extra coins
-- The darkness now visibly creeps up when you stall
-- Twelve new trophies that make you play differently
-- Everything is unlocked from the start
+- Shop, Missions, Trophies, Pass and Ranking now each have their own page
+- The blaster aims at the boss by itself
+- The brown blocks are no longer in your climbing path
+- Fixed: you sometimes bounced on nothing when falling past an edge
 ```
 
 ---
