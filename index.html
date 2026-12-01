@@ -143,11 +143,16 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .adz{display:block;font:900 9.5px Nunito,sans-serif;color:#7fe3ff;letter-spacing:.3px;margin-top:1px}
 .vrlabel{width:100%;margin:8px 0 -4px;text-align:left}
 .vrcode{font-size:25px;letter-spacing:2px;width:100%;text-align:center;padding:9px 6px}
+.code,.vrcode{user-select:text;-webkit-user-select:text}
 .vrrij{display:flex;align-items:center;gap:10px;background:#ffffff0f;border:1.5px solid #ffffff1f;
   border-radius:13px;padding:9px 11px;text-align:left}
 .vrrij canvas{width:34px;height:34px;flex:none}
-.vrrij b{font:900 14px Nunito,sans-serif;color:var(--mayo);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vrrij span{font:900 13px Nunito,sans-serif;color:var(--yel);flex:none}
+.vrrij b{font:900 14px Nunito,sans-serif;color:var(--mayo);flex:1;overflow:hidden;
+  display:flex;flex-direction:column;gap:1px;min-width:0}
+.vrrij b small{font:900 11px Nunito,sans-serif;color:var(--yel);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrspeel{background:linear-gradient(#5fe3b0,var(--mint))!important;color:#0d3b28!important;
+  font:900 12px Nunito,sans-serif!important;border-radius:11px!important;padding:8px 12px!important;
+  min-height:36px;flex:none}
 .vrrij button{background:none;border:0;color:#fffaf073;font:900 17px Nunito,sans-serif;cursor:pointer;padding:0 2px;flex:none}
 .schuif{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;cursor:pointer;
   font:900 13.5px Nunito,sans-serif;color:#fffaf0cc;text-align:left}
@@ -345,7 +350,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
   <div class="ov dim" id="chalP" hidden>
     <div class="panel"><h2>Uitdagen</h2><p class="note">Stuur deze code naar een vriend. Hij speelt precies hetzelfde parcours en moet jouw hoogte verslaan!</p>
-      <div class="code" id="chalCode">B0000-0</div><button class="btn y" id="chalCopy">Kopieer bericht</button>
+      <div class="code" id="chalCode" data-notr>B0000-0</div><button class="btn y" id="chalCopy">Kopieer bericht</button>
       <img id="cardImg" alt="Scorekaart" style="width:78%;border-radius:16px;box-shadow:0 8px 20px #0006">
       <button class="btn m" id="cardShare">Deel scorekaart</button><p class="note" id="chalNote"></p><button class="link" id="chalBack">Terug</button></div>
   </div>
@@ -360,8 +365,11 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="panel"><h2>Vrienden</h2>
       <p class="note">Stuur jouw code naar een vriend. Vult hij hem in, dan zie je zijn poppetje zweven op de hoogte die hij haalde.</p>
       <p class="line vrlabel">Jouw code</p>
-      <div class="code vrcode" id="vrMijnCode">----</div>
-      <button class="btn y" id="vrDeel">Code delen</button>
+      <div class="code vrcode" id="vrMijnCode" data-notr>----</div>
+      <div style="display:flex;gap:8px;width:100%">
+        <button class="btn y" id="vrKopieer" style="flex:1">Kopieer code</button>
+        <button class="btn m" id="vrDeel" style="flex:1">Uitnodiging</button>
+      </div>
       <p class="line vrlabel">Vriend toevoegen</p>
       <input id="vrIn" class="codein" placeholder="ABCD-EFGH-JKMN" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <p class="note" id="vrMsg"></p>
@@ -648,7 +656,10 @@ const EN={
   'Een seizoenspoppetje dat je eenmaal hebt, houd je voor altijd':'A season character you have earned is yours forever',
   'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
   'Geen reclame':'No ads','+ reclame':'+ ad',
-  'Vrienden':'Friends','Jouw code':'Your code','Code delen':'Share your code','Vriend toevoegen':'Add a friend',
+  'Vrienden':'Friends','Jouw code':'Your code',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
+  'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
+  'Houd de code ingedrukt en kies Kopieren.':'Press and hold the code, then choose Copy.',
+  'nog geen score':'no score yet','Code delen':'Share your code','Vriend toevoegen':'Add a friend',
   'TOEVOEGEN':'ADD','Vrienden in het spel laten zien':'Show friends in the game',
   'Stuur jouw code naar een vriend. Vult hij hem in, dan zie je zijn poppetje zweven op de hoogte die hij haalde.':'Send your code to a friend. Once they enter it, you will see their character floating at the height they reached.',
   'Nog geen vrienden. Stuur je code naar iemand, of vul zijn code hierboven in.':'No friends yet. Send someone your code, or enter theirs above.',
@@ -727,7 +738,8 @@ function tt(s){
 }
 // alle teksten op het scherm automatisch vertalen
 const ORIG=new WeakMap();let i18nBusy=false;
-function trNode(n){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n),v=tt(o);if(n.nodeValue!==v){i18nBusy=true;n.nodeValue=v;i18nBusy=false}}
+const nietVertalen=n=>!!(n.parentElement&&n.parentElement.closest('[data-notr]'));
+function trNode(n){if(nietVertalen(n))return;if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n),v=tt(o);if(n.nodeValue!==v){i18nBusy=true;n.nodeValue=v;i18nBusy=false}}
 function trAll(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.trim())trNode(n)}
 function setLang(l){lang=l==='en'?'en':'nl';TT_CACHE.clear();document.documentElement.lang=lang;trAll(document.querySelector('.app'));const b=document.getElementById('langBtn');if(b)b.textContent=lang==='en'?'EN':'NL'}
 
@@ -1233,6 +1245,11 @@ function die(cause){
   if(bonus>0){save.coins+=bonus;coinsRun+=bonus}
   if(normal&&startLvl===1&&h>((save.ghost&&save.ghost.h)||0)&&ghostRec.length>4)save.ghost={h,pts:ghostRec};
   let extra='';
+  if(run.rivaal&&run.rivaal.score>0){
+    extra += h>run.rivaal.score
+      ? ' · Je verslaat '+run.rivaal.naam+'!'
+      : ' · Nog '+(run.rivaal.score-h)+' m tot '+run.rivaal.naam;
+  }
   if(run.mode==='toren')extra=torenKlaar(h);
   if(run.mode==='week'){const wk=weekNr();if(!save.week||save.week.k!==wk)save.week={k:wk,best:0,claimed:false};save.week.best=Math.max(save.week.best,h);
     if(h>=WEEK_DOEL&&!save.week.claimed){save.week.claimed=true;save.coins+=WEEK_BELONING;extra=' · +'+WEEK_BELONING+' weekbeloning!'}}
@@ -2170,6 +2187,7 @@ function drawLeegte(){
 function flags(){
   const list=run.mode==='normaal'?vlaggen.map(v=>({n:v.n,m:v.m,top:v.top,vriend:v.vriend})):[];
   if(save.best>0&&run.mode==='normaal')list.push({n:'JOUW RECORD',m:save.best,me:true});
+  if(run.rivaal&&run.rivaal.score>0)list.push({n:String(run.rivaal.naam).toUpperCase(),m:run.rivaal.score,vriend:true,rivaal:true});
   if(run.mode==='vriend'&&run.doel)list.push({n:'VRIEND',m:run.doel,me:true});if(run.mode==='week')list.push({n:'WEEKDOEL',m:WEEK_DOEL,me:true});
   for(const f of list){const y=yAt(f.m)-camY;if(y<-20||y>H+20)continue;
     ctx.strokeStyle=f.me?'#ffc531cc':f.vriend?'#3ddc97cc':f.top?'#ff4d6dcc':'#ffffff55';ctx.lineWidth=f.me||f.vriend?2:1.5;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
@@ -2345,7 +2363,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.14 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.14';
+  $('verBtn').textContent=TESTMODUS?'v13.15 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.15';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2607,8 +2625,9 @@ function renderVrienden(){
     return;
   }
   g.innerHTML=lijst.map((v,i)=>
-    `<div class="vrrij"><canvas width="68" height="68"></canvas><b>${esc(v.naam||'Speler')}</b>`
-    + `<span>${v.score?v.score+' m':'-'}</span>`
+    `<div class="vrrij"><canvas width="68" height="68"></canvas>`
+    + `<b>${esc(v.naam||'Speler')}<small>${v.score?v.score+' m':'nog geen score'}</small></b>`
+    + (v.score>0?`<button class="vrspeel" data-vrspeel="${i}">Speel</button>`:'')
     + `<button data-vrweg="${i}" aria-label="Weghalen">&times;</button></div>`).join('');
   g.querySelectorAll('canvas').forEach(c=>{
     const k=c.getContext('2d');k.scale(2,2);
@@ -2623,6 +2642,22 @@ async function ververstVrienden(){
 $('vriendBtn').onclick=()=>{$('vrMsg').textContent='';$('vrIn').value='';renderVrienden();show('vriendP');ververstVrienden()};
 $('vriendBack').onclick=showMenu;
 $('vrGhost').onchange=()=>{save.ghostUit=!$('vrGhost').checked;store();bouwVlaggen()};
+$('vrKopieer').onclick=async()=>{
+  const c=deviceId(), m=$('vrMsg');
+  try{
+    await navigator.clipboard.writeText(c);
+    m.style.color='#3ddc97'; m.textContent='Code gekopieerd. Plak hem maar in een appje.';
+  }catch(e){
+    /* Lukt kopieren niet, selecteer de code dan vast, zodat hij alleen nog
+       hoeft in te drukken en op Kopieren te tikken. */
+    try{
+      const el=$('vrMijnCode'), r=document.createRange();
+      r.selectNodeContents(el);
+      const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      m.style.color='#ffc531'; m.textContent='Houd de code ingedrukt en kies Kopieren.';
+    }catch(e2){ m.style.color='#ffc531'; m.textContent='Jouw code: '+codeToon(c) }
+  }
+};
 $('vrDeel').onclick=async()=>{
   const c=codeToon(deviceId());
   const tekst='Speel BOINK! met mij. Mijn vriendcode is '+c+' - vul hem in bij Vrienden, dan zie je mij in het spel. '+SPEEL_LINK;
@@ -2646,6 +2681,15 @@ $('vrGo').onclick=async()=>{
   renderVrienden(); bouwVlaggen();
 };
 $('vrLijst').addEventListener('click',e=>{
+  const sp=e.target.closest('[data-vrspeel]');
+  if(sp){
+    const v=vrienden()[+sp.dataset.vrspeel]; if(!v)return;
+    /* Tegen een vriend spelen is een gewoon potje, alleen met zijn hoogte als
+       streep in beeld. Het telt dus gewoon mee voor je record en de ranglijst,
+       want je hebt geen enkel voordeel. */
+    start(1,{rivaal:{naam:v.naam||'Vriend', score:v.score}});
+    return;
+  }
   const b=e.target.closest('[data-vrweg]'); if(!b)return;
   vrienden().splice(+b.dataset.vrweg,1); store(); renderVrienden(); bouwVlaggen();
 });
