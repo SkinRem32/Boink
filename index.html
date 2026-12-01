@@ -120,10 +120,19 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .line{font-weight:800;opacity:.9}
 .row{display:flex;gap:10px;width:100%;justify-content:center}
 .row .btn{font-size:18px;min-height:50px}
+.prokop{grid-column:1/-1;font:400 21px "Lilita One",sans-serif;letter-spacing:.5px;color:#ffc531;text-align:center;margin:2px 0 8px}
+.prokop.aan{color:#3ddc97}
+.prorij{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;text-align:left;
+  background:#ffffff0f;border:1.5px solid #ffffff1f;border-radius:14px;padding:9px 12px;margin-bottom:7px}
+.prorij b{font:900 14px Nunito,sans-serif;color:#fffaf0}
+.prohele{grid-column:1/-1;width:100%;margin:8px 0 0}
+.btn.goud{background:linear-gradient(#ffd34a,#ffc531);color:#1b1340;box-shadow:0 5px 0 #d19a17,0 10px 18px #1b134055,inset 0 2px 0 #ffffff80;text-shadow:none}
+.btn.goud:active{box-shadow:0 2px 0 #d19a17,0 5px 10px #1b134055,inset 0 2px 0 #ffffff80}
+.prorij span{font:700 12.5px Nunito,sans-serif;color:#fffaf0a6;line-height:1.4}
 .note{font-size:14px;opacity:.85;min-height:20px;font-weight:700}
 .link{font:900 15px Nunito,sans-serif;color:var(--mayo);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 14px;cursor:pointer}
 .tabs{display:flex;gap:6px;background:#ffffff14;border-radius:14px;padding:4px;width:100%}
-.tab{flex:1;font:900 15px Nunito,sans-serif;border:0;border-radius:10px;min-height:44px;background:none;color:var(--mayo);cursor:pointer}
+.tab{flex:1;font:900 14px Nunito,sans-serif;white-space:nowrap;padding:0 3px;border:0;border-radius:10px;min-height:44px;background:none;color:var(--mayo);cursor:pointer}
 .tab.on{background:var(--yel);color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -292,7 +301,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="panel">
       <h2>Winkel</h2>
       <span class="chip"><i class="coin"></i><b id="sCoins">0</b>&nbsp;munten</span>
-      <div class="tabs"><button class="tab on" data-tab="skins">Poppetjes</button><button class="tab" data-tab="upgs">Upgrades</button><button class="tab" data-tab="sterren">Sterren</button></div>
+      <div class="tabs"><button class="tab on" data-tab="skins">Poppetjes</button><button class="tab" data-tab="upgs">Upgrades</button><button class="tab" data-tab="sterren">Sterren</button><button class="tab" data-tab="pro">PRO</button></div>
       <div class="grid" id="grid"></div>
       <p class="note" id="sMsg"></p>
       <button class="btn" id="shopBack">TERUG</button>
@@ -458,7 +467,7 @@ const MISSIES=[
   {stat:'puur',      tekst:'Haal {n} m zonder power-ups',  doelen:[300,700,1200],max:true},
   {stat:'combo',     tekst:'Haal een combo van {n}',       doelen:[2,3,5],max:true}];
 const MIS_VERSIE=MISSIES.map(m=>m.stat).join(',');
-const MISSIE_BELONING=[80,160,300];
+const MISSIE_BELONING=[60,120,220];
 // Maandklassement: beloningen (worden echt uitgedeeld zodra het online klassement er is)
 const MAAND_PRIJZEN=[
   {plek:'#1',     prijs:'Kampioen-poppetje + 5000 munten + gouden naam'},
@@ -518,8 +527,8 @@ const PRESTATIES=[
   {naam:'Ruimtereiziger',  stat:'hoog',      doel:5200, beloning:600, uitleg:'De Ruimte halen'},
   {naam:'Het Zwarte Gat',  stat:'hoog',      doel:7800, beloning:1500,uitleg:'Het Zwarte Gat halen'}];
 // Seizoenspas: elke maand opnieuw. XP = 1 per 10 meter, +40 per eindbaas, +60 per missie.
-const PAS_TREDEN=20, PAS_XP=500;
-const PAS_GRATIS=n=>30+n*10;                          // munten op de gratis rij
+const PAS_TREDEN=20, PAS_XP=400;
+const PAS_GRATIS=n=>40+n*18;                          // munten op de gratis rij
 const PAS_PRO=n=>n%5===0?{skin:['neon','vuur','galaxy','legende'][n/5-1]}:{munten:60+n*20};
 //   // dag 1 t/m 7 op rij inloggen (dag 7 = ook gratis poppetje)
 const DOOD={val:['Naar beneden!','Dat ging snel...','Zwaartekracht wint.'],monster:['Opgepeuzeld!','Monster 1, jij 0.','Hap! Weg Boink.'],
@@ -550,7 +559,7 @@ const EN={
   // pauze, reclame
   'Pauze':'Paused','VERDER':'RESUME','Stoppen':'Quit','Reclame':'Ad','Hier komt later een echte reclame.':'A real ad will appear here later.','In de betaalde versie zie je dit nooit.':"You'll never see this in the paid version.",
   // winkel
-  ' munten nodig':' more coins','Nog ':'Need ',' munten':' coins','munten':'coins','Poppetjes':'Characters','Upgrades':'Upgrades','Gekozen':'Selected','Kiezen':'Select','Alleen PRO':'PRO only',
+  ' munten nodig':' more coins','Nog ':'Need ',' munten':' coins','munten':'coins','Poppetjes':'Skins','Upgrades':'Upgrades','Gekozen':'Selected','Kiezen':'Select','Alleen PRO':'PRO only',
   'Dit poppetje zit in de betaalde versie':'This character is in the paid version','Gekocht':'Bought',
   'Langer vliegen':'Fly longer','Langer draaien':'Spin longer','Langer schieten':'Shoot longer','Langer dubbele munten':'Double coins longer','Muntmagneet':'Coin magnet',
   'Munten vliegen naar je toe':'Coins fly to you','Startschild':'Start shield','Begin elk potje met schild':'Start every run with a shield','Goudkoorts':'Gold Rush',' bereik':' range','Aan':'On','Uit':'Off',
@@ -572,6 +581,22 @@ const EN={
   'Spiegelwachter':'Mirror Keeper','De Wever':'The Weaver',' · Diepte ':' · Depth ',
   // in het spel
   'TIK LINKS OF RECHTS':'TAP LEFT OR RIGHT','Inhouden = steeds sneller':'Hold = faster and faster',' levels te gaan':' levels to go',
+  ' · hoogtebonus +':' · height bonus +',
+  'Wat je krijgt met PRO':'What you get with PRO','Je hebt PRO':'You have PRO','PRO NEMEN':'GET PRO',
+  'Vijf eigen poppetjes':'Five characters of your own',
+  'Diamant meteen, en Neon, Vuurbal, Galaxy en Legende via de pas':'Diamond right away, plus Neon, Fireball, Galaxy and Legend through the pass',
+  'Eigen spoor':'A trail of your own',
+  'Een groen spoor achter je poppetje, de hele tijd zichtbaar':'A green trail behind your character, visible the whole time',
+  'De PRO-rij van de pas':'The PRO row of the pass',
+  'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
+  'Geen reclame':'No ads','Nooit meer wachten tussen potjes door':'Never wait between runs again',
+  'Gratis doorgaan':'Carry on for free',
+  'Na doodgaan een keer gratis verder, zonder reclame te kijken':'Carry on once for free after dying, with no ad to watch',
+  'Start hoger voor de helft':'Start higher for half price',
+  'Oefenen op een hoger level kost half zoveel munten':'Practising at a higher level costs half the coins',
+  'Met PRO verdien je niet sneller munten of XP, dus de wereldranglijst blijft voor iedereen eerlijk.':'PRO does not earn you coins or XP any faster, so the world leaderboard stays fair for everyone.',
+  'Bedankt. Alles hierboven staat aan.':'Thanks. Everything above is switched on.',
+  'Kopen kan zodra het spel in de winkel staat.':'You can buy this once the game is in the store.',
   'START OP LEVEL ':'START AT LEVEL ',' ONTDEKT!':' DISCOVERED!','LEVEL 10 · NOG HOGER':'LEVEL 10 · EVEN HIGHER','JE VERSLOEG':'YOU BEAT','NIEUW RECORD':'NEW RECORD','Ga zo door!':'Keep going!',
   'EINDBAAS VERSLAGEN':'BOSS DEFEATED','EINDBAAS':'BOSS','GELUK GEHAD!':'LUCKY!','Baas ontweken':'Boss dodged','Spring op zijn hoofd!':'Jump on its head!','Op zijn hoofd!':'On its head!',
   'RAAK!':'HIT!','PLET! +':'SQUASH! +','MISSIE KLAAR!':'MISSION COMPLETE!','Schild kapot!':'Shield broken!','SCHILD!':'SHIELD!','RAKET!!!':'ROCKET!!!','RAKET':'ROCKET',
@@ -663,7 +688,7 @@ const skin=()=>{const s=SKINS.find(s=>s.id===save.skin)||SKINS[0];return s.pro&&
 const mAt=y=>(START_Y-y)/10,yAt=m=>START_Y-m*10;
 const today=()=>new Date().toISOString().slice(0,10);
 const datumDelen=()=>{const t=today();return{jaar:+t.slice(0,4),maand:+t.slice(5,7),dag:+t.slice(8,10)}};
-const addCoins=n=>{const v=Math.ceil(n*(pro()?2:1)*(fever>0?2:1)*(starsOf(skin().id)>=3?1.1:1));save.coins+=v;coinsRun+=v;return v};
+const addCoins=n=>{const v=Math.ceil(n*(fever>0?2:1)*(starsOf(skin().id)>=3?1.1:1));save.coins+=v;coinsRun+=v;return v};
 
 /* ---- fases (oneindig) ---- */
 const segs=[];
@@ -714,12 +739,12 @@ function renderDaily(){
   $('dayGrid').innerHTML=DAGBELONINGEN.map((b,i)=>{const n=i+1,done=n<d.dag||(d.klaar&&n===d.dag),now=!d.klaar&&n===d.dag;
     return `<div class="day${done?' done':''}${now?' now':''}${n===7?' big':''}"><small>Dag ${n}</small><b><i class="coin"></i>${b}</b>${n===7?'<em>+ gratis poppetje</em>':''}${done?'<span class="vink">&#10003;</span>':''}</div>`}).join('');
   const t=toren();
-  $('dayClaim').hidden=d.klaar||t.pog<1;$('dayClaim').textContent='OPHALEN: +'+DAGBELONINGEN[d.dag-1]*(pro()?2:1);
+  $('dayClaim').hidden=d.klaar||t.pog<1;$('dayClaim').textContent='OPHALEN: +'+DAGBELONINGEN[d.dag-1];
   $('dayNote').textContent=d.klaar?'Kom morgen terug voor dag '+((d.dag%7)+1)+'!':t.pog<1?'Speel eerst de toren van vandaag, dan is je dagbeloning van jou.':'Elke dag op rij de toren spelen = grotere beloning. Dag overslaan? Dan begin je weer bij dag 1.';
 }
 function claimDaily(){
   const d=daily();if(d.klaar)return;
-  let extra='';save.coins+=DAGBELONINGEN[d.dag-1]*(pro()?2:1);
+  let extra='';save.coins+=DAGBELONINGEN[d.dag-1];
   if(d.dag===7){const free=SKINS.filter(s=>!s.pro&&!save.owned.includes(s.id));if(free.length){const s=free[Math.floor(Math.random()*free.length)];save.owned.push(s.id);extra=' + '+s.naam+'!'}else save.coins+=500}
   save.reeks={laatst:today(),dag:d.dag};store();tune([523,659,784,1046,1318]);renderDaily();$('dayNote').textContent='Opgehaald'+extra+' Kom morgen terug!';
 }
@@ -905,7 +930,7 @@ const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.6*(n+1))/10)*10)
 function openChest(){
   track('kist',1);const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!save.owned.includes(s.id));
   if(free.length&&Math.random()<.12){const s=free[Math.floor(Math.random()*free.length)];save.owned.push(s.id);banner={t:2.8,k:'SCHATKIST: NIEUW POPPETJE',s:s.naam}}
-  else{const v=addCoins(Math.round(rnd(60,250)));banner={t:2.4,k:'SCHATKIST',s:'+'+v+' munten'}}
+  else{const v=addCoins(Math.round(rnd(40,130)));banner={t:2.4,k:'SCHATKIST',s:'+'+v+' munten'}}
   tune([523,784,1046,1318]);buzz([40,30,80]);shake=.25;
   for(let k=0;k<24;k++)parts.push({x:p.x,y:p.y-20,vx:rnd(-220,220),vy:rnd(-320,-60),t:.9,t0:.9,c:pickOne(['#ffd75e','#fffaf0','#ff9f1c']),s:rnd(4,8),round:true});
 }
@@ -1053,6 +1078,12 @@ function die(cause){
   const vanafNul=startLvl===1, geklommen=Math.max(0,h-Math.floor(startH));
   const rec=normal&&vanafNul&&h>save.best&&h>0;if(rec)save.best=h;
   addXP(geklommen/25);
+  /* Hoogte levert munten op. Het spel gaat over hoog komen, dus dat hoort
+     het meeste te betalen. 1 munt per 10 meter die je echt geklommen bent. */
+  let bonus=0;
+  if(normal&&geklommen>0)bonus+=Math.floor(geklommen/10);
+  if(rec)bonus+=100;                       // je eigen record verbeterd
+  if(bonus>0){save.coins+=bonus;coinsRun+=bonus}
   if(normal&&startLvl===1&&h>((save.ghost&&save.ghost.h)||0)&&ghostRec.length>4)save.ghost={h,pts:ghostRec};
   let extra='';
   if(run.mode==='toren')extra=torenKlaar(h);
@@ -1074,7 +1105,7 @@ function die(cause){
   else{const sgn=segAt(Math.max(0,save.best));el.className='medal none';el.innerHTML='LV '+lvl(sgn)+'<br><small>bereikt</small>'}
   const sg=segAt(Math.max(0,height));
   const nx=segs[segs.indexOf(sg)+1]||segAt(sg.end);
-  $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+extra;
+  $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+(bonus>0?' · hoogtebonus +'+bonus:'')+extra;
   $('dNote').textContent=vanafNul?'':'Oefenpotje: telt niet voor je record.';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Level '+lvl(nx)+' ':'Volgende: Level '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
   $('toLive').hidden=!!save.naam||!liveAan()||h<1;
   $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';
@@ -1131,7 +1162,7 @@ function update(dt){
   else p.vy=Math.min(p.par>0?150:1500,p.vy+g*dt);
   p.par=Math.max(0,p.par-dt);p.schoen=Math.max(0,p.schoen-dt);p.helm=Math.max(0,p.helm-dt);netT=Math.max(0,netT-dt);bonusT=Math.max(0,bonusT-dt);
   runT+=dt;if(sprintH===0&&runT>60)sprintH=height;ghostT-=dt;if(ghostT<=0&&ghostRec.length<7000){ghostRec.push([Math.round(p.x),Math.round(p.y)]);ghostT+=.1}
-  if(starsOf(skin().id)>=1&&Math.random()<.5)starTrail.push({x:p.x+rnd(-8,8),y:p.y+rnd(6,18),t:.6});for(const q of starTrail)q.t-=dt;starTrail=starTrail.filter(q=>q.t>0);
+  if((starsOf(skin().id)>=1||pro())&&Math.random()<.5)starTrail.push({x:p.x+rnd(-8,8),y:p.y+rnd(6,18),t:.6});for(const q of starTrail)q.t-=dt;starTrail=starTrail.filter(q=>q.t>0);
   p.y+=p.vy*dt;
   // platforms bewegen
   for(const pl of plats){
@@ -1739,7 +1770,8 @@ function drawHazards(){
 function drawExtras(before){
   const y=p.y-camY,st=starsOf(skin().id);
   if(before){
-    for(const q of starTrail){ctx.globalAlpha=q.t*1.4;ctx.fillStyle=st>=3?'#ffd34a':'#fffaf0';const z=2+q.t*4,qy=q.y-camY;ctx.beginPath();ctx.moveTo(q.x,qy-z);ctx.lineTo(q.x+z*.3,qy);ctx.lineTo(q.x,qy+z);ctx.lineTo(q.x-z*.3,qy);ctx.closePath();ctx.fill()}ctx.globalAlpha=1;
+    const sprK=st>=3?'#ffd34a':st>=1?'#fffaf0':'#3ddc97';   // zonder sterren maar met PRO: groen
+    for(const q of starTrail){ctx.globalAlpha=q.t*1.4;ctx.fillStyle=sprK;const z=2+q.t*4,qy=q.y-camY;ctx.beginPath();ctx.moveTo(q.x,qy-z);ctx.lineTo(q.x+z*.3,qy);ctx.lineTo(q.x,qy+z);ctx.lineTo(q.x-z*.3,qy);ctx.closePath();ctx.fill()}ctx.globalAlpha=1;
     if(st>=2&&state==='play'){const gl=ctx.createRadialGradient(p.x,y,10,p.x,y,40);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.6,st>=3?'rgba(255,211,74,.28)':'rgba(180,220,255,.25)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p.x,y,40,0,7);ctx.fill()}
     return;
   }
@@ -2004,6 +2036,22 @@ $('startList').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]
 let shopFrom='menu',tab='skins';
 function showShop(from){shopFrom=from;show('shop');$('sMsg').textContent='';renderShop()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('sMsg').textContent='';renderShop()});
+/* Alles wat PRO geeft, op een rij. Let op: PRO geeft bewust GEEN snellere
+   munten of XP, zodat de wereldranglijst eerlijk blijft. */
+const PRO_VOORDELEN=[
+  {t:'Vijf eigen poppetjes',      u:'Diamant meteen, en Neon, Vuurbal, Galaxy en Legende via de pas'},
+  {t:'Eigen spoor',               u:'Een groen spoor achter je poppetje, de hele tijd zichtbaar'},
+  {t:'De PRO-rij van de pas',     u:'Elke trede geeft naast de gratis beloning ook een PRO-beloning'},
+  {t:'Geen reclame',              u:'Nooit meer wachten tussen potjes door'},
+  {t:'Gratis doorgaan',           u:'Na doodgaan een keer gratis verder, zonder reclame te kijken'},
+  {t:'Start hoger voor de helft', u:'Oefenen op een hoger level kost half zoveel munten'}];
+function proLijst(){
+  return PRO_VOORDELEN.map(v=>`<div class="prorij"><b>${v.t}</b><span>${v.u}</span></div>`).join('');
+}
+function koopPro(){
+  if(TESTMODUS){save.versie=pro()?'gratis':'betaald';store();renderShop();showMenu();return}
+  $('sMsg').textContent='Kopen kan zodra het spel in de winkel staat.';
+}
 function renderShop(){
   $('sCoins').textContent=save.coins;const g=$('grid');g.classList.toggle('two',tab==='upgs');
   if(tab==='skins'){
@@ -2011,6 +2059,15 @@ function renderShop(){
       const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':'<i class="coin"></i>'+s.prijs;
       return `<button class="item${sel?' sel':''}${own?'':' lock'}" data-skin="${s.id}"><canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
     g.querySelectorAll('canvas').forEach((c,i)=>{const k=c.getContext('2d');k.scale(2,2);drawBoink(k,32,36,SKINS[i],.3,0,1,{})});
+  }else if(tab==='pro'){
+    const heeft=pro();
+    g.classList.remove('two');
+    g.innerHTML=`<div class="prokop${heeft?' aan':''}">${heeft?'Je hebt PRO':'Wat je krijgt met PRO'}</div>`
+      + proLijst()
+      + `<p class="note prohele">Met PRO verdien je niet sneller munten of XP, dus de wereldranglijst blijft voor iedereen eerlijk.</p>`
+      + (heeft?'<p class="note prohele" style="color:#3ddc97">Bedankt. Alles hierboven staat aan.</p>'
+             :'<button class="btn goud prohele" id="koopPro" style="margin-top:10px">PRO NEMEN</button>');
+    const kb=$('koopPro'); if(kb)kb.onclick=koopPro;
   }else if(tab==='sterren'){
     const mine=SKINS.filter(s=>s.pro?pro():save.owned.includes(s.id)),eff=['Glitterspoor','Gloed','+10% munten + gouden rand'];
     g.innerHTML=mine.map(s=>{const n=starsOf(s.id),vol=n>=3;return `<button class="item${vol?' sel':''}" data-star="${s.id}"><canvas width="128" height="128"></canvas><b>${s.naam}</b><span class="stz">${'&#9733;'.repeat(n)}${'&#9734;'.repeat(3-n)}</span><span style="font-size:11.5px">${vol?'MAX':eff[n]}</span><span class="pr">${vol?'MAX':'<i class="coin"></i>'+starPrijs(s,n)}</span></button>`}).join('');
@@ -2059,7 +2116,7 @@ $('naamOk').onclick=()=>{const v=$('liveNaam').value.replace(/[^a-zA-Z0-9 _.-]/g
   save.naam=v;store();renderLive();if(save.best>0)stuurScore(save.best);if(monthBest()>0)stuurScore(monthBest())};
 $('liveNaam').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('naamOk').click()});
 
-$('misList').addEventListener('click',e=>{const b=e.target.closest('.claim');if(!b)return;const m=missions()[+b.dataset.i];if(!m||!m.klaar||m.op)return;m.op=true;addXP(40);save.coins+=m.beloning*(pro()?2:1);store();tune([523,659,784,1046]);renderMissions()});
+$('misList').addEventListener('click',e=>{const b=e.target.closest('.claim');if(!b)return;const m=missions()[+b.dataset.i];if(!m||!m.klaar||m.op)return;m.op=true;addXP(40);save.coins+=m.beloning;store();tune([523,659,784,1046]);renderMissions()});
 document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));rtab=b.dataset.rt;rankTabs();
   renderLive();laadBoards().then(renderLive)});$('rankBack').onclick=()=>{const f=rankFrom;rankFrom='menu';f==='dead'?show('dead'):showMenu()};
 $('spidKopie').onclick=()=>{const c=codeToon(deviceId());
