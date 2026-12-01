@@ -1,7 +1,8 @@
 # BOINK! 🎮
 
-Spring zo hoog als je kunt! Een spel voor de telefoon, met 10 werelden, eindbazen
-en power-ups.
+Spring zo hoog als je kunt! Een spel voor de telefoon, met 12 werelden,
+eindbazen en power-ups. Voorbij de laatste wereld begint **Diepte 2**: alle
+werelden opnieuw, maar zwaarder.
 
 Elke dag speelt iedereen dezelfde **Dagelijkse Toren**: drie pogingen, je beste
 telt, en je score deel je met één tik. Er is een wereldranglijst, een
@@ -132,7 +133,7 @@ Eén keer, daarna gaat het vanzelf.
 Bijna alle instellingen staan bovenaan het `<script>`-gedeelte in `index.html`,
 in gewone lijstjes met Nederlandse namen:
 
-- `FASEN` – de 10 levels: naam, hoogte, hoe moeilijk
+- `FASEN` – de 12 werelden: naam, hoogte, hoe moeilijk
 - `SKINS` – de poppetjes in de winkel
 - `UPGRADES` – wat je kunt verbeteren
 - `BAZEN` – hoe sterk elke eindbaas is
@@ -142,4 +143,9 @@ in gewone lijstjes met Nederlandse namen:
 - `PAS_TREDEN` en `PAS_XP` – hoe lang de seizoenspas duurt
 - `TOREN_POG` – aantal pogingen per dag in de Dagelijkse Toren
 - `LAND_MARGE` – hoeveel je mag overhangen en toch nog op een platform landt
+- `MUNTPAKKETTEN` en `PRO_PRIJS` – wat munten en PRO kosten. Let op: dit is
+  alleen wat op het scherm staat. De echte prijs stel je in bij Google in de
+  Play Console, bij het product met dezelfde code
+- `PRO_VOORDELEN` – wat je krijgt als je PRO koopt
+- `RECLAME_SEC` – hoe lang de reclame duurt bij de tweede en derde upgrade
 - `TESTMODUS` – op `false` zetten voordat je het spel in de winkel zet

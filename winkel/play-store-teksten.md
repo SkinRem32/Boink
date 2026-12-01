@@ -36,10 +36,16 @@ Elke dag krijgt iedereen op de wereld precies dezelfde toren. Je hebt drie
 pogingen, je beste telt, en je score deel je met één tik. Wie van je vrienden
 komt het hoogst vandaag?
 
-TIEN WERELDEN, TIEN EINDBAZEN
-Van de weide via snoepland en onweer tot de ruimte en het zwarte gat. Elke
-wereld ziet er anders uit en speelt anders. Aan het eind van elke wereld wacht
-een eindbaas. Lukt het niet? Vlieg er met wat geluk langs en ga gewoon door.
+TWAALF WERELDEN, ELF EINDBAZEN
+Van de weide via snoepland en onweer tot de ruimte en het zwarte gat. En dan ga
+je dwars door dat zwarte gat heen, naar De Andere Kant, waar alles omgekeerd en
+spierwit is. Daarachter ligt Het Weefsel, waar de wereld uit elkaar valt en je
+de draden ziet waar alles van gemaakt is. Elke wereld speelt anders en aan het
+eind wacht een eindbaas.
+
+EN DAARNA HOUDT HET NIET OP
+Voorbij de laatste wereld begint Diepte 2: alle twaalf werelden opnieuw, maar
+zwaarder. Daarna Diepte 3. Hoe diep kom jij?
 
 LAND OP HET RANDJE
 Landen op het uiterste randje van een platform levert extra munten op en bouwt
@@ -59,7 +65,9 @@ VERDER ZIT ERIN
   klap te krijgen, zonder één monster te pletten
 - Een wereldranglijst en een maandklassement
 - Een weekuitdaging met elke week een andere draai
-- Veertien poppetjes en upgrades om te kopen met je munten
+- Zeventien poppetjes om te verdienen, waaronder een zwart gat met een ring
+  eromheen, een poppetje van gloeiend magma en eentje van regenboogglas
+- Upgrades die je sterker maken
 - Power-ups: jetpack, raket, propeller, blaster, paraplu, helm, veerschoenen en
   een geheime muntenkamer
 - Werkt ook zonder internet
@@ -68,16 +76,16 @@ VERDER ZIT ERIN
 Gratis te spelen. Geen account nodig.
 ```
 
-### Wat is er nieuw (max 500 tekens) = 337 tekens
+### Wat is er nieuw (max 500 tekens)
 ```
-Nieuw: je eigen spelerscode. Vul hem in op een ander apparaat en je bent daar
-dezelfde speler, met dezelfde plek in de ranglijst.
+Twee nieuwe werelden: De Andere Kant en Het Weefsel. En voorbij de laatste
+wereld begint Diepte 2, alle werelden opnieuw maar zwaarder.
 
 Ook nieuw:
-- Winkel, Missies, Bekers, Pas en Ranking staan nu los onderin
+- Drie bijzondere poppetjes: Zwart Gat, Magma en Prisma
+- Hoog komen levert nu zelf munten op
+- Overal een terugknop bovenin, en naar rechts vegen gaat ook terug
 - De blaster mikt vanzelf op de eindbaas
-- De bruine blokjes liggen niet meer in je klimroute
-- Opgelost: je stuiterde soms op niets als je langs een rand viel
 ```
 
 ---
@@ -112,10 +120,16 @@ Every day, everyone in the world gets the exact same tower. You get three tries,
 your best one counts, and you share your score with a single tap. Which of your
 friends gets the highest today?
 
-TEN WORLDS, TEN BOSSES
+TWELVE WORLDS, ELEVEN BOSSES
 From the meadow through candy land and thunderstorms to space and the black
-hole. Every world looks different and plays differently. A boss waits at the end
-of each one. Can't beat it? Slip past with a bit of luck and keep climbing.
+hole. Then you go straight through that black hole to The Other Side, where
+everything is inverted and blinding white. Behind it lies The Weave, where the
+world falls apart and you can see the threads it is all made of. Every world
+plays differently and a boss waits at the end.
+
+AND THEN IT KEEPS GOING
+Past the last world, Depth 2 begins: all twelve worlds again, but harder. Then
+Depth 3. How deep can you get?
 
 LAND ON THE EDGE
 Landing on the very edge of a platform earns extra coins and builds a streak.
@@ -135,7 +149,9 @@ ALSO INSIDE
   hit, without stomping a single monster
 - A world leaderboard and a monthly ranking
 - A weekly challenge with a different twist each week
-- Fourteen characters and upgrades to buy with your coins
+- Seventeen characters to earn, among them a black hole with a ring around it,
+  one made of glowing magma and one of rainbow glass
+- Upgrades that make you stronger
 - Power-ups: jetpack, rocket, propeller, blaster, umbrella, helmet, spring shoes
   and a secret coin room
 - Works offline too
@@ -144,16 +160,16 @@ ALSO INSIDE
 Free to play. No account needed.
 ```
 
-### What's new (max 500 characters) = 326 characters
+### What's new (max 500 characters)
 ```
-New: your own player code. Enter it on another device and you are the same
-player there, with the same spot on the leaderboard.
+Two new worlds: The Other Side and The Weave. And past the last world, Depth 2
+begins, all the worlds again but harder.
 
 Also new:
-- Shop, Missions, Trophies, Pass and Ranking now each have their own page
+- Three special characters: Black Hole, Magma and Prism
+- Climbing high now earns coins by itself
+- A back button at the top of every screen, and swiping right goes back too
 - The blaster aims at the boss by itself
-- The brown blocks are no longer in your climbing path
-- Fixed: you sometimes bounced on nothing when falling past an edge
 ```
 
 ---

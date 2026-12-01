@@ -2156,7 +2156,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.9 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.9';
+  $('verBtn').textContent=TESTMODUS?'v13.10 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.10';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2208,6 +2208,25 @@ const MUNTPAKKETTEN=[
   {code:'munten_11000', munten:11000, prijs:'\u20AC 11,99',extra:'+30% extra'}];
 const PRO_CODE='boink_pro', PRO_PRIJS='\u20AC 4,99';
 
+/* De bijzondere poppetjes bewegen. Teken ze in de winkel een paar keer per
+   seconde opnieuw, anders zie je in de winkel niet waar je voor betaalt. */
+let skinLus=0;
+function tekenSkins(){
+  const g=$('grid'); if(!g)return;
+  const cvs=g.querySelectorAll('canvas'); if(!cvs.length)return;
+  cvs.forEach((c,i)=>{
+    const k=c.getContext('2d');
+    k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);k.scale(2,2);
+    drawBoink(k,32,36,SKINS[i],.3,0,1,{});
+  });
+}
+function skinLusAan(){
+  clearInterval(skinLus);
+  skinLus=setInterval(()=>{
+    if($('shop').hidden||tab!=='skins'){clearInterval(skinLus);skinLus=0;return}
+    tekenSkins();
+  },90);
+}
 function koopMunten(code){
   const pak=MUNTPAKKETTEN.find(x=>x.code===code); if(!pak)return;
   if(TESTMODUS){save.coins+=pak.munten;store();renderShop();tune([523,784,1046]);
@@ -2234,7 +2253,7 @@ function renderShop(){
     g.innerHTML=SKINS.map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
       const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':'<i class="coin"></i>'+s.prijs;
       return `<button class="item${sel?' sel':''}${own?'':' lock'}" data-skin="${s.id}"><canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
-    g.querySelectorAll('canvas').forEach((c,i)=>{const k=c.getContext('2d');k.scale(2,2);drawBoink(k,32,36,SKINS[i],.3,0,1,{})});
+    tekenSkins();skinLusAan();
   }else if(tab==='pro'){
     const heeft=pro();
     g.classList.remove('two');
