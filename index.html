@@ -54,8 +54,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .langb{position:absolute;z-index:5;top:calc(14px + env(safe-area-inset-top));right:14px;min-width:52px;min-height:40px;border-radius:14px;border:1.5px solid #ffffff60;background:#1b134066;color:#fffaf0;font:400 17px 'Lilita One',sans-serif;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .langb::before{content:'\1F310  ';font-size:13px}
 .snd{right:auto;left:14px;display:flex;align-items:center;gap:6px;font:900 12px Nunito,sans-serif;padding:0 12px}.snd::before{content:none}.snd svg{width:18px;height:18px}.snd em{font-style:normal}
-.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:-4px}
-.chipb{font:900 13px Nunito,sans-serif;color:#fffaf0;background:#1b134066;border:1.5px solid #ffffff55;border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.chipb[hidden]{display:none}
+.links{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:-2px}
+.chipb{font:900 12.5px Nunito,sans-serif;color:#fffaf0;background:#1b134066;border:1.5px solid #ffffff55;border-radius:999px;padding:7px 12px;min-height:38px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.chipb[hidden]{display:none}
 .icons{gap:10px}.ib{min-width:54px}.ib span{width:54px;height:54px;border-radius:18px}
 #toBek span{background:linear-gradient(#ffd75e,#e09a00)}#toPas span{background:linear-gradient(#7fd3ff,#2a7fd6)}
 .code{font:400 38px 'Lilita One',sans-serif;letter-spacing:3px;color:var(--yel);background:#ffffff14;border-radius:16px;padding:6px 18px}
@@ -163,6 +163,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .prorij span{font:700 12.5px Nunito,sans-serif;color:#fffaf0a6;line-height:1.4}
 .note{font-size:14px;opacity:.85;min-height:20px;font-weight:700}
 .link{font:900 15px Nunito,sans-serif;color:var(--mayo);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 14px;cursor:pointer}
+#verBtn{font:900 11px Nunito,sans-serif;color:#fffaf073;text-decoration:none;min-height:30px;padding:0 10px;letter-spacing:.3px}
 .tabs{display:flex;gap:6px;background:#ffffff14;border-radius:14px;padding:4px;width:100%}
 .tab{flex:1;font:900 14px Nunito,sans-serif;white-space:nowrap;padding:0 3px;border:0;border-radius:10px;min-height:44px;background:none;color:var(--mayo);cursor:pointer}
 .tab.on{background:var(--yel);color:var(--ink)}
@@ -225,8 +226,10 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .rb svg{width:18px;height:18px}
 .rb em{font:900 8.5px Nunito,sans-serif;font-style:normal;opacity:.85;white-space:nowrap}
 .rb:active{transform:scale(.94)}
-.hero{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;justify-self:center;align-self:center;padding:0}
-.hero canvas{width:min(46vw,170px);height:min(46vw,170px);display:block}
+.hero{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;justify-self:center;align-self:center;padding:0;min-height:0}
+.hero canvas{width:min(40vw,152px);height:min(40vw,152px);display:block}
+@media (max-height:780px){.hero canvas{width:min(31vw,116px);height:min(31vw,116px)}}
+@media (max-height:660px){.hero canvas{width:min(26vw,96px);height:min(26vw,96px)}}
 .heroName{font:400 21px "Lilita One",sans-serif;color:#fffaf0;text-shadow:0 2px 0 #1b1340;margin-top:-10px}
 .heroSub{font:900 10.5px Nunito,sans-serif;opacity:.7;letter-spacing:.5px}
 .hero:active{transform:scale(.97)}
@@ -254,12 +257,12 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .mijnrij b{font:900 15px Nunito,sans-serif;color:var(--yel)}
 .doelgroep{display:grid;gap:8px;width:100%}
 .doelgroep[hidden]{display:none}
-.vandaag{width:min(90%,330px);margin:6px auto 8px;background:#1b1340d4;border:1.5px solid #ffffff3a;border-radius:18px;padding:10px 13px 12px;box-shadow:0 6px 18px #0b0a2055;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;cursor:pointer;color:#fffaf0}
+.vandaag{width:min(90%,330px);margin:4px auto 6px;background:#1b1340d4;border:1.5px solid #ffffff3a;border-radius:18px;padding:8px 12px 9px;box-shadow:0 6px 18px #0b0a2055;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;cursor:pointer;color:#fffaf0}
 .vandaag:active{transform:scale(.985)}
-.vkop{display:flex;justify-content:space-between;align-items:center;font:900 10.5px Nunito,sans-serif;letter-spacing:.9px;opacity:.9;margin-bottom:8px}
+.vkop{display:flex;justify-content:space-between;align-items:center;font:900 10.5px Nunito,sans-serif;letter-spacing:.9px;opacity:.9;margin-bottom:6px}
 .vkop b:last-child{color:#ffc531}
 .vkop b:last-child::after{content:' \203a';opacity:.75;font-size:14px}
-.vmis{display:grid;gap:7px}
+.vmis{display:grid;gap:5px}
 .vrij{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}
 .vrij b{grid-column:1;font:900 11.5px Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vrij em{grid-column:2;font-style:normal;font:900 10px Nunito,sans-serif;opacity:.7}
@@ -284,13 +287,13 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="topbar">
       <span class="chip big"><i class="coin"></i><b id="mCoins">0</b></span>
       <div class="tools">
-        <button class="rb wide" id="mute" aria-label="Geluid"><svg viewBox="0 0 24 24" id="muteIco"></svg><em id="muteTxt">Geluid</em></button>
+        <button class="rb" id="mute" aria-label="Geluid"><svg viewBox="0 0 24 24" id="muteIco"></svg><em id="muteTxt" hidden></em></button>
         <button class="rb" id="langBtn" aria-label="Taal / Language">NL</button>
       </div>
     </div>
     <div class="menuscroll">
     <h1 class="logo">BOINK!<span class="pro" id="proBadge" hidden>PRO</span><small>SPRING. HOGER. HOGERRR.</small></h1>
-    <div class="stats"><span class="chip">Record <b id="mBest">0</b> m</span><span class="chip">Level <b id="mWorlds">1</b> / 10</span></div>
+    <div class="stats"><span class="chip">Record <b id="mBest">0</b> m</span><span class="chip">Level <b id="mWorlds">1</b> / <b id="mWorldsMax">12</b></span></div>
     <button class="hero" id="heroBtn" aria-label="Kies je poppetje">
       <canvas id="heroCv" width="320" height="320"></canvas>
       <span class="heroName" id="heroName">Boink</span>
@@ -303,7 +306,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="bottom">
       <button class="btn" id="play">SPELEN</button>
       <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
-      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button><button class="chipb" id="vriendBtn">Vrienden</button></div>
+      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="vriendBtn">Vrienden</button></div>
       <button class="link" id="verBtn">Testversie</button>
 </div>
     </div>
@@ -370,6 +373,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         <button class="btn y" id="vrKopieer" style="flex:1">Kopieer code</button>
         <button class="btn m" id="vrDeel" style="flex:1">Uitnodiging</button>
       </div>
+      <button class="btn m" id="codeBtn" style="margin-top:4px">Parcours-code invoeren</button>
       <p class="line vrlabel">Vriend toevoegen</p>
       <input id="vrIn" class="codein" placeholder="ABCD-EFGH-JKMN" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <p class="note" id="vrMsg"></p>
@@ -2359,11 +2363,11 @@ $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
 $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
-  $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
+  $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);$('mWorldsMax').textContent=FASEN.length;{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.16 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.16';
+  $('verBtn').textContent=TESTMODUS?'v13.17 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.17';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2598,7 +2602,8 @@ $('chalCopy').onclick=async()=>{const c=codeOf(run.seed,height),h=Math.floor(hei
   try{await navigator.clipboard.writeText(t);$('chalNote').textContent='Gekopieerd! Plak het in een appje.'}catch(e){$('chalNote').textContent=t}};
 $('cardShare').onclick=async()=>{try{const bl=await(await fetch($('cardImg').src)).blob(),f=new File([bl],'boink-score.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]})}else $('chalNote').textContent='Houd het plaatje ingedrukt om het op te slaan.'}catch(e){$('chalNote').textContent='Houd het plaatje ingedrukt om het op te slaan.'}};
-$('codeBtn').onclick=()=>{$('codeMsg').textContent='';$('codeIn').value='';show('codeP')};$('codeBack').onclick=showMenu;
+$('codeBtn').onclick=()=>{$('codeMsg').textContent='';$('codeIn').value='';show('codeP')};
+$('codeBack').onclick=()=>show('vriendP');
 $('codeGo').onclick=()=>{const c=parseCode($('codeIn').value);if(!c){$('codeMsg').textContent='Deze code klopt niet. Voorbeeld: B1A2B-QZ';return}start(1,{mode:'vriend',seed:c.seed,doel:c.h})};
 $('codeIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('codeGo').click()});
 /* ================= VRIENDEN =================
