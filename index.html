@@ -141,6 +141,17 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .bestlab{position:absolute;top:-8px;left:12px;background:#ffc531;color:#1b1340;
   font:900 8.5px Nunito,sans-serif;letter-spacing:.9px;padding:3px 7px;border-radius:99px}
 .adz{display:block;font:900 9.5px Nunito,sans-serif;color:#7fe3ff;letter-spacing:.3px;margin-top:1px}
+.vrlabel{width:100%;margin:8px 0 -4px;text-align:left}
+.vrcode{font-size:25px;letter-spacing:2px;width:100%;text-align:center;padding:9px 6px}
+.vrrij{display:flex;align-items:center;gap:10px;background:#ffffff0f;border:1.5px solid #ffffff1f;
+  border-radius:13px;padding:9px 11px;text-align:left}
+.vrrij canvas{width:34px;height:34px;flex:none}
+.vrrij b{font:900 14px Nunito,sans-serif;color:var(--mayo);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrrij span{font:900 13px Nunito,sans-serif;color:var(--yel);flex:none}
+.vrrij button{background:none;border:0;color:#fffaf073;font:900 17px Nunito,sans-serif;cursor:pointer;padding:0 2px;flex:none}
+.schuif{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;cursor:pointer;
+  font:900 13.5px Nunito,sans-serif;color:#fffaf0cc;text-align:left}
+.schuif input{width:20px;height:20px;flex:none;accent-color:var(--mint)}
 .prohele{grid-column:1/-1;width:100%;margin:8px 0 0}
 .btn.goud{background:linear-gradient(#ffd34a,#ffc531);color:#1b1340;box-shadow:0 5px 0 #d19a17,0 10px 18px #1b134055,inset 0 2px 0 #ffffff80;text-shadow:none}
 .btn.goud:active{box-shadow:0 2px 0 #d19a17,0 5px 10px #1b134055,inset 0 2px 0 #ffffff80}
@@ -287,7 +298,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="bottom">
       <button class="btn" id="play">SPELEN</button>
       <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
-      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button></div>
+      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="codeBtn">Code invoeren</button><button class="chipb" id="vriendBtn">Vrienden</button></div>
       <button class="link" id="verBtn">Testversie</button>
 </div>
     </div>
@@ -343,6 +354,22 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="panel"><h2>Code invoeren</h2><p class="note">Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.</p>
       <input id="codeIn" class="codein" placeholder="B1A2B-QZ" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <p class="note" id="codeMsg" style="color:#ff8a9a"></p><button class="btn" id="codeGo">SPELEN</button><button class="link" id="codeBack">Terug</button></div>
+  </div>
+
+  <div class="ov dim" id="vriendP" hidden>
+    <div class="panel"><h2>Vrienden</h2>
+      <p class="note">Stuur jouw code naar een vriend. Vult hij hem in, dan zie je zijn poppetje zweven op de hoogte die hij haalde.</p>
+      <p class="line vrlabel">Jouw code</p>
+      <div class="code vrcode" id="vrMijnCode">----</div>
+      <button class="btn y" id="vrDeel">Code delen</button>
+      <p class="line vrlabel">Vriend toevoegen</p>
+      <input id="vrIn" class="codein" placeholder="ABCD-EFGH-JKMN" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <p class="note" id="vrMsg"></p>
+      <button class="btn" id="vrGo">TOEVOEGEN</button>
+      <div id="vrLijst" style="width:100%;display:grid;gap:7px;margin-top:12px"></div>
+      <label class="schuif"><input type="checkbox" id="vrGhost"><span>Vrienden in het spel laten zien</span></label>
+      <button class="btn" id="vriendBack">TERUG</button>
+    </div>
   </div>
 
   <div class="ov dim" id="weekP" hidden>
@@ -620,7 +647,16 @@ const EN={
   'De PRO-rij van de pas':'The PRO row of the pass','Alles wat je haalt blijft':'What you earn, you keep',
   'Een seizoenspoppetje dat je eenmaal hebt, houd je voor altijd':'A season character you have earned is yours forever',
   'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
-  'Geen reclame':'No ads','+ reclame':'+ ad',' · Seizoen ':' · Season ','Alleen deze maand: ':'This month only: ',
+  'Geen reclame':'No ads','+ reclame':'+ ad',
+  'Vrienden':'Friends','Jouw code':'Your code','Code delen':'Share your code','Vriend toevoegen':'Add a friend',
+  'TOEVOEGEN':'ADD','Vrienden in het spel laten zien':'Show friends in the game',
+  'Stuur jouw code naar een vriend. Vult hij hem in, dan zie je zijn poppetje zweven op de hoogte die hij haalde.':'Send your code to a friend. Once they enter it, you will see their character floating at the height they reached.',
+  'Nog geen vrienden. Stuur je code naar iemand, of vul zijn code hierboven in.':'No friends yet. Send someone your code, or enter theirs above.',
+  'Dat is je eigen code.':'That is your own code.','Die vriend staat er al in.':'That friend is already in the list.',
+  'Deze code klopt niet. Hij bestaat uit 12 tekens.':'That code is not right. It has 12 characters.',
+  'Even kijken...':'One moment...',
+  'Niemand gevonden met die code. Heeft hij al een naam ingevuld en een potje gespeeld?':'Nobody found with that code. Have they entered a name and played a run yet?',
+  'Bericht gekopieerd. Plak het maar in een app.':'Message copied. Paste it into an app.',' · Seizoen ':' · Season ','Alleen deze maand: ':'This month only: ',
   ' op trede 10 en ':' at tier 10 and ',' op trede 20. Volgende maand komen er twee andere.':' at tier 20. Next month brings two different ones.',' is nu niveau ':' is now level ','Nooit meer wachten tussen potjes door':'Never wait between runs again',
   'Gratis doorgaan':'Carry on for free',
   'Na doodgaan een keer gratis verder, zonder reclame te kijken':'Carry on once for free after dying, with no ad to watch',
@@ -955,7 +991,7 @@ function scoreCard(){
 }
 // spookrace
 let runT=0,ghostRec=[],ghostT=0;
-function ghostOn(){return run.mode==='normaal'&&startLvl===1&&save.ghost&&save.ghost.pts&&save.ghost.pts.length>4}
+function ghostOn(){return !save.ghostUit&&run.mode==='normaal'&&startLvl===1&&save.ghost&&save.ghost.pts&&save.ghost.pts.length>4}
 function drawGhost(){
   if(!ghostOn()||state!=='play')return;const g=save.ghost.pts,i=Math.min(g.length-1,Math.floor(runT/.1));
   const a=g[i],b=g[Math.min(g.length-1,i+1)],f=runT/.1-Math.floor(runT/.1),x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f-camY;
@@ -2132,14 +2168,21 @@ function drawLeegte(){
     ctx.globalAlpha=1}
 }
 function flags(){
-  const list=run.mode==='normaal'?vlaggen.map(v=>({n:v.n,m:v.m,top:v.top})):[];
+  const list=run.mode==='normaal'?vlaggen.map(v=>({n:v.n,m:v.m,top:v.top,vriend:v.vriend})):[];
   if(save.best>0&&run.mode==='normaal')list.push({n:'JOUW RECORD',m:save.best,me:true});
   if(run.mode==='vriend'&&run.doel)list.push({n:'VRIEND',m:run.doel,me:true});if(run.mode==='week')list.push({n:'WEEKDOEL',m:WEEK_DOEL,me:true});
   for(const f of list){const y=yAt(f.m)-camY;if(y<-20||y>H+20)continue;
-    ctx.strokeStyle=f.me?'#ffc531cc':f.top?'#ff4d6dcc':'#ffffff55';ctx.lineWidth=f.me?2:1.5;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=f.me?'#ffc531cc':f.vriend?'#3ddc97cc':f.top?'#ff4d6dcc':'#ffffff55';ctx.lineWidth=f.me||f.vriend?2:1.5;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
     ctx.font='800 10px Nunito,sans-serif';const t=f.n+' · '+f.m+' m',tw=ctx.measureText(t).width+14;
-    ctx.fillStyle=f.me?'#ffc531dd':f.top?'#ff4d6dcc':'#1b134070';ctx.beginPath();ctx.roundRect(W-tw-6,y-17,tw,15,7.5);ctx.fill();
-    ctx.fillStyle=f.me?OUT:'#fffaf0';ctx.textAlign='left';ctx.fillText(t,W-tw+1,y-6)}
+    ctx.fillStyle=f.me?'#ffc531dd':f.vriend?'#3ddc97dd':f.top?'#ff4d6dcc':'#1b134070';ctx.beginPath();ctx.roundRect(W-tw-6,y-17,tw,15,7.5);ctx.fill();
+    ctx.fillStyle=f.me||f.vriend?OUT:'#fffaf0';ctx.textAlign='left';ctx.fillText(t,W-tw+1,y-6);
+    /* Bij een vriend zweeft zijn poppetje op die hoogte mee, doorzichtig,
+       zodat je echt het gevoel hebt dat je tegen hem klimt. */
+    if(f.vriend){
+      ctx.save();ctx.globalAlpha=.45;
+      drawBoink(ctx,26,y-14,{kleur:'#8ae8c4',kleur2:'#2a9d7a',hoed:''},0,0,1,{});
+      ctx.restore();
+    }}
 }
 function draw(){
   ctx.setTransform(sc,0,0,sc,0,0);
@@ -2281,7 +2324,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP'];
+const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP','vriendP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -2302,7 +2345,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.13 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.13';
+  $('verBtn').textContent=TESTMODUS?'v13.14 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.14';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2444,6 +2487,9 @@ function renderShop(){
              Dat is het moment dat iemand meteen opnieuw wil.
    ============================================================ */
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
+// De link die in gedeelde berichten komt. Expres de speelpagina en niet de
+// downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
+const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
 function buy(prijs){if(save.coins<prijs){$('sMsg').textContent='Nog '+(prijs-save.coins)+' munten nodig';snd(150,.2,'square',.05,120);return false}save.coins-=prijs;tune([523,784,1046]);return true}
@@ -2537,6 +2583,74 @@ $('cardShare').onclick=async()=>{try{const bl=await(await fetch($('cardImg').src
 $('codeBtn').onclick=()=>{$('codeMsg').textContent='';$('codeIn').value='';show('codeP')};$('codeBack').onclick=showMenu;
 $('codeGo').onclick=()=>{const c=parseCode($('codeIn').value);if(!c){$('codeMsg').textContent='Deze code klopt niet. Voorbeeld: B1A2B-QZ';return}start(1,{mode:'vriend',seed:c.seed,doel:c.h})};
 $('codeIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('codeGo').click()});
+/* ================= VRIENDEN =================
+   Je spelerscode is ook je vriendcode. Stuur hem naar iemand, hij vult hem
+   in, en vanaf dan zie je elkaars poppetje zweven op de hoogte die de ander
+   heeft gehaald. Wie er niet van houdt zet het met een vinkje uit. */
+function vrienden(){ if(!Array.isArray(save.vrienden))save.vrienden=[]; return save.vrienden }
+async function haalSpeler(code){
+  if(!liveAan())return null;
+  try{
+    const r=await fetch(SUPA.url+'/rest/v1/scores?select=naam,score&maand=eq.alltime&device_id=eq.'+encodeURIComponent(code),{headers:supaHead()});
+    if(!r.ok)return null;
+    const j=await r.json();
+    return j&&j[0] ? {naam:j[0].naam, score:j[0].score} : null;
+  }catch(e){ return null }
+}
+function renderVrienden(){
+  $('vrMijnCode').textContent=codeToon(deviceId());
+  $('vrGhost').checked=!save.ghostUit;
+  const lijst=vrienden();
+  const g=$('vrLijst');
+  if(!lijst.length){
+    g.innerHTML='<p class="note" style="margin:2px 0 0">Nog geen vrienden. Stuur je code naar iemand, of vul zijn code hierboven in.</p>';
+    return;
+  }
+  g.innerHTML=lijst.map((v,i)=>
+    `<div class="vrrij"><canvas width="68" height="68"></canvas><b>${esc(v.naam||'Speler')}</b>`
+    + `<span>${v.score?v.score+' m':'-'}</span>`
+    + `<button data-vrweg="${i}" aria-label="Weghalen">&times;</button></div>`).join('');
+  g.querySelectorAll('canvas').forEach(c=>{
+    const k=c.getContext('2d');k.scale(2,2);
+    drawBoink(k,17,19,{kleur:'#8ae8c4',kleur2:'#2a9d7a',hoed:''},0,0,1,{});
+  });
+}
+async function ververstVrienden(){
+  const lijst=vrienden(); if(!lijst.length)return;
+  for(const v of lijst){ const d=await haalSpeler(v.code); if(d){v.naam=d.naam;v.score=d.score} }
+  store(); renderVrienden();
+}
+$('vriendBtn').onclick=()=>{$('vrMsg').textContent='';$('vrIn').value='';renderVrienden();show('vriendP');ververstVrienden()};
+$('vriendBack').onclick=showMenu;
+$('vrGhost').onchange=()=>{save.ghostUit=!$('vrGhost').checked;store();bouwVlaggen()};
+$('vrDeel').onclick=async()=>{
+  const c=codeToon(deviceId());
+  const tekst='Speel BOINK! met mij. Mijn vriendcode is '+c+' - vul hem in bij Vrienden, dan zie je mij in het spel. '+SPEEL_LINK;
+  try{
+    if(navigator.share){await navigator.share({text:tekst});return}
+    await navigator.clipboard.writeText(tekst);
+    $('vrMsg').style.color='#3ddc97';$('vrMsg').textContent='Bericht gekopieerd. Plak het maar in een app.';
+  }catch(e){ $('vrMsg').style.color='#3ddc97';$('vrMsg').textContent='Jouw code: '+c }
+};
+$('vrGo').onclick=async()=>{
+  const m=$('vrMsg'); m.style.color='#ff8a9a';
+  const c=codeNetjes($('vrIn').value);
+  if(!codeGeldig(c)){ m.textContent='Deze code klopt niet. Hij bestaat uit 12 tekens.'; return }
+  if(c===deviceId()){ m.textContent='Dat is je eigen code.'; return }
+  if(vrienden().some(v=>v.code===c)){ m.textContent='Die vriend staat er al in.'; return }
+  m.style.color='#fffaf0aa'; m.textContent='Even kijken...';
+  const d=await haalSpeler(c);
+  if(!d){ m.style.color='#ff8a9a'; m.textContent='Niemand gevonden met die code. Heeft hij al een naam ingevuld en een potje gespeeld?'; return }
+  vrienden().push({code:c, naam:d.naam, score:d.score});
+  store(); $('vrIn').value=''; m.style.color='#3ddc97'; m.textContent=d.naam+' staat er nu bij.';
+  renderVrienden(); bouwVlaggen();
+};
+$('vrLijst').addEventListener('click',e=>{
+  const b=e.target.closest('[data-vrweg]'); if(!b)return;
+  vrienden().splice(+b.dataset.vrweg,1); store(); renderVrienden(); bouwVlaggen();
+});
+$('vrIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('vrGo').click()});
+
 function renderWeek(){const tw=weekTwist(),wk=weekNr(),w=save.week&&save.week.k===wk?save.week:{best:0,claimed:false};
   $('weekName').textContent=tw.naam;$('weekUitleg').textContent=tw.uitleg;$('weekDoel').textContent=WEEK_DOEL;$('weekBest').textContent=w.best;
   $('weekRw').textContent=w.claimed?'Weekbeloning al opgehaald':'Haal '+WEEK_DOEL+' m voor '+WEEK_BELONING+' munten'}
@@ -2626,7 +2740,16 @@ let boards={alltime:null,maand:null},boardT=0,wereldTop=null;
 /* De vlaggen in de wereld zijn echte spelers: de vijf die net boven jou staan,
    plus de nummer 1. Geen verbinding? Dan zie je alleen je eigen record. */
 function bouwVlaggen(){
-  vlaggen=[];const b=boards.alltime;if(!b||!b.length)return;
+  vlaggen=[];
+  /* Vrienden eerst: die wil je altijd zien, ook als ze niet in de top 100
+     staan. Staat het vinkje uit, dan laten we iedereen weg. */
+  if(!save.ghostUit){
+    for(const v of vrienden()){
+      if(v.score>0)vlaggen.push({n:String(v.naam||'Vriend').toUpperCase(),m:v.score,vriend:true});
+    }
+  }
+  const b=boards.alltime;if(!b||!b.length)return;
+  if(save.ghostUit)return;
   const mijn=save.best||0;
   const hoger=b.filter(r=>r.score>mijn&&r.naam!==save.naam).sort((x,y)=>x.score-y.score).slice(0,5);
   for(const r of hoger)vlaggen.push({n:String(r.naam).toUpperCase(),m:r.score});
@@ -2743,7 +2866,8 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    Alles gebruikt dezelfde knop als voorheen, dus elk scherm gaat terug naar
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
-                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',startP:'startBack'};
+                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',startP:'startBack',
+                 vriendP:'vriendBack'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
   const o=openScherm(); if(!o)return false;
