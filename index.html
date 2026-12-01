@@ -493,14 +493,14 @@ const MAAND_PRIJZEN=[
 //       // level 10 gaat oneindig door; elke 1500 m een nieuwe eindbaas
 const SKINS=[
   {id:'boink', naam:'Boink',    kleur:'#ff7a59',kleur2:'#d9482c',hoed:'',           prijs:0},
-  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:100},
-  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:200},
-  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:350},
-  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:500},
-  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:750},
-  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:1200},
-  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:1600},
-  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:2500},
+  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:200},
+  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:400},
+  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:700},
+  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:1100},
+  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:1700},
+  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:2500},
+  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:3500},
+  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:5000},
   {id:'diamant',naam:'Diamant', kleur:'#bff6ff',kleur2:'#3fb8e0',hoed:'halo',       prijs:0,pro:true},
   {id:'neon',   naam:'Neon',     kleur:'#39ff9f',kleur2:'#0a8f6a',hoed:'koptelefoon',prijs:0,seizoen:true},
   {id:'vuur',   naam:'Vuurbal',  kleur:'#ff7a2e',kleur2:'#c02a10',hoed:'hoorns',     prijs:0,seizoen:true},
@@ -599,7 +599,7 @@ const EN={
   'TIK LINKS OF RECHTS':'TAP LEFT OR RIGHT','Inhouden = steeds sneller':'Hold = faster and faster',' levels te gaan':' levels to go',
   ' · hoogtebonus +':' · height bonus +',
   'Wat je krijgt met PRO':'What you get with PRO','Munten kopen':'Buy coins','BESTE KEUZE':'BEST VALUE',
-  '+10% extra':'+10% extra','+25% extra':'+25% extra','+65% extra':'+65% extra','Je hebt PRO':'You have PRO','PRO NEMEN':'GET PRO',
+  '+9% extra':'+9% extra','+18% extra':'+18% extra','+30% extra':'+30% extra','Je hebt PRO':'You have PRO','PRO NEMEN':'GET PRO',
   'Vijf eigen poppetjes':'Five characters of your own',
   'Diamant meteen, en Neon, Vuurbal, Galaxy en Legende via de pas':'Diamond right away, plus Neon, Fireball, Galaxy and Legend through the pass',
   'Eigen spoor':'A trail of your own',
@@ -694,6 +694,9 @@ save.lv=save.lv||{};if(save.upg&&save.upg.schild)save.lv.schild=1;if(save.upg&&s
 /* Bekers stonden op nummer in de opslag. Eenmalig omzetten naar namen, op
    basis van wat je volgens je statistieken al echt had gehaald. */
 if(!save.bek2){const st0=save.st||{};save.bek=PRESTATIES.filter(b=>(st0[b.stat]||0)>=b.doel).map(b=>b.naam);save.bek2=1;store();}
+/* De prijzen van de poppetjes zijn eenmalig omhoog gegaan. Wie al had
+   gespaard krijgt er evenredig munten bij, zodat niemand erop achteruit gaat. */
+if(!save.prijs2){save.coins=Math.round((save.coins||0)*1.5);save.prijs2=1;store();}
 if(!save.upg2){const o=save.lv,n3=v=>Math.min(3,Math.ceil((v||0)*3/5));
   const nw={vlieg:n3(Math.max(o.jet||0,o.prop||0)),vuur:n3(o.blaster||0),munt:n3(Math.max(o.koorts||0,o.magneet||0)),
             redding:Math.min(3,(o.schild?1:0)+(o.vangnet||0))};
@@ -942,7 +945,7 @@ function drawGhost(){
 }
 // sterren op poppetjes
 const starsOf=id=>(save.stars&&save.stars[id])||0;
-const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.6*(n+1))/10)*10);
+const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.35*(n+1))/10)*10);
 // schatkist
 function openChest(){
   track('kist',1);const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!save.owned.includes(s.id));
@@ -2023,7 +2026,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.7 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.7';
+  $('verBtn').textContent=TESTMODUS?'v13.8 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.8';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2069,10 +2072,10 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
    prijs  = wat er op de knop staat
    ============================================================ */
 const MUNTPAKKETTEN=[
-  {code:'munten_1500',  munten:1500,  prijs:'\u20AC 0,99'},
-  {code:'munten_4000',  munten:4000,  prijs:'\u20AC 2,99', extra:'+10% extra'},
-  {code:'munten_9000',  munten:9000,  prijs:'\u20AC 5,99', extra:'+25% extra', best:true},
-  {code:'munten_20000', munten:20000, prijs:'\u20AC 11,99',extra:'+65% extra'}];
+  {code:'munten_700',   munten:700,   prijs:'\u20AC 0,99'},
+  {code:'munten_2300',  munten:2300,  prijs:'\u20AC 2,99', extra:'+9% extra'},
+  {code:'munten_5000',  munten:5000,  prijs:'\u20AC 5,99', extra:'+18% extra', best:true},
+  {code:'munten_11000', munten:11000, prijs:'\u20AC 11,99',extra:'+30% extra'}];
 const PRO_CODE='boink_pro', PRO_PRIJS='\u20AC 4,99';
 
 function koopMunten(code){
