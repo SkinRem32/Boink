@@ -435,8 +435,8 @@ const SPEL={
   stilTijd:5,                                        // na zoveel seconden niet klimmen komt het beeld omhoog
   stilSnelheid:90,                                  // hoe snel het beeld dan omhoog kruipt
   stuurStart:150, stuurMax:440, stuurVersnelling:400, remmen:9,
-  dagCadeau:50,
-  reclameElke:4                // gratis versie: reclame na elke 4 potjes (later echte reclame)
+  dagCadeau:50
+  // reclame: zie het blok RECLAME verderop
 };
 // De 10 levels. tot = tot hoeveel meter. Level 10 gaat oneindig door (elke 1500 m een nieuwe eindbaas).
 // gat = ruimte tussen platforms (min,max). breed = breedte platform. Kansen tussen 0 en 1.
@@ -1187,6 +1187,7 @@ function die(cause){
      je bekers of de wereldranglijst. XP krijg je wel, over wat je echt klom. */
   const vanafNul=startLvl===1, geklommen=Math.max(0,h-Math.floor(startH));
   const rec=normal&&vanafNul&&h>save.best&&h>0;if(rec)save.best=h;
+  laatsteRecord=rec;
   addXP(geklommen/25);
   /* Hoogte levert munten op. Het spel gaat over hoog komen, dus dat hoort
      het meeste te betalen. 1 munt per 10 meter die je echt geklommen bent. */
@@ -1368,7 +1369,13 @@ function update(dt){
   const lim=camY+H+120;
   plats=plats.filter(pl=>pl.y<lim);coins=coins.filter(c=>!c.got&&c.y<lim);mons=mons.filter(m=>m.y<lim);items=items.filter(it=>!it.got&&it.pl.y<lim&&plats.includes(it.pl));
   gen();
-  if(p.y-PH/2>camY+H+10-leegte){if(nets>0)rescue();else die('val')}
+  /* Doodgaan. Twee gevallen, want ze voelen anders:
+     - Is er duisternis, dan ga je dood zodra hij je half opslokt. Daarvoor
+       stond de grens zo laag dat je er helemaal in kon zakken en toch bleef
+       leven, wat er uitzag als een fout.
+     - Is er geen duisternis, dan val je gewoon van het scherm af. */
+  const doodLijn = leegte>4 ? camY+H-leegte : camY+H+10+PH/2;
+  if(p.y>doodLijn){if(nets>0)rescue();else die('val')}
 }
 function bossStats(wereld,ronde){
   const L=Math.min(wereld,FASEN.length),B=BAZEN[L]||BAAS_LAATSTE,extra=Math.min(3,ronde-1);
@@ -2276,9 +2283,15 @@ addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<
 /* ---- schermen ---- */
 const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
-let startLvl=1,startH=0;
+let startLvl=1,startH=0,laatsteRecord=false;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
-function again(){const o=run.mode==='normaal'?null:{mode:run.mode,seed:run.seed,mod:run.mod,doel:run.doel};if(!pro()&&games>0&&games%SPEL.reclameElke===0){state='ad';reclame(3,()=>start(1,o))}else start(1,o)}
+function again(){const o=run.mode==='normaal'?null:{mode:run.mode,seed:run.seed,mod:run.mod,doel:run.doel};
+  const magReclame = !pro()
+    && games>RECLAME.eerste
+    && games%RECLAME.elke===0
+    && !(laatsteRecord&&!RECLAME.naRecord);
+  if(magReclame){state='ad';reclame(RECLAME.tussen,()=>start(1,o))}else start(1,o);
+}
 function pause(){if(state!=='play')return;state='paused';fingers.clear();show('paused');$('pauseBtn').hidden=true}
 $('pauseBtn').onclick=pause;
 $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
@@ -2289,7 +2302,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.12 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.12';
+  $('verBtn').textContent=TESTMODUS?'v13.13 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.13';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
@@ -2416,7 +2429,22 @@ function renderShop(){
 }
 /* Je eerste upgrade koop je met munten. Voor de tweede en derde kijk je er
    ook een korte reclame bij. Met PRO hoeft dat niet. */
-const RECLAME_SEC=5;
+/* ============================================================
+   RECLAME
+   Alles over reclame staat hier bij elkaar. Met PRO ziet niemand
+   ooit een reclame, op geen enkele plek.
+
+   eerste  = de eerste zoveel potjes krijg je nooit een reclame.
+             Nieuwe spelers moeten eerst het spel leuk vinden.
+   elke    = daarna na elk zoveelste potje een reclame tussendoor
+   tussen  = hoe lang die duurt, in seconden
+   beloond = reclame die je zelf kiest (doorgaan na doodgaan, of een
+             tweede upgrade). Mag langer, want je krijgt er iets voor.
+   naRecord= een reclame meteen na een nieuw record wordt overgeslagen.
+             Dat is het moment dat iemand meteen opnieuw wil.
+   ============================================================ */
+const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
+const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
 function buy(prijs){if(save.coins<prijs){$('sMsg').textContent='Nog '+(prijs-save.coins)+' munten nodig';snd(150,.2,'square',.05,120);return false}save.coins-=prijs;tune([523,784,1046]);return true}
 $('grid').addEventListener('click',e=>{
@@ -2464,7 +2492,7 @@ $('toLive').onclick=()=>{rankFrom='dead';rtab='wereld';openRank()};
 let rankFrom='menu';
 $('shopBack').onclick=()=>shopFrom==='dead'?show('dead'):showMenu();
 $('play').onclick=()=>start(1);$('again').onclick=again;$('toMenu').onclick=showMenu;
-$('revive').onclick=()=>{state='ad';reclame(3,revive)};
+$('revive').onclick=()=>{state='ad';reclame(RECLAME.beloond,revive)};
 $('heroBtn').onclick=()=>{tab='skins';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab==='skins'));showShop('menu')};
 $('toShop').onclick=()=>showShop('menu');$('toShop2').onclick=()=>showShop('dead');
 let rtab='wereld';
@@ -2579,7 +2607,20 @@ async function supaRPC(fn,body){
 }
 async function supaBoard(maand,limit){
   const r=await fetch(SUPA.url+'/rest/v1/scores?select=naam,score&maand=eq.'+encodeURIComponent(maand)+'&order=score.desc&limit='+(limit||100),{headers:supaHead()});
-  if(!r.ok)throw new Error('http '+r.status);return await r.json();
+  if(!r.ok)throw new Error('http '+r.status);
+  const rijen=await r.json();
+  /* Een speler hoort maar een keer in de lijst te staan. Installeer je de app
+     opnieuw zonder je spelerscode in te vullen, dan krijg je een nieuwe code
+     en zou je er anders twee keer in staan, ook met je oude lagere score.
+     De lijst komt al op score gesorteerd binnen, dus de eerste die we van een
+     naam zien is meteen de beste. */
+  const gezien=new Set(), uniek=[];
+  for(const rij of rijen){
+    const sleutel=String(rij.naam||'').trim().toLowerCase();
+    if(!sleutel||gezien.has(sleutel))continue;
+    gezien.add(sleutel);uniek.push(rij);
+  }
+  return uniek;
 }
 let boards={alltime:null,maand:null},boardT=0,wereldTop=null;
 /* De vlaggen in de wereld zijn echte spelers: de vijf die net boven jou staan,
