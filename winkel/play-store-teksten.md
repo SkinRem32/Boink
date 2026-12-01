@@ -8,7 +8,7 @@ Engelse onder `en-US`.
 
 ## Nederlands (nl-NL)
 
-### App-naam (max 30 tekens) — 6 tekens
+### App-naam (max 30 tekens) = 6 tekens
 ```
 BOINK!
 ```
@@ -18,12 +18,12 @@ Wil je er meer bij, dan kan dit ook (29 tekens):
 BOINK! Spring zo hoog je kunt
 ```
 
-### Korte omschrijving (max 80 tekens) — 74 tekens
+### Korte omschrijving (max 80 tekens) = 74 tekens
 ```
 Spring zo hoog je kunt. Elke dag dezelfde toren voor iedereen. 3 pogingen.
 ```
 
-### Volledige omschrijving (max 4000 tekens) — 1551 tekens
+### Volledige omschrijving (max 4000 tekens) = 1551 tekens
 ```
 Spring. Hoger. Hogerrr.
 
@@ -68,7 +68,7 @@ VERDER ZIT ERIN
 Gratis te spelen. Geen account nodig.
 ```
 
-### Wat is er nieuw (max 500 tekens) — 337 tekens
+### Wat is er nieuw (max 500 tekens) = 337 tekens
 ```
 Nieuw: je eigen spelerscode. Vul hem in op een ander apparaat en je bent daar
 dezelfde speler, met dezelfde plek in de ranglijst.
@@ -84,7 +84,7 @@ Ook nieuw:
 
 ## Engels (en-US)
 
-### App name (max 30 characters) — 6 characters
+### App name (max 30 characters) = 6 characters
 ```
 BOINK!
 ```
@@ -94,12 +94,12 @@ Longer option (26 characters):
 BOINK! Jump As High As You
 ```
 
-### Short description (max 80 characters) — 76 characters
+### Short description (max 80 characters) = 76 characters
 ```
 Jump as high as you can. Everyone gets the same tower each day. Three tries.
 ```
 
-### Full description (max 4000 characters) — 1476 characters
+### Full description (max 4000 characters) = 1476 characters
 ```
 Jump. Higher. Higherrr.
 
@@ -144,7 +144,7 @@ ALSO INSIDE
 Free to play. No account needed.
 ```
 
-### What's new (max 500 characters) — 326 characters
+### What's new (max 500 characters) = 326 characters
 ```
 New: your own player code. Enter it on another device and you are the same
 player there, with the same spot on the leaderboard.

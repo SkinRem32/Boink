@@ -17,7 +17,7 @@ iPhone heeft en wijst meteen de goede weg. Ook in het Engels.
 
 | | |
 |---|---|
-| 🤖 **Android** | [BOINK.apk downloaden](https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk) — een echte app, werkt ook zonder internet. Je telefoon waarschuwt één keer dat hij niet uit de Play Store komt; op de downloadpagina staat stap voor stap hoe je daar doorheen komt. |
+| 🤖 **Android** | [BOINK.apk downloaden](https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk): een echte app, werkt ook zonder internet. Je telefoon waarschuwt één keer dat hij niet uit de Play Store komt; op de downloadpagina staat stap voor stap hoe je daar doorheen komt. |
 | 🍎 **iPhone & iPad** | Open https://skinrem32.github.io/Boink/ in **Safari** → deel-knopje → **Zet op beginscherm**. Je krijgt een eigen icoontje, schermvullend, hoogscores blijven bewaard. Apple staat zelf installeren niet toe, dus een App Store-app kan pas met een Apple-ontwikkelaarsaccount. |
 | 💻 **Pc of zonder installeren** | https://skinrem32.github.io/Boink/ |
 

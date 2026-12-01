@@ -139,18 +139,18 @@ jobs:
 
             ---
 
-            ### 🤖 Android — echte app
+            ### 🤖 Android: echte app
             1. Download hieronder **BOINK.apk**.
             2. Open het bestand als het gedownload is.
             3. Android waarschuwt dat de app niet uit de Play Store komt.
                Kies **Toch downloaden** → **Instellingen** → schuif aan →
                **Toch installeren**. Dat hoeft maar één keer.
-            4. Klaar — BOINK! staat tussen je apps.
+            4. Klaar. BOINK! staat tussen je apps.
 
             Directe link die altijd naar de nieuwste versie wijst:
             `https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk`
 
-            ### 🍎 iPhone & iPad — op je beginscherm
+            ### 🍎 iPhone & iPad: op je beginscherm
             Apple staat zelf installeren niet toe, dus zo gaat het op een iPhone:
             1. Open **https://skinrem32.github.io/Boink/** in **Safari**.
             2. Tik onderin op het deel-knopje (vierkantje met pijltje omhoog).
@@ -161,7 +161,7 @@ jobs:
             zodra er een Apple-ontwikkelaarsaccount is.
 
             Staat er een `BOINK-ios-ongetekend.ipa` bij deze release? Dat is de
-            iOS-bouw voor ontwikkelaars (Xcode of sideloaden) — die kan je niet
+            iOS-bouw voor ontwikkelaars (Xcode of sideloaden). Die kan je niet
             zomaar op een iPhone zetten.
 
             ### 💻 Zonder iets te installeren
@@ -169,7 +169,7 @@ jobs:
 
             ---
 
-            `BOINK-playstore.aab` is alleen voor Google Play — dat bestand kan je
+            `BOINK-playstore.aab` is alleen voor Google Play. Dat bestand kan je
             niet installeren.
 
             Bouw ${{ steps.ver.outputs.build }}
