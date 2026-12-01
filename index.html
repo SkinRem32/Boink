@@ -2363,7 +2363,7 @@ function showMenu(){readyY=START_Y;reset();state='menu';show('menu');
     $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v13.15 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.15';
+  $('verBtn').textContent=TESTMODUS?'v13.16 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v13.16';
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
 $('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
