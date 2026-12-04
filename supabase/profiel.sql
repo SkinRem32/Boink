@@ -65,4 +65,15 @@ $$;
 grant execute on function public.submit_profiel(text, text, jsonb) to anon, authenticated;
 grant execute on function public.delete_profiel(text) to anon, authenticated;
 
+-- De ranglijst met een PRO-vlag, zodat PRO-spelers een gouden naam krijgen.
+-- Er staat geen apparaatcode in, alleen naam, score, maand en of je PRO hebt.
+create or replace view public.ranglijst
+with (security_invoker = false) as
+  select s.naam, s.score, s.maand,
+         coalesce(p.data->>'pro', '0') in ('1', 'true') as pro
+  from public.scores s
+  left join public.profielen p on p.device_id = s.device_id;
+
+grant select on public.ranglijst to anon, authenticated;
+
 -- Klaar. Het spel stuurt je profiel vanzelf na elk potje.
