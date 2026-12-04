@@ -2657,6 +2657,17 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();
 cv.addEventListener('pointermove',e=>{const f=fingers.get(e.pointerId);if(f){const d=toX(e)<W/2?-1:1;if(d!==f.d){f.d=d;f.t=time}}});
 const endTouch=e=>{fingers.delete(e.pointerId)};
 cv.addEventListener('pointerup',endTouch);cv.addEventListener('pointercancel',endTouch);
+/* Vangnetten tegen "blijft naar links hangen": soms mist het scherm dat je
+   loslaat (duim van de rand af, Android terug-veeg, iets dat over het scherm
+   schuift). Dan luisteren we ook op de hele pagina, en als er geen enkele
+   vinger meer op het scherm ligt, wissen we alles. */
+cv.addEventListener('lostpointercapture',endTouch);
+addEventListener('pointerup',endTouch,true);addEventListener('pointercancel',endTouch,true);
+const geenVingers=e=>{if(!e.touches||e.touches.length===0)fingers.clear()};
+addEventListener('touchend',geenVingers,{passive:true,capture:true});addEventListener('touchcancel',geenVingers,{passive:true,capture:true});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&e.buttons===0)fingers.delete(e.pointerId)});
+const allesLos=()=>{fingers.clear();keyDir=0};
+addEventListener('blur',allesLos);document.addEventListener('visibilitychange',()=>{if(document.hidden)allesLos()});
 addEventListener('keydown',e=>{
   if(e.code==='ArrowLeft'||e.code==='KeyA'){keyDir=-1;e.preventDefault()}
   if(e.code==='ArrowRight'||e.code==='KeyD'){keyDir=1;e.preventDefault()}
@@ -2827,7 +2838,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.4';
+const BOINK_VERSIE='v14.5';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
