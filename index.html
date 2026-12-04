@@ -125,6 +125,36 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .prorij{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;text-align:left;
   background:#ffffff0f;border:1.5px solid #ffffff1f;border-radius:14px;padding:9px 12px;margin-bottom:7px}
 .prorij b{font:900 14px Nunito,sans-serif;color:#fffaf0}
+.chipKnop{font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chipKnop .pijl{font-style:normal;font-size:1.25em;line-height:1;opacity:.75;margin-left:2px}
+.chipKnop:active{transform:scale(.96)}
+.kaartPanel{padding-bottom:16px}
+.kaart{position:relative;width:100%;flex:none;margin:2px 0 6px}
+.kPad{position:absolute;left:0;top:0;width:100%;overflow:visible;pointer-events:none}
+.kPadNog{fill:none;stroke:#ffffff3a;stroke-width:5;stroke-dasharray:2 10;stroke-linecap:round}
+.kPadAf{fill:none;stroke:#ffc531;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffc53180)}
+.kNode{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px}
+.kBol{width:58px;height:58px;border-radius:50%;border:3px solid #fffaf0;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 0 #0000004d,0 8px 16px #1b134066}
+.kBol b{font:400 24px "Lilita One",sans-serif;color:#fffaf0;text-shadow:0 2px 0 #1b1340,0 0 6px #1b134099}
+.kNode.dicht .kBol{filter:grayscale(1) brightness(.5);border-color:#ffffff55}
+.kNode.hier .kBol{border-color:var(--yel);box-shadow:0 0 0 5px #ffc53155,0 4px 0 #0000004d,0 8px 18px #ffc53166}
+.kInfo{position:absolute;top:50%;transform:translateY(-50%);width:max-content;max-width:min(170px,46vw);
+  display:flex;flex-direction:column;gap:1px}
+.kInfo.r{left:68px;text-align:left}
+.kInfo.l{right:68px;text-align:right;align-items:flex-end}
+.kInfo b{font:400 17px "Lilita One",sans-serif;color:var(--mayo);letter-spacing:.3px;line-height:1.05}
+.kInfo small{font:800 11px Nunito,sans-serif;color:#fffaf099;line-height:1.3}
+.kNode.dicht .kInfo b{color:#fffaf066}
+.kNode.hier .kInfo b{color:var(--yel)}
+.kIk{position:absolute;width:110px;height:110px;transform:translateX(-50%);pointer-events:none;
+  animation:kWip 1.1s ease-in-out infinite;filter:drop-shadow(0 3px 3px #1b134099)}
+@keyframes kWip{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.kDiepte{position:absolute;left:50%;transform:translateX(-50%);text-align:center;
+  background:linear-gradient(#ffd34a,#ffc531);color:#1b1340;border-radius:14px;padding:7px 14px;
+  box-shadow:0 4px 0 #d19a17;display:flex;flex-direction:column;white-space:nowrap}
+.kDiepte b{font:400 16px "Lilita One",sans-serif;letter-spacing:.4px}
+.kDiepte small{font:900 11px Nunito,sans-serif}
 .duo{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;width:min(86%,300px);margin:0 auto}
 .bottom .duo .btn{width:100%;margin:0;font-size:19px;padding:0 6px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
 .duo .btn small{font:900 10.5px Nunito,sans-serif;letter-spacing:.3px;opacity:.78;text-transform:none}
@@ -170,6 +200,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .pfGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
 .pfVak{background:#ffffff0d;border:1.5px solid #ffffff17;border-radius:13px;padding:8px 10px;text-align:left;
   display:flex;flex-direction:column;gap:1px;min-width:0}
+.pfKlik{cursor:pointer;font:inherit;color:inherit;border-color:#ffc53155!important}
+.pfKlik:active{transform:scale(.97)}
 .pfVak small{font:900 10.5px Nunito,sans-serif;color:#fffaf08c;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pfVak b{font:400 18px "Lilita One",sans-serif;color:var(--mayo);letter-spacing:.3px}
 .dlvl{width:min(100%,320px);margin:2px auto 4px;text-align:left}
@@ -348,7 +380,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     </div>
     <div class="menuscroll">
     <h1 class="logo">BOINK!<span class="pro" id="proBadge" hidden>PRO</span><small>SPRING. HOGER. HOGERRR.</small></h1>
-    <div class="stats"><span class="chip">Record <b id="mBest">0</b> m</span><span class="chip">Wereld <b id="mWorlds">1</b> / <b id="mWorldsMax">12</b></span></div>
+    <div class="stats"><span class="chip">Record <b id="mBest">0</b> m</span><button class="chip chipKnop" id="kaartBtn" aria-label="Wereldkaart">Wereld <b id="mWorlds">1</b> / <b id="mWorldsMax">12</b><i class="pijl">&#8250;</i></button></div>
     <button class="hero" id="heroBtn" aria-label="Kies je poppetje">
       <canvas id="heroCv" width="320" height="320"></canvas>
       <span class="heroName" id="heroName">Boink</span>
@@ -422,6 +454,14 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="panel"><h2>Code invoeren</h2><p class="note">Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.</p>
       <input id="codeIn" class="codein" placeholder="B1A2B-QZ" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <p class="note" id="codeMsg" style="color:#ff8a9a"></p><button class="btn" id="codeGo">SPELEN</button><button class="link" id="codeBack">Terug</button></div>
+  </div>
+
+  <div class="ov dim" id="kaartP" hidden>
+    <div class="panel kaartPanel"><h2>Wereldkaart</h2>
+      <p class="note" id="kaartSub"></p>
+      <div class="kaart" id="kaart"></div>
+      <button class="btn" id="kaartBack">TERUG</button>
+    </div>
   </div>
 
   <div class="ov dim" id="instP" hidden>
@@ -773,7 +813,11 @@ const EN={
   'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
   'Geen reclame':'No ads','+ reclame':'+ ad',
   'Vrienden':'Friends','Jouw code':'Your code',
-  'Instellingen':'Settings','Naar de toren · nog ':'To the tower · ','Beloning ophalen!':'Collect reward!','Bekijk de stand':'See the standings','Naar de week':'To the week','Uitdagingen':'Challenges','Trillen':'Vibration','Vrienden in het spel':'Friends in the game',
+  'Instellingen':'Settings','Wereldkaart':'World map',' tot ':' to ','Vanaf ':'From ',
+  'Diepte 2 en verder':'Depth 2 and beyond','Je record: ':'Your record: ',
+  ' werelden ontdekt.':' worlds discovered.',' van de ':' of the ',
+  'Alle werelden ontdekt. Kom je voorbij de laatste?':'All worlds discovered. Can you get past the last one?',
+  'Alle werelden ontdekt, en je bent er al voorbij geweest.':'All worlds discovered, and you have already been beyond them.','Naar de toren · nog ':'To the tower · ','Beloning ophalen!':'Collect reward!','Bekijk de stand':'See the standings','Naar de week':'To the week','Uitdagingen':'Challenges','Trillen':'Vibration','Vrienden in het spel':'Friends in the game',
   'Taal':'Language','Alleen effecten':'Effects only','Privacyverklaring':'Privacy policy','Deze week: ':'This week: ',
   'Beloning klaar!':'Reward ready!','Vandaag gespeeld':'Played today',
   'Elke week een andere draai aan het spel.':'A different twist on the game every week.',
@@ -2521,7 +2565,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','chalP','codeP','weekP','doelP','vriendP','profielP'];
+const OVS=['menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false,xpRun=0,lvlBijStart=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();xpRun=0;lvlBijStart=spelerLevel().L;readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -2681,7 +2725,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.1';
+const BOINK_VERSIE='v14.2';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -2785,6 +2829,61 @@ $('codeBtn').onclick=()=>{$('codeMsg').textContent='';$('codeIn').value='';show(
 $('codeBack').onclick=()=>show('vriendP');
 $('codeGo').onclick=()=>{const c=parseCode($('codeIn').value);if(!c){$('codeMsg').textContent='Deze code klopt niet. Voorbeeld: B1A2B-QZ';return}start(1,{mode:'vriend',seed:c.seed,doel:c.h})};
 $('codeIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('codeGo').click()});
+/* ================= WERELDKAART =================
+   Een kronkelpad van de Weide onderaan tot de laatste wereld bovenaan.
+   Elk bolletje heeft de kleuren van de lucht van zijn eigen wereld.
+   Werelden die je nog niet hebt ontdekt blijven geheim, net als op het
+   doodscherm, en je poppetje staat waar je bent. */
+const KAART_STAP=104;   // ruimte tussen twee werelden op de kaart
+function renderKaart(){
+  const n=FASEN.length, ontdekt=Math.min(save.werelden||1,n);
+  const hier=ontdekt;   // je poppetje staat op de verste wereld die je ooit hebt bereikt
+  const voorbij=(save.best||0)>=FASEN[n-1].tot;   // al in Diepte 2 geweest
+  const boven=voorbij?150:70, hoogte=boven+n*KAART_STAP+20;
+  const pos=i=>({x:[28,72,26,74,30,70,24,76,28,72,32,68][i%12], y:boven+(n-1-i)*KAART_STAP+40});
+  // het pad: een zachte kromme door alle bolletjes
+  let pad='', padAf='';
+  for(let i=0;i<n;i++){
+    const a=pos(i);
+    if(i===0){pad+=`M ${a.x} ${a.y}`;continue}
+    const b=pos(i-1), my=(a.y+b.y)/2;
+    const stuk=` C ${b.x} ${my}, ${a.x} ${my}, ${a.x} ${a.y}`;
+    pad+=stuk; if(i<ontdekt)padAf=(padAf||`M ${pos(0).x} ${pos(0).y}`)+stuk;
+  }
+  let html=`<svg class="kPad" viewBox="0 0 100 ${hoogte}" preserveAspectRatio="none" style="height:${hoogte}px">`
+    +`<path d="${pad}" class="kPadNog" vector-effect="non-scaling-stroke"/>`
+    +(padAf?`<path d="${padAf}" class="kPadAf" vector-effect="non-scaling-stroke"/>`:'')
+    +`</svg>`;
+  if(voorbij)html+=`<div class="kDiepte" style="top:28px"><b>Diepte 2 en verder</b><small>Je record: ${getal(save.best)} m</small></div>`;
+  for(let i=0;i<n;i++){
+    const f=FASEN[i], p=pos(i), open=i<ontdekt, isHier=i+1===hier;
+    const van=i?FASEN[i-1].tot:0, rechts=p.x<50;
+    const naam=open?f.naam:'???';
+    const regel=open
+      ? getal(van)+' tot '+getal(f.tot)+' m'+(f.baas?' · '+f.baas.naam:'')
+      : 'Vanaf '+getal(van)+' m';
+    html+=`<div class="kNode${open?'':' dicht'}${isHier?' hier':''}" style="left:${p.x}%;top:${p.y}px">`
+      +`<div class="kBol" style="background:linear-gradient(160deg,${f.lucht[0]},${f.lucht[1]})"><b>${i+1}</b></div>`
+      +`<div class="kInfo ${rechts?'r':'l'}"><b>${esc(naam)}</b><small>${regel}</small></div>`
+      +`</div>`;
+  }
+  const k=$('kaart'); k.style.height=hoogte+'px'; k.innerHTML=html;
+  // je poppetje boven de wereld waar je bent
+  const ph=pos(hier-1), cv=document.createElement('canvas');
+  cv.className='kIk'; cv.width=220; cv.height=220;
+  cv.style.left=ph.x+'%'; cv.style.top=(ph.y-112)+'px';
+  k.appendChild(cv);
+  const c=cv.getContext('2d'); c.scale(2,2); drawBoink(c,55,58,skin(),0,0,1,{});
+  $('kaartSub').textContent=ontdekt>=n
+    ? (voorbij?'Alle werelden ontdekt, en je bent er al voorbij geweest.':'Alle werelden ontdekt. Kom je voorbij de laatste?')
+    : ontdekt+' van de '+n+' werelden ontdekt.';
+  // meteen naar je eigen plek scrollen
+  requestAnimationFrame(()=>{const pn=$('kaartP').querySelector('.panel');pn.scrollTop=Math.max(0,ph.y-pn.clientHeight/2+60)});
+}
+let kaartVan='menu';   // terug naar waar je vandaan kwam
+$('kaartBtn').onclick=()=>{audioOn();kaartVan='menu';renderKaart();show('kaartP')};
+$('kaartBack').onclick=()=>{if(kaartVan==='profiel'){renderProfiel();show('profielP')}else showMenu()};
+
 /* ================= INSTELLINGEN ================= */
 function renderInst(){
   setMute();
@@ -2851,11 +2950,14 @@ function renderProfiel(){
     ['Bekers',            (save.bek||[]).length+' / '+PRESTATIES.length],
     ['Poppetjes',         eigen+' / '+SKINS.length],
     ['Vrienden',          getal(vrienden().length)]];
-  $('pfGrid').innerHTML=vakjes.map(([t,w])=>`<div class="pfVak"><small>${t}</small><b>${w}</b></div>`).join('');
+  $('pfGrid').innerHTML=vakjes.map(([t,w])=>t==='Werelden'
+      ? `<button class="pfVak pfKlik" data-kaart="1"><small>${t} &#8250;</small><b>${w}</b></button>`
+      : `<div class="pfVak"><small>${t}</small><b>${w}</b></div>`).join('');
   $('pfNaamIn').value=save.naam||'';
   $('pfMsg').textContent='';
 }
 $('mLvl').onclick=()=>{renderProfiel();show('profielP')};
+$('pfGrid').addEventListener('click',e=>{if(e.target.closest('[data-kaart]')){kaartVan='profiel';renderKaart();show('kaartP')}});
 $('profielBack').onclick=showMenu;
 $('pfNaamOk').onclick=()=>{
   const f=zetNaam($('pfNaamIn').value), m=$('pfMsg');
@@ -3174,7 +3276,7 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    Alles gebruikt dezelfde knop als voorheen, dus elk scherm gaat terug naar
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
-                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',
+                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',kaartP:'kaartBack',
                  vriendP:'vriendBack',profielP:'profielBack'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
