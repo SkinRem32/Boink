@@ -139,6 +139,11 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .bpPanel .bpVoet{margin:-2px 0 0;font:800 10.5px Nunito,sans-serif;opacity:.55}
 .bpPanel #bpBack{min-height:48px;font-size:20px}
 /* ===== Spaarboekje, compact ===== */
+#boekP .panel>*,#bpP .panel>*{flex:none}
+.boekToast{position:fixed;left:50%;top:calc(86px + env(safe-area-inset-top));transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:50;
+  width:max-content;max-width:min(86vw,330px);text-align:center;font:900 13px Nunito,sans-serif;color:#1b1340;background:#fffaf0;border-radius:14px;padding:9px 14px;
+  box-shadow:0 8px 24px #0008;transition:opacity .2s,transform .2s}
+.boekToast.aan{opacity:1;transform:translate(-50%,0)}
 .boekGrid{width:100%;display:grid;grid-template-columns:1fr;gap:6px}
 .boekBlad{background:#ffffff0b;border:1.5px solid #ffffff17;border-radius:14px;padding:6px 7px 7px;position:relative}
 .boekBlad.nu{border-color:#ffc531;box-shadow:0 0 10px #ffc53140;background:linear-gradient(170deg,#ffc5311c,#ffffff06)}
@@ -147,12 +152,14 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .boekBlad .nuLbl{position:absolute;top:6px;right:8px;font:900 8.5px Nunito,sans-serif;background:#ffc531;color:#1b1340;border-radius:5px;padding:1px 5px;letter-spacing:.5px}
 .boekPaar{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
 .boekVak{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;min-width:0;border-radius:10px;padding:3px 6px 3px 3px;background:#1b134066;border:0;color:#fffaf0;font:inherit;cursor:pointer;text-align:left}
-.boekVak canvas{width:40px;height:40px;flex:none}
+.boekVak canvas{width:46px;height:46px;flex:none}
 .boekVak span{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
-.boekVak b{font:900 11.5px Nunito,sans-serif;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.boekVak em{font:900 9px Nunito,sans-serif;font-style:normal;white-space:nowrap;border-radius:5px;padding:1px 5px;background:#ffffff1a}
+.boekGrid .boekVak b{font:900 12.5px Nunito,sans-serif;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.boekGrid .boekVak em{font:900 9.5px Nunito,sans-serif;font-style:normal;white-space:nowrap;border-radius:5px;padding:1px 5px;background:#ffffff1a}
 .boekVak.heb em{background:#3ddc97;color:#1b1340}.boekVak.sel em{background:#ffc531;color:#1b1340}
-.boekVak.mis b{opacity:.5}
+.boekVak.gemist b{opacity:.5}
+.boekVak.komt{background:#ffc5311a;box-shadow:inset 0 0 0 1.5px #ffc53155}
+.boekVak.komt em{background:#ffc531;color:#1b1340}
 .paslist{width:100%;display:grid;gap:6px;max-height:40vh;overflow:auto}
 .pasrow,.pashead{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;width:100%}
 .pasrow{background:#ffffff0d;border-radius:12px;padding:5px 8px;opacity:.6}.pasrow.open{opacity:1}.pasrow b{font:400 19px 'Lilita One',sans-serif;color:var(--yel);text-align:center}
@@ -247,7 +254,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   box-shadow:0 4px 0 #d19a17;display:flex;flex-direction:column;white-space:nowrap}
 .kDiepte b{font:400 16px "Lilita One",sans-serif;letter-spacing:.4px}
 .kDiepte small{font:900 11px Nunito,sans-serif}
-.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;width:min(86%,300px);margin:0 auto}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;width:min(86%,300px);margin:0 auto 10px}
 .bottom .duo .btn{width:100%;margin:0;font-size:19px;padding:0 6px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
 .duo .btn small{font:900 10.5px Nunito,sans-serif;letter-spacing:.3px;opacity:.78;text-transform:none}
 #instBtn svg{width:24px;height:24px;color:var(--mayo)}
@@ -683,10 +690,11 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   <div class="ov dim" id="boekP" hidden>
     <div class="panel">
       <h2>Spaarboekje</h2>
-      <p class="line" id="boekTel"></p>
+      <p class="line" id="boekTel" style="margin-bottom:-2px"></p>
+      <div class="dlvlBar" style="width:72%;height:8px;flex:none"><i id="boekBar"></i></div>
       <p class="note" style="margin:-4px 0 4px">Elke maand komen er 2 seizoenspoppetjes bij. Wat je verzamelt, is van jou en kun je altijd blijven gebruiken. Gemist? Volgend jaar in dezelfde maand komt hij terug.</p>
       <div class="boekGrid" id="boekGrid"></div>
-      <p class="note" id="boekMsg"></p>
+      <div class="boekToast" id="boekMsg"></div>
       <button class="btn" id="boekBack">TERUG</button>
     </div>
   </div>
@@ -1477,17 +1485,18 @@ function renderBoek(msg){
   const alle=SEIZOENEN.flatMap(z=>[z.a.id,z.b.id]);
   const heb=alle.filter(id=>save.owned.includes(id)).length;
   $('boekTel').textContent=heb+' / '+alle.length+' verzameld';
+  $('boekBar').style.width=Math.round(heb/alle.length*100)+'%';
   $('boekGrid').innerHTML=SEIZOENEN.map((z,i)=>{
     const vak=(id,tr)=>{const sk=seizoensSkin(id),h=save.owned.includes(id),sel=skin().id===id,dezeMaand=i===nu;
       const st=sel?'Gekozen':h?'Kiezen':dezeMaand?'Trede '+tr:'Gemist';
-      return `<button class="boekVak${h?' heb':' mis'}${sel?' sel':''}" data-boek="${id}" data-i="${i}"><canvas width="80" height="80" data-bk="${id}" data-zw="${h||dezeMaand?0:1}"></canvas><span><b>${h||dezeMaand?sk.naam:'???'}</b><em>${st}</em></span></button>`};
+      return `<button class="boekVak${h?' heb':dezeMaand?' komt':' gemist'}${sel?' sel':''}" data-boek="${id}" data-i="${i}"><canvas width="92" height="92" data-bk="${id}" data-zw="${h||dezeMaand?0:1}"></canvas><span><b>${h||dezeMaand?sk.naam:'???'}</b><em>${st}</em></span></button>`};
     return `<div class="boekBlad${i===nu?' nu':''}" data-blad="${i}">${i===nu?'<span class="nuLbl">NU</span>':''}<h4>${mn(i)}<small>${z.naam}</small></h4><div class="boekPaar">${vak(z.a.id,10)}${vak(z.b.id,20)}</div></div>`}).join('');
   $('boekGrid').querySelectorAll('canvas[data-bk]').forEach(c=>{
-    const k=c.getContext('2d'),sk=seizoensSkin(c.dataset.bk);k.scale(c.width/44,c.width/44);drawBoink(k,22,25,sk,0,0,1,{});
+    const k=c.getContext('2d'),sk=seizoensSkin(c.dataset.bk);k.scale(c.width/60,c.width/60);drawBoink(k,30,37,sk,0,0,1,{});
     if(c.dataset.zw==='1'){k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation='source-in';k.fillStyle='#120c34';k.fillRect(0,0,c.width,c.height);k.globalCompositeOperation='source-over'}});
-  $('boekMsg').textContent=msg||'';
+  if(msg){const t=$('boekMsg');t.textContent=msg;t.classList.add('aan');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('aan'),2400)}
 }
-function openBoek(){renderBoek();show('boekP');
+function openBoek(){$('boekMsg').classList.remove('aan');renderBoek();show('boekP');
   requestAnimationFrame(()=>{const b=$('boekGrid').querySelector('.boekBlad.nu');if(b)b.scrollIntoView({block:'center'})})}
 $('boekGrid').addEventListener('click',e=>{
   const v=e.target.closest('[data-boek]');if(!v)return;const id=v.dataset.boek,sk=seizoensSkin(id),i=+v.dataset.i;
@@ -2872,9 +2881,11 @@ function draw(){
   ctx.setTransform(sc,0,0,sc,0,0);
   if(shake>0)ctx.translate((Math.random()-.5)*14*shake,(Math.random()-.5)*14*shake);
   background();if(state==='menu')tekenSeizoen();flags();
-  for(const pl of plats)drawPlat(pl);
-  for(const it of items)if(!it.got)drawItem(it);
-  for(const c of coins)if(!c.got)drawCoin(c);
+  // in het menu bovenin niets tekenen: daar staan het logo en de knopjes
+  const vrijBoven=state==='menu'?camY+H*.26:-1e9;
+  for(const pl of plats)if(pl.y>vrijBoven)drawPlat(pl);
+  for(const it of items)if(!it.got&&it.y>vrijBoven)drawItem(it);
+  for(const c of coins)if(!c.got&&c.y>vrijBoven)drawCoin(c);
   for(const mo of mons)drawMonster(mo);
   if(boss)drawBoss();
   const showP=state!=='dead'||deadT<.05||p.y-camY<H;
@@ -3181,7 +3192,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v15.0';
+const BOINK_VERSIE='v15.1';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
