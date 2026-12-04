@@ -828,7 +828,7 @@ const EN={
   'Naam in de ranglijst':'Name on the leaderboard','Nog geen naam':'No name yet',
   'Opgeslagen. Zo sta je in de ranglijst.':'Saved. This is how you show up on the leaderboard.',
   'Maximaal level':'Max level','Je hebt de hoogste titel. Knap.':'You have the highest title. Well done.',
-  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ',' levels':' levels',' level':' level',
+  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
   'Beginner':'Beginner','Springer':'Jumper','Klimmer':'Climber',
   'Wolkenloper':'Cloud Walker','Sterrenjager':'Star Hunter','Gatreiziger':'Hole Traveller','Mythe':'Myth',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
   'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
@@ -937,6 +937,9 @@ if(!save.bek2){const st0=save.st||{};save.bek=PRESTATIES.filter(b=>(st0[b.stat]|
 if(!save.lxp2){const st=save.st||{};
   save.lxp=Math.max(save.lxp||0,Math.round((st.potjes||0)*35+(st.baas||0)*20+(save.best||0)/10));
   save.lxp2=1;store();}
+/* "Totaal geklommen" werd pas later bijgehouden. Je hebt in elk geval je
+   record geklommen, dus daar beginnen we minimaal mee. */
+if(!save.mtr1){save.st=save.st||{};save.st.meters=Math.max(save.st.meters||0,save.best||0);save.mtr1=1;store();}
 /* De prijzen van de poppetjes zijn eenmalig omhoog gegaan. Wie al had
    gespaard krijgt er evenredig munten bij, zodat niemand erop achteruit gaat. */
 if(!save.prijs2){save.coins=Math.round((save.coins||0)*1.5);save.prijs2=1;store();}
@@ -1193,6 +1196,8 @@ function addXP(n){
   save.lxp=(save.lxp||0)+v;
   xpRun+=v;
 }
+// alleen voor je spelerslevel, niet voor de pas
+function levelXP(n){const v=Math.max(0,Math.round(n));save.lxp=(save.lxp||0)+v;xpRun+=v}
 function renderPass(){
   const P=pas(),t=pasTrede();
   const sz=seizoen();
@@ -1536,6 +1541,10 @@ function die(cause){
   const rec=normal&&vanafNul&&h>save.best&&h>0;if(rec)save.best=h;
   laatsteRecord=rec;
   addXP(geklommen/25);
+  /* Je spelerslevel gaat sneller dan de seizoenspas: 1 XP per 10 m in plaats
+     van per 25 m, plus 10 XP gewoon omdat je een potje speelde. De pas houdt
+     zijn eigen tempo, anders is die in een paar dagen leeg. */
+  levelXP(geklommen/10-geklommen/25+10);
   life('meters',geklommen);
   /* Hoogte levert munten op. Het spel gaat over hoog komen, dus dat hoort
      het meeste te betalen. 1 munt per 10 meter die je echt geklommen bent. */
@@ -2818,7 +2827,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.3';
+const BOINK_VERSIE='v14.4';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -3028,6 +3037,7 @@ function renderProfiel(){
   $('pfVolgende').textContent= vt
     ? 'Nog '+(vt[0]-lv.L)+(vt[0]-lv.L===1?' level':' levels')+' tot de titel '+vt[1]+'.'
     : 'Je hebt de hoogste titel. Knap.';
+  $('pfVolgende').textContent+=' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.';
   // alles wat je ooit hebt gedaan
   const eigen=SKINS.filter(x=>x.pro?pro():save.owned.includes(x.id)).length;
   const vakjes=[
