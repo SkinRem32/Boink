@@ -280,7 +280,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .item .pr{display:inline-flex;align-items:center;gap:4px;color:var(--yel);font-weight:900}
 .item .pr .coin{width:12px;height:12px}
 .item.sel{border-color:var(--yel);background:#ffc53122}
-.item.lock canvas{filter:saturate(.25) brightness(.65)}
+.item.lock canvas{filter:saturate(.85) brightness(.82)}
 .item.prolock{border-color:#ffc53180;background:#ffc5311a;position:relative;overflow:visible;
   box-shadow:0 0 14px #ffc53126}
 .prohoek{position:absolute;top:-7px;right:7px;background:var(--yel);color:#1b1340;
@@ -850,7 +850,7 @@ const EN={
   'Naam in de ranglijst':'Name on the leaderboard','Nog geen naam':'No name yet',
   'Opgeslagen. Zo sta je in de ranglijst.':'Saved. This is how you show up on the leaderboard.',
   'Maximaal level':'Max level','Je hebt de hoogste titel. Knap.':'You have the highest title. Well done.',
-  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
+  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Pas · trede 10':'Pass · tier 10','SEIZOEN':'SEASON','Pas · trede 20':'Pass · tier 20','Alleen deze maand: vrij te spelen in de seizoenspas':'This month only: unlock it in the season pass','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
   'Beginner':'Beginner','Springer':'Jumper','Klimmer':'Climber',
   'Wolkenloper':'Cloud Walker','Sterrenjager':'Star Hunter','Gatreiziger':'Hole Traveller','Mythe':'Myth',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
   'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
@@ -1291,52 +1291,52 @@ const starsOf=id=>(save.stars&&save.stars[id])||0;
    ============================================================ */
 const SEIZOENEN=[
  {naam:'Vorst',
-  a:{id:'sz_sneeuwbal', naam:'Sneeuwbal',   kleur:'#f2fbff',kleur2:'#9fcbe8',hoed:'kuif'},
-  b:{id:'sz_vorstgeest',naam:'Vorstgeest',  kleur:'#cdeeff',kleur2:'#3d7fb5',hoed:'',
+  a:{id:'sz_sneeuwbal', naam:'Sneeuwbal',   kleur:'#f4fbff',kleur2:'#6aa8e0',hoed:'muts',hk:'#3f8cff'},
+  b:{id:'sz_vorstgeest',naam:'Vorstgeest',  kleur:'#8ee6ff',kleur2:'#1d5fb0',hoed:'',
      fx:'deeltjes',deel:{vorm:'ster',kleur:'#ffffff',n:10,sp:.45,gr:2.5,zwaai:12,draai:true}}},
  {naam:'Hartjes',
-  a:{id:'sz_liefje',    naam:'Liefje',      kleur:'#ffc2d6',kleur2:'#d6537f',hoed:'kuif'},
-  b:{id:'sz_hartenkoning',naam:'Hartenkoning',kleur:'#ff6f96',kleur2:'#a81f48',hoed:'kroon',
+  a:{id:'sz_liefje',    naam:'Liefje',      kleur:'#ffa6c8',kleur2:'#e0447a',hoed:'voelsprieten',hk:'#ff2e63'},
+  b:{id:'sz_hartenkoning',naam:'Hartenkoning',kleur:'#ff5a84',kleur2:'#9e1240',hoed:'kroon',
      fx:'deeltjes',deel:{vorm:'hart',kleur:'#ff9ebb',n:8,sp:.5,gr:3,zwaai:10,op:true}}},
  {naam:'Wind',
-  a:{id:'sz_windvlaag', naam:'Windvlaag',   kleur:'#d8f0e4',kleur2:'#6fae92',hoed:'pet'},
-  b:{id:'sz_stormloper',naam:'Stormloper',  kleur:'#a9e2cf',kleur2:'#2f7d63',hoed:'',
+  a:{id:'sz_windvlaag', naam:'Windvlaag',   kleur:'#86f0c8',kleur2:'#1c9a6c',hoed:'propeller',hk:'#4f8cff'},
+  b:{id:'sz_stormloper',naam:'Stormloper',  kleur:'#3fd8b0',kleur2:'#0c5f52',hoed:'',
      fx:'deeltjes',deel:{vorm:'streep',kleur:'#eafff6',n:9,sp:1.1,gr:3.2,zwaai:14,op:true,a:.75}}},
  {naam:'Regen',
-  a:{id:'sz_druppel',   naam:'Druppel',     kleur:'#bcd8ec',kleur2:'#5a7f9c',hoed:'pet'},
-  b:{id:'sz_regenmaker',naam:'Regenmaker',  kleur:'#7fb4d8',kleur2:'#2c5a7d',hoed:'',
+  a:{id:'sz_druppel',   naam:'Druppel',     kleur:'#9cd8ff',kleur2:'#2a78cc',hoed:'zuidwester',hk:'#ffd23f'},
+  b:{id:'sz_regenmaker',naam:'Regenmaker',  kleur:'#5a9cf0',kleur2:'#183c8c',hoed:'',
      fx:'deeltjes',deel:{vorm:'druppel',kleur:'#bfe4ff',n:11,sp:.95,gr:2.6,zwaai:5}}},
  {naam:'Bloemen',
-  a:{id:'sz_bloempje',  naam:'Bloempje',    kleur:'#ffe0f0',kleur2:'#d98ab5',hoed:'kuif'},
-  b:{id:'sz_bloesem',   naam:'Bloesem',     kleur:'#ffd1e6',kleur2:'#c25f96',hoed:'halo',
+  a:{id:'sz_bloempje',  naam:'Bloempje',    kleur:'#ffbfe0',kleur2:'#e0559c',hoed:'bloem',hk:'#ffffff'},
+  b:{id:'sz_bloesem',   naam:'Bloesem',     kleur:'#ff8cc8',kleur2:'#a8226c',hoed:'halo',
      fx:'deeltjes',deel:{vorm:'blad',kleur:'#ffb3d4',n:10,sp:.4,gr:3,zwaai:14,draai:true}}},
  {naam:'Zon',
   a:{id:'vuur',         naam:'Vuurbal'},
-  b:{id:'sz_zonnevlam', naam:'Zonnevlam',   kleur:'#ffdf7a',kleur2:'#e08500',hoed:'',
+  b:{id:'sz_zonnevlam', naam:'Zonnevlam',   kleur:'#ffe066',kleur2:'#ff7a00',hoed:'zonnebril',
      fx:'deeltjes',deel:{vorm:'ster',kleur:'#fff3b0',n:9,sp:.6,gr:2.4,zwaai:9,op:true,groei:true,draai:true}}},
  {naam:'Strand',
-  a:{id:'sz_strandbal', naam:'Strandbal',   kleur:'#8ae8e0',kleur2:'#2a9d92',hoed:'pet'},
-  b:{id:'sz_zeebries',  naam:'Zeebries',    kleur:'#6fdcf0',kleur2:'#1d7f99',hoed:'',
+  a:{id:'sz_strandbal', naam:'Strandbal',   kleur:'#62ecdf',kleur2:'#0e9a90',hoed:'strohoed'},
+  b:{id:'sz_zeebries',  naam:'Zeebries',    kleur:'#4cc9f5',kleur2:'#0d5c9c',hoed:'pet',hk:'#fffaf0',
      fx:'deeltjes',deel:{vorm:'bel',kleur:'#d6fbff',n:10,sp:.5,gr:2.8,zwaai:11,op:true,groei:true,a:.8}}},
  {naam:'Onweer',
   a:{id:'neon',         naam:'Neon'},
-  b:{id:'sz_bliksem',   naam:'Bliksemschicht',kleur:'#4a4f7a',kleur2:'#16182e',hoed:'',
+  b:{id:'sz_bliksem',   naam:'Bliksemschicht',kleur:'#6268c4',kleur2:'#1a1d4a',hoed:'flitshaar',
      fx:'deeltjes',deel:{vorm:'flits',kleur:'#ffe14a',n:7,sp:1.3,gr:3.4,zwaai:13}}},
  {naam:'Blad',
-  a:{id:'sz_herfstblad',naam:'Herfstblad',  kleur:'#f0b06a',kleur2:'#a3561f',hoed:'kuif'},
-  b:{id:'sz_bladerdans',naam:'Bladerdans',  kleur:'#e08a3c',kleur2:'#8a3d12',hoed:'',
+  a:{id:'sz_herfstblad',naam:'Herfstblad',  kleur:'#ffad55',kleur2:'#c2541b',hoed:'blad',hk:'#d63a1f'},
+  b:{id:'sz_bladerdans',naam:'Bladerdans',  kleur:'#e8702a',kleur2:'#74260a',hoed:'blad',hk:'#ffc531',
      fx:'deeltjes',deel:{vorm:'blad',kleur:'#ffb45c',n:11,sp:.45,gr:3.2,zwaai:15,draai:true}}},
  {naam:'Spook',
   a:{id:'galaxy',       naam:'Galaxy'},
-  b:{id:'sz_spookgeest',naam:'Spookgeest',  kleur:'#b79aff',kleur2:'#4a2b8a',hoed:'',
+  b:{id:'sz_spookgeest',naam:'Spookgeest',  kleur:'#d2b8ff',kleur2:'#5a2fb0',hoed:'heksenhoed',hk:'#2a1a52',
      fx:'deeltjes',deel:{vorm:'bel',kleur:'#e2d4ff',n:8,sp:.4,gr:3.4,zwaai:13,op:true,groei:true,a:.7}}},
  {naam:'Mist',
-  a:{id:'sz_mistflard', naam:'Mistflard',   kleur:'#d5dbe2',kleur2:'#7d8792',hoed:'pet'},
-  b:{id:'sz_nevelheer', naam:'Nevelheer',   kleur:'#aeb8c4',kleur2:'#525b66',hoed:'',
+  a:{id:'sz_mistflard', naam:'Mistflard',   kleur:'#c4ccff',kleur2:'#5560a8',hoed:'hogehoed'},
+  b:{id:'sz_nevelheer', naam:'Nevelheer',   kleur:'#93a8e8',kleur2:'#28336e',hoed:'',
      fx:'deeltjes',deel:{vorm:'bel',kleur:'#e8eef4',n:7,sp:.28,gr:5,zwaai:16,op:true,groei:true,a:.5}}},
  {naam:'Feest',
   a:{id:'legende',      naam:'Legende'},
-  b:{id:'sz_winterster',naam:'Winterster',  kleur:'#fff4cf',kleur2:'#c9a227',hoed:'kroon',
+  b:{id:'sz_winterster',naam:'Winterster',  kleur:'#fff2bd',kleur2:'#d9a400',hoed:'kerstmuts',
      fx:'deeltjes',deel:{vorm:'ster',kleur:'#ffe9a3',n:11,sp:.5,gr:2.6,zwaai:12,draai:true}}}];
 
 // de seizoenspoppetjes in de winkel zetten, zonder bestaande dubbel te doen
@@ -2372,6 +2372,64 @@ function fxVoor(c,sk,r){
     }
   }
 }
+/* Hoedjes en accessoires voor de seizoenspoppetjes. Elke maand iets eigens,
+   zodat je meteen ziet uit welk seizoen een poppetje komt.
+   sk.hk = de kleur van het hoedje (anders een standaardkleur). */
+function tekenExtraHoed(c,sk,h,ex){
+  const hk=sk.hk;c.lineWidth=2.5;c.strokeStyle=OUT;
+  if(h==='muts'){ // wintermuts met bolletje
+    c.fillStyle=hk||'#4fa3ff';c.beginPath();c.moveTo(-16,-10);c.quadraticCurveTo(-15,-28,0,-29);c.quadraticCurveTo(15,-28,16,-10);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#ffffff99';c.lineWidth=2.2;c.beginPath();for(const q of[-7,0,7]){c.moveTo(q,-15);c.lineTo(q*.9,-25)}c.stroke();
+    c.strokeStyle=OUT;c.lineWidth=2.5;c.fillStyle='#fffaf0';c.beginPath();c.roundRect(-17,-14,34,7,3.5);c.fill();c.stroke();
+    c.beginPath();c.arc(0,-31,5,0,7);c.fill();c.stroke()}
+  if(h==='voelsprieten'){ // twee veertjes met een hartje erop
+    c.lineWidth=2.5;c.beginPath();for(const s2 of[-1,1]){c.moveTo(s2*6,-16);c.quadraticCurveTo(s2*4,-26,s2*12,-29)}c.stroke();
+    for(const s2 of[-1,1]){c.save();c.translate(s2*12,-31);c.rotate(s2*.25);c.fillStyle=OUT;tekenVorm(c,'hart',7.2);c.fillStyle=hk||'#ff3d6e';tekenVorm(c,'hart',5.4);c.restore()}}
+  if(h==='propeller'){ // petje met een draaiend propellertje
+    c.fillStyle=hk||'#3ddc97';c.beginPath();c.arc(0,-13,12,Math.PI,0);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#fffaf0';c.beginPath();c.roundRect(-1.8,-29,3.6,8,1.5);c.fill();c.stroke();
+    const d=Math.cos((typeof time==='number'?time:0)*14);
+    c.save();c.translate(0,-29);c.scale(d,1);c.fillStyle='#ffc531';c.beginPath();c.ellipse(-7,0,7,2.6,0,0,7);c.ellipse(7,0,7,2.6,0,0,7);c.fill();c.stroke();c.restore();
+    c.fillStyle='#ff4d6d';c.beginPath();c.arc(0,-29,2.4,0,7);c.fill();c.stroke()}
+  if(h==='zuidwester'){ // gele regenhoed
+    c.fillStyle=hk||'#ffd23f';c.beginPath();c.ellipse(0,-11,23,6,0,0,7);c.fill();c.stroke();
+    c.beginPath();c.arc(0,-12,13,Math.PI,0);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#ffffff90';c.lineWidth=2;c.beginPath();c.arc(0,-12,8,Math.PI*1.2,Math.PI*1.6);c.stroke()}
+  if(h==='bloem'){ // bloem op het hoofd
+    c.save();c.translate(8,-21);
+    c.strokeStyle='#3c8f32';c.lineWidth=2.5;c.beginPath();c.moveTo(-3,6);c.quadraticCurveTo(-2,2,0,0);c.stroke();c.strokeStyle=OUT;
+    c.fillStyle=hk||'#ffffff';c.lineWidth=2;for(let i=0;i<5;i++){const a=i/5*6.283-1.57;c.beginPath();c.arc(Math.cos(a)*5.5,Math.sin(a)*5.5,4,0,7);c.fill();c.stroke()}
+    c.fillStyle='#ffd23f';c.beginPath();c.arc(0,0,3.6,0,7);c.fill();c.stroke();c.restore()}
+  if(h==='zonnebril'){ // stoere zonnebril over de ogen
+    c.fillStyle=hk||'#1b1340';c.lineWidth=2.2;
+    for(const s2 of[-1,1]){c.beginPath();c.roundRect(s2*7.5+ex-6.5,-8,13,9.5,4);c.fill();c.stroke()}
+    c.beginPath();c.moveTo(-1.5+ex,-5);c.lineTo(1.5+ex,-5);c.stroke();
+    c.strokeStyle='#ffffffcc';c.lineWidth=1.6;c.beginPath();for(const s2 of[-1,1]){c.moveTo(s2*7.5+ex-3.5,-5.5);c.lineTo(s2*7.5+ex-1,-5.5)}c.stroke()}
+  if(h==='strohoed'){ // strohoed voor het strand
+    c.fillStyle=hk||'#f3d27a';c.beginPath();c.ellipse(0,-13,24,6.5,0,0,7);c.fill();c.stroke();
+    c.beginPath();c.roundRect(-11,-28,22,15,7);c.fill();c.stroke();
+    c.fillStyle='#ff6b6b';c.fillRect(-11,-19,22,4);c.strokeRect(-11,-19,22,4)}
+  if(h==='flitshaar'){ // een grote bliksemschicht die uit je hoofd komt
+    c.save();c.translate(3,-27);c.rotate(.18);
+    c.fillStyle=hk||'#ffe14a';c.beginPath();c.moveTo(-3,-14);c.lineTo(8,-14);c.lineTo(2,-3);c.lineTo(9,-3);c.lineTo(-6,15);c.lineTo(-2,2);c.lineTo(-9,2);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#ffffffcc';c.lineWidth=1.6;c.beginPath();c.moveTo(-1,-11);c.lineTo(4,-11);c.stroke();c.restore()}
+  if(h==='blad'){ // herfstblad op het hoofd
+    c.lineWidth=2.5;c.beginPath();c.moveTo(0,-17);c.lineTo(2,-23);c.stroke();
+    c.save();c.translate(7,-28);c.rotate(-.6);c.fillStyle=hk||'#d6451f';c.beginPath();c.moveTo(-10,0);c.quadraticCurveTo(0,-8,10,0);c.quadraticCurveTo(0,8,-10,0);c.closePath();c.fill();c.stroke();
+    c.lineWidth=1.6;c.beginPath();c.moveTo(-8,0);c.lineTo(8,0);c.stroke();c.restore()}
+  if(h==='heksenhoed'){ // heksenhoed
+    c.fillStyle=hk||'#2a1a52';c.beginPath();c.ellipse(0,-13,22,5.5,0,0,7);c.fill();c.stroke();
+    c.beginPath();c.moveTo(-11,-14);c.quadraticCurveTo(-2,-30,3,-42);c.quadraticCurveTo(8,-38,13,-40);c.quadraticCurveTo(7,-30,11,-14);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#ffc531';c.fillRect(-10.5,-19,21.5,4);c.strokeRect(-10.5,-19,21.5,4)}
+  if(h==='hogehoed'){ // hoge hoed
+    c.fillStyle=hk||'#2b2f3a';c.beginPath();c.roundRect(-17,-17,34,5,2.5);c.fill();c.stroke();
+    c.beginPath();c.roundRect(-10,-38,20,22,3);c.fill();c.stroke();
+    c.fillStyle='#c9d4e2';c.fillRect(-10,-22,20,4);c.strokeRect(-10,-22,20,4)}
+  if(h==='kerstmuts'){ // kerstmuts met bolletje
+    c.fillStyle=hk||'#e8333d';c.beginPath();c.moveTo(-15,-12);c.quadraticCurveTo(-8,-35,12,-32);c.quadraticCurveTo(19,-30,20,-21);c.quadraticCurveTo(9,-25,15,-12);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#fffaf0';c.beginPath();c.roundRect(-17,-15,34,7,3.5);c.fill();c.stroke();
+    c.beginPath();c.arc(20,-20,4.8,0,7);c.fill();c.stroke()}
+}
 function drawBoink(c,x,y,sk,look,sq,blink,opt){
   opt=opt||{};const r=18;
   c.save();c.translate(x,y);c.scale(1+sq*.18,1-sq*.18);c.lineJoin='round';c.lineCap='round';
@@ -2400,11 +2458,12 @@ function drawBoink(c,x,y,sk,look,sq,blink,opt){
   if(opt.scared){c.fillStyle=OUT;c.beginPath();c.ellipse(ex,9,3,4,0,0,7);c.fill()}
   else{c.beginPath();c.arc(ex,6,5,.3,Math.PI-.3);c.stroke()}
   const h=sk.hoed;c.lineWidth=2.5;c.strokeStyle=OUT;
-  if(h==='pet'){c.fillStyle='#ff4d6d';c.beginPath();c.arc(0,-11,14,Math.PI*1.05,-.05);c.closePath();c.fill();c.stroke();c.beginPath();c.roundRect(look>=0?4:-20,-13,16,5,2.5);c.fill();c.stroke()}
+  if(h==='pet'){c.fillStyle=sk.hk||'#ff4d6d';c.beginPath();c.arc(0,-11,14,Math.PI*1.05,-.05);c.closePath();c.fill();c.stroke();c.beginPath();c.roundRect(look>=0?4:-20,-13,16,5,2.5);c.fill();c.stroke()}
   if(h==='kroon'){c.fillStyle='#ffd34a';c.beginPath();c.moveTo(-11,-14);c.lineTo(-12,-27);c.lineTo(-5,-20);c.lineTo(0,-29);c.lineTo(5,-20);c.lineTo(12,-27);c.lineTo(11,-14);c.closePath();c.fill();c.stroke();c.fillStyle='#ff4d6d';c.beginPath();c.arc(0,-19,2,0,7);c.fill()}
   if(h==='koptelefoon'){c.lineWidth=4;c.beginPath();c.arc(0,-2,20,Math.PI*1.1,-.1);c.stroke();c.fillStyle='#1b1340';c.lineWidth=2;for(const s of[-1,1]){c.beginPath();c.roundRect(s*19-4,-6,8,13,3);c.fill();c.stroke()}}
   if(h==='hoorns'){c.fillStyle='#fffaf0';for(const s of[-1,1]){c.beginPath();c.moveTo(s*6,-16);c.quadraticCurveTo(s*14,-30,s*16,-24);c.lineTo(s*12,-13);c.closePath();c.fill();c.stroke()}}
   if(h==='halo'){c.strokeStyle='#ffd34a';c.lineWidth=4;c.beginPath();c.ellipse(0,-27,12,4,0,0,7);c.stroke()}
+  tekenExtraHoed(c,sk,h,ex);
   if(h==='kuif'){c.fillStyle=sk.kleur2;c.beginPath();c.moveTo(-6,-16);c.quadraticCurveTo(0,-34,12,-26);c.quadraticCurveTo(4,-24,6,-16);c.closePath();c.fill();c.stroke()}
   if(opt.prop){c.fillStyle='#ffc531';c.beginPath();c.roundRect(-2,-30,4,12,2);c.fill();c.stroke();const a=Math.sin(time*40)*15;c.fillStyle='#4fe0a4';c.beginPath();c.ellipse(0,-31,Math.abs(a)+3,3.5,0,0,7);c.fill();c.stroke()}
   if(sk.fx)fxVoor(c,sk,r);
@@ -2794,7 +2853,8 @@ function tekenSkins(){
   cvs.forEach((c,i)=>{
     const k=c.getContext('2d');
     k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);k.scale(2,2);
-    drawBoink(k,32,36,SKINS[i],.3,0,1,{});
+    const id=c.closest('[data-skin]')?.dataset.skin, sk=SKINS.find(x=>x.id===id)||SKINS[i];
+    drawBoink(k,32,36,sk,.3,0,1,{});
   });
 }
 function skinLusAan(){
@@ -2828,9 +2888,10 @@ function koopPro(){
 function renderShop(){
   $('sCoins').textContent=save.coins;const g=$('grid');g.classList.toggle('two',tab==='upgs');
   if(tab==='skins'){
-    g.innerHTML=SKINS.map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
-      const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':s.lvl?'Level '+s.lvl:'<i class="coin"></i>'+s.prijs;
-      return `<button class="item${sel?' sel':''}${own?'':(s.pro?' prolock':' lock')}" data-skin="${s.id}">${!own&&s.pro?'<span class="prohoek">PRO</span>':''}<canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
+    const sz=seizoen(),nu=[sz.a.id,sz.b.id];
+    g.innerHTML=SKINS.filter(s=>!s.seizoen||nu.includes(s.id)||save.owned.includes(s.id)).map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
+      const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?(s.id===sz.a.id?'Pas · trede 10':'Pas · trede 20'):s.lvl?'Level '+s.lvl:'<i class="coin"></i>'+s.prijs;
+      return `<button class="item${sel?' sel':''}${own?'':(s.pro||s.seizoen||s.lvl?' prolock':' lock')}" data-skin="${s.id}">${own?'':s.pro?'<span class="prohoek">PRO</span>':s.seizoen?'<span class="prohoek">SEIZOEN</span>':s.lvl?'<span class="prohoek">LEVEL</span>':''}<canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
     tekenSkins();skinLusAan();
   }else if(tab==='pro'){
     const heeft=pro();
@@ -2876,7 +2937,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.6';
+const BOINK_VERSIE='v14.7';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -2888,7 +2949,7 @@ $('grid').addEventListener('click',e=>{
   if(xb){const s=SKINS.find(k=>k.id===xb.dataset.star),n=starsOf(s.id);if(n>=3)return;if(!buy(starPrijs(s,n)))return;save.stars=save.stars||{};save.stars[s.id]=n+1;store();renderShop();return}
   if(sb){const s=SKINS.find(k=>k.id===sb.dataset.skin);
     if(s.pro){if(!pro()){$('sMsg').textContent='Dit poppetje zit in de betaalde versie';return}}
-    else if(s.seizoen&&!save.owned.includes(s.id)){$('sMsg').textContent='Vrij te spelen in de seizoenspas';return}
+    else if(s.seizoen&&!save.owned.includes(s.id)){$('sMsg').textContent='Alleen deze maand: vrij te spelen in de seizoenspas';return}
     else if(s.lvl&&!save.owned.includes(s.id)){$('sMsg').textContent='Krijg je op level '+s.lvl+'. Haal hem op in je profiel.';return}
     else if(!save.owned.includes(s.id)){if(!buy(s.prijs))return;save.owned.push(s.id)}
     save.skin=s.id}
@@ -3126,7 +3187,7 @@ function renderProfiel(){
     ['Beste combo',       getal(st.combo)],
     ['Werelden',          Math.min(save.werelden||1,FASEN.length)+' / '+FASEN.length],
     ['Bekers',            (save.bek||[]).length+' / '+PRESTATIES.length],
-    ['Poppetjes',         eigen+' / '+SKINS.length],
+    ['Poppetjes',         eigen+' / '+SKINS.filter(x=>!x.seizoen||[seizoen().a.id,seizoen().b.id].includes(x.id)||save.owned.includes(x.id)).length],
     ['Vrienden',          getal(vrienden().length)]];
   $('pfGrid').innerHTML=vakjes.map(([t,w])=>t==='Werelden'
       ? `<button class="pfVak pfKlik" data-kaart="1"><small>${t} &#8250;</small><b>${w}</b></button>`
