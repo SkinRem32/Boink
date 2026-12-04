@@ -197,6 +197,23 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .pfLvlRij{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .pfLvlRij b{font:400 20px "Lilita One",sans-serif;color:var(--mayo);letter-spacing:.4px}
 .pfLvlRij span{font:900 12px Nunito,sans-serif;color:#fffaf0a6}
+.pfBel{width:100%;display:flex;flex-direction:column;gap:6px}
+.pfBel .vrlabel{margin:4px 0 0}
+.lbRij{display:flex;align-items:center;gap:10px;background:#ffffff0c;border:1.5px solid #ffffff1a;border-radius:14px;padding:6px 10px;text-align:left;font:800 13.5px Nunito,sans-serif;color:#fffaf0}
+.lbRij.groot{border-color:#ffc53166;background:linear-gradient(90deg,#ffc5311f,#ffffff08)}
+.lbRij.klaar{border-color:#3ddc97;background:#3ddc971f}
+.lbLvl{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1b1340;border:2px solid #ffffff33;font:400 16px 'Lilita One',sans-serif}
+.lbRij.groot .lbLvl{border-color:#ffc531;color:#ffc531}
+.lbRij.klaar .lbLvl{border-color:#3ddc97;color:#3ddc97}
+.lbWat{flex:1;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.2}
+.lbR1{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-wrap:wrap}
+.lbM{display:inline-flex;align-items:center;gap:4px}
+.lbWat small{display:block;width:100%;opacity:.7;font-weight:800;font-size:11px}
+.lbSk{width:38px;height:38px;flex:none}
+.lbEind{flex:none;font:900 11px Nunito,sans-serif;opacity:.75}
+.lbRij.klaar .lbEind{color:#3ddc97;opacity:1}
+#lbHaal{width:100%;margin:0;min-height:50px;font-size:20px}
+.lbMsg{margin:0;font:900 13px Nunito,sans-serif;color:#3ddc97;text-align:center}
 .pfGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
 .pfVak{background:#ffffff0d;border:1.5px solid #ffffff17;border-radius:13px;padding:8px 10px;text-align:left;
   display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -372,7 +389,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
   <div class="ov shade menu2" id="menu">
     <div class="topbar">
-      <button class="lvlknop" id="mLvl" aria-label="Jouw profiel"><canvas id="mLvlCv" width="88" height="88"></canvas><b id="mLvlNr">1</b></button>
+      <button class="lvlknop" id="mLvl" aria-label="Jouw profiel"><canvas id="mLvlCv" width="88" height="88"></canvas><b id="mLvlNr">1</b><i class="dot" id="lvlDot" hidden></i></button>
       <span class="chip big"><i class="coin"></i><b id="mCoins">0</b></span>
       <div class="tools">
         <button class="rb" id="instBtn" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm7.4-3.2a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-2-1.2l-.4-2.6h-4l-.4 2.6a7.3 7.3 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
@@ -510,6 +527,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         <div class="dlvlBar"><i id="pfBar"></i></div>
         <p class="note" id="pfVolgende" style="margin:6px 0 0"></p>
       </div>
+      <div class="pfBel" id="pfBel"></div>
       <div class="pfGrid" id="pfGrid"></div>
       <p class="line vrlabel">Naam in de ranglijst</p>
       <div style="display:flex;gap:8px;width:100%">
@@ -701,6 +719,10 @@ const SKINS=[
   {id:'magma',  naam:'Magma',    kleur:'#6b2410',kleur2:'#140604',hoed:'',prijs:0,pro:true,fx:'magma'},
   {id:'prisma', naam:'Prisma',   kleur:'#ffffff',kleur2:'#8ad4ff',hoed:'',prijs:0,pro:true,fx:'prisma'},
   {id:'diamant',naam:'Diamant', kleur:'#bff6ff',kleur2:'#3fb8e0',hoed:'halo',       prijs:0,pro:true},
+  {id:'klimmer', naam:'Klimmer',     kleur:'#7ad36b',kleur2:'#3c8f32',hoed:'pet',        prijs:0,lvl:10},
+  {id:'wolkloper',naam:'Wolkenloper',kleur:'#e9f6ff',kleur2:'#8cc4ee',hoed:'halo',       prijs:0,lvl:20},
+  {id:'sterjager',naam:'Sterrenjager',kleur:'#2b3a8c',kleur2:'#141b52',hoed:'koptelefoon',prijs:0,lvl:30,fx:'glans'},
+  {id:'mythe',   naam:'Mythe',       kleur:'#9b5cff',kleur2:'#4a1f9e',hoed:'kroon',      prijs:0,lvl:50,fx:'rook'},
   {id:'neon',   naam:'Neon',     kleur:'#39ff9f',kleur2:'#0a8f6a',hoed:'koptelefoon',prijs:0,seizoen:true},
   {id:'vuur',   naam:'Vuurbal',  kleur:'#ff7a2e',kleur2:'#c02a10',hoed:'hoorns',     prijs:0,seizoen:true},
   {id:'galaxy', naam:'Galaxy',   kleur:'#6a5aff',kleur2:'#24106a',hoed:'halo',       prijs:0,seizoen:true},
@@ -828,7 +850,7 @@ const EN={
   'Naam in de ranglijst':'Name on the leaderboard','Nog geen naam':'No name yet',
   'Opgeslagen. Zo sta je in de ranglijst.':'Saved. This is how you show up on the leaderboard.',
   'Maximaal level':'Max level','Je hebt de hoogste titel. Knap.':'You have the highest title. Well done.',
-  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
+  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
   'Beginner':'Beginner','Springer':'Jumper','Klimmer':'Climber',
   'Wolkenloper':'Cloud Walker','Sterrenjager':'Star Hunter','Gatreiziger':'Hole Traveller','Mythe':'Myth',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
   'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
@@ -1167,6 +1189,21 @@ function spelerLevel(xp){
 // elke paar levels een nieuwe titel, zodat het ook iets betekent
 const TITELS=[[1,'Beginner'],[5,'Springer'],[10,'Klimmer'],[15,'Hoogvlieger'],[20,'Wolkenloper'],
               [30,'Sterrenjager'],[40,'Gatreiziger'],[50,'Legende'],[75,'Mythe']];
+/* Beloning voor elk spelerslevel. Elk level munten, en bij elke nieuwe titel
+   iets groots: veel munten, en soms een poppetje dat je nergens kunt kopen.
+   Je haalt ze op in je profiel. Ook wie al hoger was, kan ze nog ophalen. */
+const LVL_EXTRA={5:{munten:500},10:{skin:'klimmer',munten:500},15:{munten:1500},20:{skin:'wolkloper',munten:1000},
+  30:{skin:'sterjager',munten:2000},40:{munten:5000},50:{skin:'mythe',munten:3000},75:{munten:10000}};
+const lvlBeloning=L=>{const e=LVL_EXTRA[L];return{L,munten:(e&&e.munten)||Math.min(400,50+10*L),skin:(e&&e.skin)||null,groot:!!e}};
+function lvlOpTeHalen(){const L=spelerLevel().L,uit=[];for(let k=(save.lvlOp||1)+1;k<=L;k++)uit.push(k);return uit}
+function haalLvlBeloning(){
+  const lijst=lvlOpTeHalen();if(!lijst.length)return null;
+  let m=0;const nieuw=[];
+  for(const L of lijst){const b=lvlBeloning(L);m+=b.munten;if(b.skin&&!save.owned.includes(b.skin)){save.owned.push(b.skin);nieuw.push(b.skin)}}
+  save.coins+=m;save.lvlOp=lijst[lijst.length-1];store();
+  tune(nieuw.length?[523,659,784,1046,1318]:[523,659,784,1046]);buzz([30,30,60]);
+  return{m,nieuw};
+}
 const titelVan=L=>{let t=TITELS[0][1];for(const[n,naam] of TITELS)if(L>=n)t=naam;return t};
 function toonLevelNaPotje(){
   const lv=spelerLevel(), omhoog=lv.L>lvlBijStart;
@@ -1187,6 +1224,7 @@ function toonLevelNaPotje(){
     setTimeout(()=>tune([523,659,784,1046]),350);
     // een nieuwe titel is een groter moment dan alleen een level
     if(titelVan(lv.L)!==titelVan(lvlBijStart))$('dLvlTitel').textContent='Nieuwe titel: '+titelVan(lv.L);
+    $('dLvlXp').textContent='+'+xpRun+' XP · beloning in je profiel';
   }
   if($('mLvl'))tekenLevelKnop();
 }
@@ -1390,7 +1428,7 @@ function tekenSeizoen(){
 const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.35*(n+1))/10)*10);
 // schatkist
 function openChest(){
-  track('kist',1);const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!save.owned.includes(s.id));
+  track('kist',1);const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!s.lvl&&!save.owned.includes(s.id));
   if(free.length&&Math.random()<.12){const s=free[Math.floor(Math.random()*free.length)];save.owned.push(s.id);banner={t:2.8,k:'SCHATKIST: NIEUW POPPETJE',s:s.naam}}
   else{const v=addCoins(Math.round(rnd(40,130)));banner={t:2.4,k:'SCHATKIST',s:'+'+v+' munten'}}
   tune([523,784,1046,1318]);buzz([40,30,80]);shake=.25;
@@ -2791,7 +2829,7 @@ function renderShop(){
   $('sCoins').textContent=save.coins;const g=$('grid');g.classList.toggle('two',tab==='upgs');
   if(tab==='skins'){
     g.innerHTML=SKINS.map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
-      const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':'<i class="coin"></i>'+s.prijs;
+      const pr=sel?'Gekozen':own?'Kiezen':s.pro?'Alleen PRO':s.seizoen?'Seizoenspas':s.lvl?'Level '+s.lvl:'<i class="coin"></i>'+s.prijs;
       return `<button class="item${sel?' sel':''}${own?'':(s.pro?' prolock':' lock')}" data-skin="${s.id}">${!own&&s.pro?'<span class="prohoek">PRO</span>':''}<canvas width="128" height="128"></canvas><b>${s.naam}${st?' <small class="stz">'+'&#9733;'.repeat(st)+'</small>':''}</b><span class="pr">${pr}</span></button>`}).join('');
     tekenSkins();skinLusAan();
   }else if(tab==='pro'){
@@ -2838,7 +2876,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.5';
+const BOINK_VERSIE='v14.6';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -2851,6 +2889,7 @@ $('grid').addEventListener('click',e=>{
   if(sb){const s=SKINS.find(k=>k.id===sb.dataset.skin);
     if(s.pro){if(!pro()){$('sMsg').textContent='Dit poppetje zit in de betaalde versie';return}}
     else if(s.seizoen&&!save.owned.includes(s.id)){$('sMsg').textContent='Vrij te spelen in de seizoenspas';return}
+    else if(s.lvl&&!save.owned.includes(s.id)){$('sMsg').textContent='Krijg je op level '+s.lvl+'. Haal hem op in je profiel.';return}
     else if(!save.owned.includes(s.id)){if(!buy(s.prijs))return;save.owned.push(s.id)}
     save.skin=s.id}
   if(ub){
@@ -3028,9 +3067,33 @@ function tekenLevelKnop(){
   k.scale(c.width/44,c.width/44);
   drawBoink(k,22,25,skin(),0,0,1,{});
   $('mLvlNr').textContent=spelerLevel().L;
+  if($('lvlDot'))$('lvlDot').hidden=!lvlOpTeHalen().length;
 }
 const getal=n=>Math.round(n||0).toLocaleString('nl-NL');
 function afstand(m){ m=Math.round(m||0); return m>=10000 ? (m/1000).toFixed(1).replace('.',',')+' km' : getal(m)+' m' }
+function renderLvlBel(msg){
+  const L=spelerLevel().L, klaar=lvlOpTeHalen();
+  // wat er nog komt: de volgende drie levels, plus de eerstvolgende grote beloning
+  const kom=[];for(let k=L+1;k<=LVL_MAX&&kom.length<3;k++)kom.push(k);
+  const gr=Object.keys(LVL_EXTRA).map(Number).find(k=>k>L&&!kom.includes(k));if(gr)kom.push(gr);
+  const rij=(k,open)=>{const b=lvlBeloning(k),sk=b.skin&&SKINS.find(x=>x.id===b.skin);
+    const titel=TITELS.find(([n])=>n===k);
+    return `<div class="lbRij${b.groot?' groot':''}${open?' klaar':''}"><span class="lbLvl">${k}</span>`+
+      (sk?`<canvas class="lbSk" width="76" height="76" data-sk="${sk.id}"></canvas>`:'')+
+      `<span class="lbWat"><span class="lbR1">${sk?'<b>'+sk.naam+'</b>':''}<span class="lbM"><i class="coin"></i>${getal(b.munten)}</span></span>`+
+      (titel?`<small>Nieuwe titel: ${titel[1]}</small>`:'')+`</span>`+
+      `<span class="lbEind">${open?'Klaar!':'Level '+k}</span></div>`};
+  $('pfBel').innerHTML=`<p class="line vrlabel">Beloningen voor je level</p>`+
+    (msg?`<p class="lbMsg">${msg}</p>`:'')+
+    (klaar.length?`<button class="btn y" id="lbHaal">OPHALEN</button>`+klaar.slice(-4).reverse().map(k=>rij(k,true)).join(''):'')+
+    kom.map(k=>rij(k,false)).join('');
+  $('pfBel').querySelectorAll('canvas[data-sk]').forEach(c=>{const k=c.getContext('2d');k.scale(c.width/44,c.width/44);
+    drawBoink(k,22,25,SKINS.find(x=>x.id===c.dataset.sk),0,0,1,{})});
+  if(klaar.length)$('lbHaal').onclick=()=>{const r=haalLvlBeloning();if(!r)return;
+    const namen=r.nieuw.map(id=>SKINS.find(x=>x.id===id).naam);
+    renderProfiel();renderLvlBel('+'+getal(r.m)+' munten'+(namen.length?' en een nieuw poppetje: '+namen.join(', ')+'!':'!'));
+    if($('mLvl'))tekenLevelKnop();$('mCoins').textContent=save.coins};
+}
 function renderProfiel(){
   const lv=spelerLevel(), st=save.st||{};
   // je poppetje groot bovenin
@@ -3044,6 +3107,7 @@ function renderProfiel(){
   $('pfLvl').textContent='Level '+lv.L;
   $('pfXp').textContent= lv.L>=LVL_MAX ? 'Maximaal level' : getal(lv.xp-lv.van)+' / '+getal(lv.naar-lv.van)+' XP';
   $('pfBar').style.width=Math.round(lv.deel*100)+'%';
+  renderLvlBel();
   const vt=TITELS.find(([n])=>n>lv.L);
   $('pfVolgende').textContent= vt
     ? 'Nog '+(vt[0]-lv.L)+(vt[0]-lv.L===1?' level':' levels')+' tot de titel '+vt[1]+'.'
