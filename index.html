@@ -1303,6 +1303,84 @@ for(const sz of SEIZOENEN)for(const k of ['a','b']){
   SKINS.push(Object.assign({prijs:0,seizoen:true},d));
 }
 const seizoen=()=>SEIZOENEN[(datumDelen().maand-1)%SEIZOENEN.length];
+/* Hoe het beginscherm eruitziet per seizoen. Elke maand iets anders,
+   zodat het spel meeleeft: sneeuw in de winter, blaadjes in de herfst.
+   tint   = kleur over de lucht, kracht = hoe sterk (0 tot 1)
+   lagen  = soorten deeltjes. op=true stijgt, anders valt het. rand = randkleur,
+            zodat lichte deeltjes ook op een lichte lucht te zien zijn
+   sneeuw = een laagje sneeuw op de platforms
+   flits  = af en toe een bliksemflits over het hele scherm */
+const SEIZOEN_MENU=[
+ /* jan Vorst   */ {tint:'#9fd0ff',kracht:.36,sneeuw:true,
+                    lagen:[{vorm:'ster',kleur:'#ffffff',rand:'#7f9cc4',n:38,sp:.07,gr:[2.4,5],zwaai:18,draai:true}]},
+ /* feb Hartjes */ {tint:'#ff9ec4',kracht:.32,
+                    lagen:[{vorm:'hart',kleur:'#ff6f9c',rand:'#a8265a',n:20,sp:.06,gr:[4.5,8],zwaai:14,op:true}]},
+ /* mrt Wind    */ {tint:'#a8e6d0',kracht:.30,
+                    lagen:[{vorm:'streep',kleur:'#ffffff',rand:'#5f9e84',n:18,sp:.22,gr:[2.6,4.2],zwaai:4,wind:true},
+                           {vorm:'blad',kleur:'#9fe0b8',rand:'#3f8a64',n:8,sp:.2,gr:[3,4.5],zwaai:6,wind:true,draai:true}]},
+ /* apr Regen   */ {tint:'#5f7d99',kracht:.46,
+                    lagen:[{vorm:'druppel',kleur:'#eaf4ff',rand:'#3f5f80',n:50,sp:.42,gr:[2,3.4],zwaai:2}]},
+ /* mei Bloemen */ {tint:'#ffb8db',kracht:.34,
+                    lagen:[{vorm:'blad',kleur:'#ff9ccb',rand:'#c2558d',n:26,sp:.06,gr:[3.4,6],zwaai:22,draai:true},
+                           {vorm:'blad',kleur:'#ffffff',rand:'#d58fb4',n:12,sp:.05,gr:[3,4.6],zwaai:18,draai:true}]},
+ /* jun Zon     */ {tint:'#ffcf5a',kracht:.36,
+                    lagen:[{vorm:'ster',kleur:'#fff3b0',rand:'#d99a1c',n:22,sp:.04,gr:[2.4,4.6],zwaai:10,op:true,draai:true}]},
+ /* jul Strand  */ {tint:'#6fe2dc',kracht:.32,
+                    lagen:[{vorm:'bel',kleur:'#effdff',rand:'#4aa9b4',n:24,sp:.06,gr:[3,7],zwaai:12,op:true,a:.7}]},
+ /* aug Onweer  */ {tint:'#2f3860',kracht:.6,flits:true,
+                    lagen:[{vorm:'druppel',kleur:'#d6e0ff',rand:'#2f3860',n:52,sp:.5,gr:[2,3.4],zwaai:2}]},
+ /* sep Blad    */ {tint:'#ff9f40',kracht:.40,
+                    lagen:[{vorm:'blad',kleur:'#f4973c',rand:'#94420f',n:24,sp:.07,gr:[3.8,7],zwaai:26,draai:true},
+                           {vorm:'blad',kleur:'#d4561f',rand:'#6e270a',n:14,sp:.06,gr:[3.2,6],zwaai:22,draai:true}]},
+ /* okt Spook   */ {tint:'#6a4cc4',kracht:.46,
+                    lagen:[{vorm:'bel',kleur:'#f1eaff',rand:'#5a3ea8',n:16,sp:.05,gr:[5,10],zwaai:18,op:true,a:.45}]},
+ /* nov Mist    */ {tint:'#aab5c2',kracht:.5,
+                    lagen:[{vorm:'bel',kleur:'#ffffff',n:14,sp:.025,gr:[22,38],zwaai:30,op:true,a:.16}]},
+ /* dec Feest   */ {tint:'#7fa8ff',kracht:.4,sneeuw:true,
+                    lagen:[{vorm:'bel',kleur:'#ffffff',rand:'#6f8fbf',n:46,sp:.08,gr:[1.8,3.8],zwaai:16},
+                           {vorm:'ster',kleur:'#ffe58a',rand:'#b8901c',n:10,sp:.05,gr:[2.8,4.4],zwaai:12,draai:true}]}];
+const seizoenMenu=()=>SEIZOEN_MENU[(datumDelen().maand-1)%SEIZOEN_MENU.length];
+// vaste toevalsgetallen per deeltje, zodat ze niet springen tussen beelden
+const vast=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const hex2=v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0');
+function tekenSeizoen(){
+  const m=seizoenMenu(), t=time;
+  // een tint over de lucht, bovenin het sterkst
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,m.tint+hex2(m.kracht));g.addColorStop(.55,m.tint+hex2(m.kracht*.45));g.addColorStop(1,m.tint+'00');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  let k=0;
+  for(const l of m.lagen){
+    for(let i=0;i<l.n;i++,k++){
+      const r1=vast(k), r2=vast(k+500), r3=vast(k+900);
+      const snel=l.sp*(.6+r2*.8);
+      const f=(r3+t*snel)%1;
+      const y=l.op? H*(1.05-f*1.1) : H*(f*1.1-.05);
+      let x=r1*W+Math.sin(t*.9+k)*(l.zwaai||0);
+      if(l.wind)x=((r1*W+t*snel*W*1.6)%(W+80))-40;
+      const gr=l.gr[0]+(l.gr[1]-l.gr[0])*r2;
+      const rand=Math.min(1,f*8,(1-f)*8);   // zacht in- en uitfaden aan de randen
+      ctx.save();ctx.translate(x,y);ctx.globalAlpha=(l.a||.92)*rand;
+      if(l.draai)ctx.rotate(t*(.6+r2)+k);
+      if(l.wind)ctx.rotate(-.18);
+      if(l.rand){ctx.fillStyle=l.rand;tekenVorm(ctx,l.vorm,gr+1.2)}
+      ctx.fillStyle=l.kleur;tekenVorm(ctx,l.vorm,gr);
+      ctx.restore();
+    }
+  }
+  // bliksem: elke zes seconden een korte flits over het hele scherm
+  if(m.flits){
+    const fp=(t/6)%1;
+    if(fp<.045){
+      const kr=1-fp/.045;
+      ctx.fillStyle='rgba(255,252,230,'+(.42*kr)+')';ctx.fillRect(0,0,W,H);
+      ctx.save();ctx.globalAlpha=kr;ctx.translate(W*(.25+vast(Math.floor(t/6))*.5),H*.2);
+      ctx.fillStyle='#b38a00';tekenVorm(ctx,'flits',15);ctx.fillStyle='#ffe14a';tekenVorm(ctx,'flits',13.5);
+      ctx.restore();
+    }
+  }
+  ctx.globalAlpha=1;
+}
 
 const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.35*(n+1))/10)*10);
 // schatkist
@@ -2060,6 +2138,16 @@ function drawPlat(pl){
     ctx.strokeStyle='#97a3b5';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();for(let k=0;k<=4;k++)ctx.lineTo(sx+(k%2?4:14),-2-k*(3+ext/4));ctx.stroke();
     const sg=ctx.createLinearGradient(0,-17-ext,0,-10-ext);sg.addColorStop(0,'#ff8aa0');sg.addColorStop(1,'#e02e52');
     ctx.fillStyle=sg;ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(sx-2,-17-ext,22,7,3.5);ctx.fill();ctx.stroke()}
+  if(state==='menu'&&seizoenMenu().sneeuw){
+    // een laagje sneeuw met bultjes, elke plank net een beetje anders
+    const n=Math.max(3,Math.round(pl.w/20)), st=(pl.w-4)/n;
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#8fa9cf';ctx.lineWidth=1.8;ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(1,5);
+    for(let q=0;q<n;q++){const x0=2+q*st, h=3.5+(Math.abs(Math.round(pl.x*7+q*13))%4)*1.3;
+      ctx.quadraticCurveTo(x0+st/2,-h,x0+st,1)}
+    ctx.quadraticCurveTo(pl.w+1,2,pl.w-1,6);ctx.quadraticCurveTo(pl.w/2,8.5,1,5);
+    ctx.closePath();ctx.fill();ctx.stroke();
+  }
   ctx.restore();ctx.globalAlpha=1;
 }
 /* ============================================================
@@ -2112,22 +2200,10 @@ function fxAchter(c,sk,r){
     }
   }
 }
-/* Deeltjes rond een poppetje. Een motor, veel looks: de vorm, de kleur,
-   de richting en de snelheid komen uit het poppetje zelf. Zo kan elk
-   seizoen er anders uitzien zonder voor elk seizoen nieuwe code. */
-function fxDeeltjes(c,sk,r){
-  const o=sk.deel||{}, t=typeof time==='number'?time:0;
-  const n=o.n||7, sp=o.sp||.55, op=o.op?-1:1, kl=o.kleur||'#ffffff', gr=o.gr||3;
-  for(let i=0;i<n;i++){
-    const f=((t*sp+i/n)%1);
-    const zw=Math.sin(t*1.7+i*2.1)*(o.zwaai||9);
-    const x=zw+Math.cos(i*2.4)*r*.75;
-    const y=op*(r*1.25-f*(r*2.6));
-    const a=(f<.15?f/.15:f>.85?(1-f)/.15:1)*(o.a||.9);
-    const g=gr*(o.groei?(.5+f):1);
-    c.save();c.translate(x,y);c.globalAlpha=a;c.fillStyle=kl;
-    if(o.draai)c.rotate(t*2+i);
-    switch(o.vorm){
+/* Een vorm tekenen rond het nulpunt, met grootte g. Gebruikt door de
+   seizoenspoppetjes en door het seizoen in het menu. */
+function tekenVorm(c,vorm,g){
+  switch(vorm){
       case 'hart':
         c.beginPath();c.moveTo(0,g*.8);
         c.bezierCurveTo(-g*1.4,-g*.3,-g*.5,-g*1.2,0,-g*.4);
@@ -2153,6 +2229,23 @@ function fxDeeltjes(c,sk,r){
       default: // bel
         c.beginPath();c.arc(0,0,g,0,7);c.fill();
     }
+}
+/* Deeltjes rond een poppetje. Een motor, veel looks: de vorm, de kleur,
+   de richting en de snelheid komen uit het poppetje zelf. Zo kan elk
+   seizoen er anders uitzien zonder voor elk seizoen nieuwe code. */
+function fxDeeltjes(c,sk,r){
+  const o=sk.deel||{}, t=typeof time==='number'?time:0;
+  const n=o.n||7, sp=o.sp||.55, op=o.op?-1:1, kl=o.kleur||'#ffffff', gr=o.gr||3;
+  for(let i=0;i<n;i++){
+    const f=((t*sp+i/n)%1);
+    const zw=Math.sin(t*1.7+i*2.1)*(o.zwaai||9);
+    const x=zw+Math.cos(i*2.4)*r*.75;
+    const y=op*(r*1.25-f*(r*2.6));
+    const a=(f<.15?f/.15:f>.85?(1-f)/.15:1)*(o.a||.9);
+    const g=gr*(o.groei?(.5+f):1);
+    c.save();c.translate(x,y);c.globalAlpha=a;c.fillStyle=kl;
+    if(o.draai)c.rotate(t*2+i);
+    tekenVorm(c,o.vorm,g);
     c.restore();
   }
   c.globalAlpha=1;
@@ -2428,7 +2521,7 @@ function flags(){
 function draw(){
   ctx.setTransform(sc,0,0,sc,0,0);
   if(shake>0)ctx.translate((Math.random()-.5)*14*shake,(Math.random()-.5)*14*shake);
-  background();flags();
+  background();if(state==='menu')tekenSeizoen();flags();
   for(const pl of plats)drawPlat(pl);
   for(const it of items)if(!it.got)drawItem(it);
   for(const c of coins)if(!c.got)drawCoin(c);
@@ -2725,7 +2818,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.2';
+const BOINK_VERSIE='v14.3';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
