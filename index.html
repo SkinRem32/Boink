@@ -125,6 +125,30 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .prorij{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;text-align:left;
   background:#ffffff0f;border:1.5px solid #ffffff1f;border-radius:14px;padding:9px 12px;margin-bottom:7px}
 .prorij b{font:900 14px Nunito,sans-serif;color:#fffaf0}
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;width:min(86%,300px);margin:0 auto}
+.bottom .duo .btn{width:100%;margin:0;font-size:19px;padding:0 6px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.duo .btn small{font:900 10.5px Nunito,sans-serif;letter-spacing:.3px;opacity:.78;text-transform:none}
+#instBtn svg{width:24px;height:24px;color:var(--mayo)}
+.instLijst{width:100%;display:flex;flex-direction:column;gap:7px}
+.instRij{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#ffffff0f;border:1.5px solid #ffffff1f;border-radius:14px;padding:8px 8px 8px 14px}
+.instRij span{font:900 14.5px Nunito,sans-serif;color:var(--mayo);text-align:left}
+.instKnop{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:0;border-radius:11px;cursor:pointer;
+  background:var(--mint);color:#0d3b28;font:900 13px Nunito,sans-serif;flex:none}
+.instKnop svg{width:18px;height:18px}
+.instKnop svg path{stroke:#0d3b28!important}
+.instKnop em{font-style:normal}
+.instKnop.uit{background:#ffffff26;color:#fffaf0}
+.instKnop.uit svg path{stroke:#fffaf0!important}
+#langBtn{background:#ffffff26;color:#fffaf0}
+.instLink{font:900 13.5px Nunito,sans-serif;color:#fffaf0cc;text-decoration:underline;margin-top:6px}
+.link.instWis{font-size:13.5px;color:#ff8a9a}
+#verBtn{font:900 11px Nunito,sans-serif;color:#fffaf073;text-decoration:none;min-height:30px;padding:0 10px;letter-spacing:.3px}
+.uitdKaart{width:100%;background:#ffffff0f;border:1.5px solid #ffffff1f;border-radius:16px;padding:12px;
+  display:flex;flex-direction:column;gap:6px;text-align:left}
+.uitdKaart b{font:400 19px "Lilita One",sans-serif;color:var(--mayo);letter-spacing:.4px}
+.uitdKaart p{font:700 13px Nunito,sans-serif;color:#fffaf0b3;line-height:1.4;margin:0}
+.uitdKaart .btn{margin-top:4px}
 .lvlknop{position:relative;width:46px;height:46px;flex:none;border-radius:50%;cursor:pointer;padding:0;
   background:radial-gradient(circle at 50% 40%,#ffffff2e,#1b134080);border:2px solid #ffffff59;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-right:6px}
@@ -196,7 +220,6 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .prorij span{font:700 12.5px Nunito,sans-serif;color:#fffaf0a6;line-height:1.4}
 .note{font-size:14px;opacity:.85;min-height:20px;font-weight:700}
 .link{font:900 15px Nunito,sans-serif;color:var(--mayo);background:none;border:0;text-decoration:underline;min-height:44px;padding:0 14px;cursor:pointer}
-#verBtn{font:900 11px Nunito,sans-serif;color:#fffaf073;text-decoration:none;min-height:30px;padding:0 10px;letter-spacing:.3px}
 .tabs{display:flex;gap:6px;background:#ffffff14;border-radius:14px;padding:4px;width:100%}
 .tab{flex:1;font:900 14px Nunito,sans-serif;white-space:nowrap;padding:0 3px;border:0;border-radius:10px;min-height:44px;background:none;color:var(--mayo);cursor:pointer}
 .tab.on{background:var(--yel);color:var(--ink)}
@@ -268,7 +291,6 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .hero:active{transform:scale(.97)}
 .bottom{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0}
 .bottom .btn{width:min(86%,300px)}
-.bottom #verBtn{font-size:12px;opacity:.65;min-height:30px;padding:0}
 .tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;background:#1b1340d9;border-top:1.5px solid #ffffff22;padding:7px 4px calc(7px + env(safe-area-inset-bottom));margin-top:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tabbar[hidden]{display:none}
 .tb{position:relative;background:none;border:0;color:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 9.5px Nunito,sans-serif;cursor:pointer;min-height:48px;padding:4px 0;border-radius:12px}
@@ -321,8 +343,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="lvlknop" id="mLvl" aria-label="Jouw profiel"><canvas id="mLvlCv" width="88" height="88"></canvas><b id="mLvlNr">1</b></button>
       <span class="chip big"><i class="coin"></i><b id="mCoins">0</b></span>
       <div class="tools">
-        <button class="rb" id="mute" aria-label="Geluid"><svg viewBox="0 0 24 24" id="muteIco"></svg><em id="muteTxt" hidden></em></button>
-        <button class="rb" id="langBtn" aria-label="Taal / Language">NL</button>
+        <button class="rb" id="instBtn" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm7.4-3.2a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-2-1.2l-.4-2.6h-4l-.4 2.6a7.3 7.3 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
       </div>
     </div>
     <div class="menuscroll">
@@ -339,9 +360,10 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     </div>
     <div class="bottom">
       <button class="btn" id="play">SPELEN</button>
-      <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
-      <div class="links" id="links"><button class="chipb" id="startHi">Start hoger</button><button class="chipb" id="weekBtn">Weekuitdaging</button><button class="chipb" id="vriendBtn">Vrienden</button></div>
-      <button class="link" id="verBtn">Testversie</button>
+      <div class="duo">
+        <button class="btn m s" id="uitdBtn">Uitdagingen<small id="uitdSub"></small></button>
+        <button class="btn y s" id="vriendBtn">Vrienden</button>
+      </div>
 </div>
     </div>
     <div class="tabbar" id="tabbar"><button class="tb" id="toShop"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Winkel</em></button><button class="tb" id="toMis"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5l1.4 1.6L8 3.8M4 12l1.4 1.6L8 10.8M4 19l1.4 1.6L8 17.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Missies</em><i class="dot" id="misDot" hidden></i></button><button class="tb" id="toBek"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg><em>Bekers</em></button><button class="tb" id="toPas"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><em>Pas</em></button><button class="tb" id="toRank"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V12h4v8M10 20V6h4v14M14 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><em>Ranking</em></button></div>
@@ -400,6 +422,37 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
     <div class="panel"><h2>Code invoeren</h2><p class="note">Kreeg je een code van een vriend? Vul hem in en speel zijn parcours.</p>
       <input id="codeIn" class="codein" placeholder="B1A2B-QZ" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <p class="note" id="codeMsg" style="color:#ff8a9a"></p><button class="btn" id="codeGo">SPELEN</button><button class="link" id="codeBack">Terug</button></div>
+  </div>
+
+  <div class="ov dim" id="instP" hidden>
+    <div class="panel"><h2>Instellingen</h2>
+      <div class="instLijst">
+        <div class="instRij"><span>Geluid</span><button class="instKnop" id="mute"><svg viewBox="0 0 24 24" id="muteIco"></svg><em id="muteTxt">Alles aan</em></button></div>
+        <div class="instRij"><span>Trillen</span><button class="instKnop" id="trilBtn">Aan</button></div>
+        <div class="instRij"><span>Vrienden in het spel</span><button class="instKnop" id="ghostBtn">Aan</button></div>
+        <div class="instRij"><span>Taal</span><button class="instKnop" id="langBtn" data-notr>Nederlands</button></div>
+      </div>
+      <a class="instLink" id="privLink" href="https://skinrem32.github.io/Boink/privacy.html" target="_blank" rel="noopener">Privacyverklaring</a>
+      <button class="link instWis" id="wisData">Mijn gegevens wissen</button>
+      <button class="link" id="verBtn">Versie</button>
+      <button class="btn" id="instBack">TERUG</button>
+    </div>
+  </div>
+
+  <div class="ov dim" id="uitdP" hidden>
+    <div class="panel"><h2>Uitdagingen</h2>
+      <div class="uitdKaart">
+        <b>Dagelijkse Toren</b>
+        <p>Elke dag een nieuwe toren, voor iedereen dezelfde. Drie pogingen, en de hoogste telt.</p>
+        <button class="btn m s" id="torenBtn">Dagelijkse Toren</button>
+      </div>
+      <div class="uitdKaart">
+        <b>Weekuitdaging</b>
+        <p id="uitdWeekTxt">Elke week een andere draai aan het spel.</p>
+        <button class="btn y s" id="weekBtn">Naar de week</button>
+      </div>
+      <button class="btn" id="uitdBack">TERUG</button>
+    </div>
   </div>
 
   <div class="ov dim" id="profielP" hidden>
@@ -493,10 +546,6 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="link" id="torenBack">Terug</button></div>
   </div>
 
-  <div class="ov dim" id="startP" hidden>
-    <div class="panel"><h2>Start hoger</h2><p class="note">Begin direct op een level dat je al gehaald hebt. Je record telt gewoon mee!</p><div class="grid" id="startList"></div><p class="note" id="stMsg" style="color:#ff8a9a"></p><button class="btn" id="startBack">TERUG</button></div>
-  </div>
-
   <div class="ov dim" id="rank" hidden>
     <div class="panel"><h2>Ranking</h2>
       <div class="tabs"><button class="tab on" data-rt="wereld">Wereld</button><button class="tab" data-rt="maand">Maand</button></div>
@@ -521,8 +570,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         <ol class="rk" id="liveList"></ol>
       </div>
       <div id="monthBox" hidden style="width:100%;display:flex;flex-direction:column;gap:8px"></div>
-      <button class="btn" id="rankBack">TERUG</button>
-      <button class="link" id="wisData" style="font-size:11.5px;opacity:.6">Mijn gegevens wissen</button></div>
+      <button class="btn" id="rankBack">TERUG</button></div>
   </div>
 </div>
 <script>
@@ -725,6 +773,11 @@ const EN={
   'Elke trede geeft naast de gratis beloning ook een PRO-beloning':'Every tier gives a PRO reward on top of the free one',
   'Geen reclame':'No ads','+ reclame':'+ ad',
   'Vrienden':'Friends','Jouw code':'Your code',
+  'Instellingen':'Settings','Naar de toren · nog ':'To the tower · ','Beloning ophalen!':'Collect reward!','Bekijk de stand':'See the standings','Naar de week':'To the week','Uitdagingen':'Challenges','Trillen':'Vibration','Vrienden in het spel':'Friends in the game',
+  'Taal':'Language','Alleen effecten':'Effects only','Privacyverklaring':'Privacy policy','Deze week: ':'This week: ',
+  'Beloning klaar!':'Reward ready!','Vandaag gespeeld':'Played today',
+  'Elke week een andere draai aan het spel.':'A different twist on the game every week.',
+  'Elke dag een nieuwe toren, voor iedereen dezelfde. Drie pogingen, en de hoogste telt.':'A new tower every day, the same for everyone. Three tries, and your best one counts.',
   'Potjes gespeeld':'Runs played','Totaal geklommen':'Total climbed',
   'Eindbazen verslagen':'Bosses beaten','Monsters geplet':'Monsters stomped','Raak geschoten':'Hits',
   'Munten opgepakt':'Coins picked up','Beste combo':'Best combo','Werelden':'Worlds',
@@ -819,7 +872,7 @@ const ORIG=new WeakMap();let i18nBusy=false;
 const nietVertalen=n=>!!(n.parentElement&&n.parentElement.closest('[data-notr]'));
 function trNode(n){if(nietVertalen(n))return;if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n),v=tt(o);if(n.nodeValue!==v){i18nBusy=true;n.nodeValue=v;i18nBusy=false}}
 function trAll(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.trim())trNode(n)}
-function setLang(l){lang=l==='en'?'en':'nl';TT_CACHE.clear();document.documentElement.lang=lang;trAll(document.querySelector('.app'));const b=document.getElementById('langBtn');if(b)b.textContent=lang==='en'?'EN':'NL'}
+function setLang(l){lang=l==='en'?'en':'nl';TT_CACHE.clear();document.documentElement.lang=lang;trAll(document.querySelector('.app'));const b=document.getElementById('langBtn');if(b)b.textContent=lang==='en'?'English':'Nederlands'}
 
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -957,14 +1010,6 @@ function renderTorenLijst(){
   const heeft=torenBoard&&torenBoard.length;
   $('torenKop').hidden=!heeft;$('torenList').hidden=!heeft;
   if(heeft)$('torenList').innerHTML=rkRegels(torenBoard.slice(0,10),toren().best);
-}
-/* ---- start hoger ---- */
-const startPrijs=L=>Math.round(L*150*(pro()?.5:1));
-function renderStart(){
-  const max=Math.min(save.werelden,FASEN.length);
-  $('stMsg').textContent=max<2?'Je hebt nog één wereld ontdekt. Kom hoger in het spel, dan kun je hier later direct in een hogere wereld beginnen.':'';
-  $('startList').innerHTML=Array.from({length:max},(_,i)=>i+1).map(L=>{const f=FASEN[L-1],pr=L===1?0:startPrijs(L);
-    return `<button class="item lvl" data-lvl="${L}"><b>Wereld ${L}</b><span>${f.naam}</span><span class="pr">${pr?'<i class="coin"></i>'+pr:'Gratis'}</span></button>`}).join('');
 }
 let readyY=START_Y;
 function warpTo(m){
@@ -1240,7 +1285,7 @@ function snd(f,d,type,vol,to){
     o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}
 }
 const tune=ns=>ns.forEach((f,k)=>setTimeout(()=>snd(f,.16,'triangle',.07,f*1.02),k*95));
-function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function buzz(ms){if(save&&save.trilUit)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---- staat ---- */
 /* Zet TESTMODUS op false voordat je het spel in de winkel zet.
@@ -2476,7 +2521,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['menu','dead','shop','rank','paused','ad','torenP','startP','chalP','codeP','weekP','doelP','vriendP','profielP'];
+const OVS=['menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','chalP','codeP','weekP','doelP','vriendP','profielP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false,xpRun=0,lvlBijStart=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();xpRun=0;lvlBijStart=spelerLevel().L;readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -2494,13 +2539,12 @@ $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function showMenu(){readyY=START_Y;reset();state='menu';show('menu');tekenLevelKnop();
   $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);$('mWorldsMax').textContent=FASEN.length;{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
-    $('torenBtn').textContent=over?'Dagelijkse Toren \u00b7 '+over+'/'+TOREN_POG:!d.klaar?'Dagelijkse Toren \u00b7 beloning klaar!':'Dagelijkse Toren \u00b7 gespeeld';}
+    $('torenBtn').textContent=over?'Naar de toren \u00b7 nog '+over:!d.klaar?'Beloning ophalen!':'Bekijk de stand';
+    $('uitdSub').textContent=over?(lang==='en'?'Tower: '+over+' of '+TOREN_POG+' left':'Toren: nog '+over+' van '+TOREN_POG):!d.klaar?'Beloning klaar!':'Vandaag gespeeld';}
   renderVandaag();
   $('proBadge').hidden=!pro();updDot();
-  $('verBtn').textContent=TESTMODUS?'v14.0 · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'v14.0';
-  $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
   setMute()}
-$('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();showMenu()};
+$('verBtn').onclick=()=>{if(!TESTMODUS)return;save.versie=pro()?'gratis':'betaald';store();renderInst()};
 /* De kaart 'Vandaag' op het menu: je ziet je drie missies meteen,
    zonder ergens op te hoeven klikken. */
 function renderVandaag(){
@@ -2510,10 +2554,10 @@ function renderVandaag(){
     return `<div class="vrij${m.klaar?' klaar':''}"><b>${m.tekst}</b><em>${m.klaar?(m.op?'&#10003;':'OPHALEN'):Math.floor(m.prog)+' / '+m.doel}</em><div class="vbar"><i style="width:${pr}%"></i></div></div>`}).join('');
 }
 $('vandaag').onclick=()=>{audioOn();openDoel('mis')};
-function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Stil':save.sfeerUit?'Effecten':'Alles aan'}
-$('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute()};
+function setMute(){$('muteIco').innerHTML=save.mute?'<path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round"/>':'<path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';$('muteTxt').textContent=save.mute?'Uit':save.sfeerUit?'Alleen effecten':'Alles aan'}
+$('mute').onclick=()=>{audioOn();if(save.mute){save.mute=false;save.sfeerUit=false}else if(!save.sfeerUit){save.sfeerUit=true}else{save.mute=true}store();setMute();if(!$('instP').hidden)renderInst()};
 
-$('dayClaim').onclick=claimDaily;$('torenBack').onclick=showMenu;
+$('dayClaim').onclick=claimDaily;$('torenBack').onclick=()=>{renderUitd();show('uitdP')};
 $('torenBtn').onclick=()=>{audioOn();renderToren();show('torenP');laadToren().then(renderTorenLijst)};
 $('torenGo').onclick=()=>{const t=toren();if(t.pog>=TOREN_POG)return;start(1,{mode:'toren',seed:torenSeed()})};
 $('torenDeel').onclick=()=>{const txt=torenDeelTekst();
@@ -2521,9 +2565,6 @@ $('torenDeel').onclick=()=>{const txt=torenDeelTekst();
   if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
   else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(klaar).catch(()=>{$('torenOp').textContent=txt})}
   else $('torenOp').textContent=txt;};
-$('startHi').onclick=()=>{renderStart();$('stMsg').textContent='';show('startP')};$('startBack').onclick=showMenu;
-$('startList').addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(!b)return;const L=+b.dataset.lvl,pr=L===1?0:startPrijs(L);
-  if(save.coins<pr){$('stMsg').textContent='Nog '+(pr-save.coins)+' munten nodig';return}save.coins-=pr;store();start(L)});
 let shopFrom='menu',tab='skins';
 function showShop(from){shopFrom=from;show('shop');$('sMsg').textContent='';renderShop()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('sMsg').textContent='';renderShop()});
@@ -2581,8 +2622,7 @@ const PRO_VOORDELEN=[
   {t:'De PRO-rij van de pas',     u:'Elke trede geeft naast de gratis beloning ook een PRO-beloning'},
   {t:'Alles wat je haalt blijft',  u:'Een seizoenspoppetje dat je eenmaal hebt, houd je voor altijd'},
   {t:'Geen reclame',              u:'Nooit meer wachten tussen potjes door'},
-  {t:'Gratis doorgaan',           u:'Na doodgaan een keer gratis verder, zonder reclame te kijken'},
-  {t:'Start hoger voor de helft', u:'Oefenen op een hoger level kost half zoveel munten'}];
+  {t:'Gratis doorgaan',           u:'Na doodgaan een keer gratis verder, zonder reclame te kijken'}];
 function proLijst(){
   return PRO_VOORDELEN.map(v=>`<div class="prorij"><b>${v.t}</b><span>${v.u}</span></div>`).join('');
 }
@@ -2641,6 +2681,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
+const BOINK_VERSIE='v14.1';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -2679,7 +2720,7 @@ $('grid').addEventListener('click',e=>{
 let wisStap=0;
 $('wisData').onclick=async()=>{
   if(wisStap===0){wisStap=1;$('wisData').textContent='Zeker weten? Tik nog een keer. Dit kan niet terug.';$('wisData').style.opacity='1';$('wisData').style.color='#ff8a9a';
-    setTimeout(()=>{if(wisStap===1){wisStap=0;$('wisData').textContent='Mijn gegevens wissen';$('wisData').style.opacity='.6';$('wisData').style.color=''}},6000);return}
+    setTimeout(()=>{if(wisStap===1){wisStap=0;$('wisData').textContent='Mijn gegevens wissen';$('wisData').style.color=''}},6000);return}
   $('wisData').textContent='Bezig...';
   try{if(liveAan())await supaRPC('delete_score',{p_device:deviceId()})}catch(e){}
   try{localStorage.removeItem('boink')}catch(e){}
@@ -2744,6 +2785,29 @@ $('codeBtn').onclick=()=>{$('codeMsg').textContent='';$('codeIn').value='';show(
 $('codeBack').onclick=()=>show('vriendP');
 $('codeGo').onclick=()=>{const c=parseCode($('codeIn').value);if(!c){$('codeMsg').textContent='Deze code klopt niet. Voorbeeld: B1A2B-QZ';return}start(1,{mode:'vriend',seed:c.seed,doel:c.h})};
 $('codeIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('codeGo').click()});
+/* ================= INSTELLINGEN ================= */
+function renderInst(){
+  setMute();
+  $('trilBtn').textContent=save.trilUit?'Uit':'Aan';
+  $('trilBtn').classList.toggle('uit',!!save.trilUit);
+  $('ghostBtn').textContent=save.ghostUit?'Uit':'Aan';
+  $('ghostBtn').classList.toggle('uit',!!save.ghostUit);
+  $('mute').classList.toggle('uit',!!save.mute);
+  $('langBtn').textContent=lang==='en'?'English':'Nederlands';
+  $('verBtn').textContent=TESTMODUS?'BOINK! '+BOINK_VERSIE+' · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'BOINK! '+BOINK_VERSIE;
+  $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
+}
+$('instBtn').onclick=()=>{audioOn();renderInst();show('instP')};
+$('instBack').onclick=showMenu;
+$('trilBtn').onclick=()=>{save.trilUit=!save.trilUit;store();renderInst();if(!save.trilUit)buzz(40)};
+$('ghostBtn').onclick=()=>{save.ghostUit=!save.ghostUit;store();renderInst();bouwVlaggen()};
+/* ================= UITDAGINGEN ================= */
+function renderUitd(){
+  $('uitdWeekTxt').textContent='Deze week: '+weekTwist().naam+'. '+weekTwist().uitleg;
+}
+$('uitdBtn').onclick=()=>{audioOn();renderUitd();show('uitdP')};
+$('uitdBack').onclick=showMenu;
+
 /* ================= PROFIEL ================= */
 function tekenLevelKnop(){
   const c=$('mLvlCv'); if(!c)return;
@@ -2898,7 +2962,7 @@ $('vrIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')
 function renderWeek(){const tw=weekTwist(),wk=weekNr(),w=save.week&&save.week.k===wk?save.week:{best:0,claimed:false};
   $('weekName').textContent=tw.naam;$('weekUitleg').textContent=tw.uitleg;$('weekDoel').textContent=WEEK_DOEL;$('weekBest').textContent=w.best;
   $('weekRw').textContent=w.claimed?'Weekbeloning al opgehaald':'Haal '+WEEK_DOEL+' m voor '+WEEK_BELONING+' munten'}
-$('weekBtn').onclick=()=>{renderWeek();show('weekP')};$('weekBack').onclick=showMenu;
+$('weekBtn').onclick=()=>{renderWeek();show('weekP')};$('weekBack').onclick=()=>{renderUitd();show('uitdP')};
 $('weekGo').onclick=()=>start(1,{mode:'week',seed:(weekNr()*7919)%1000000,mod:weekTwist()});
 let dtab='mis';const DTITEL={mis:'Missies',bek:'Bekers',pas:'Seizoenspas'};
 function renderDoel(){
@@ -3087,7 +3151,7 @@ let last=performance.now(),acc=0;const STEP=1/120;
 function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;musicTick();if(!$('menu').hidden)drawMenuChar();if(hitStop>0){hitStop-=dt;draw();requestAnimationFrame(loop);return}if(state==='dead')deadT+=dt;if(state!=='paused'&&state!=='ad'){acc=Math.min(acc+dt,.1);while(acc>=STEP){update(STEP);acc-=STEP}}draw();requestAnimationFrame(loop)}
 setLang(save.taal||((navigator.language||'nl').toLowerCase().startsWith('nl')?'nl':'en'));
 new MutationObserver(ms=>{if(i18nBusy||lang!=='en')return;for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(a.nodeValue.trim())trNode(a)}else if(a.nodeType===1)trAll(a)}}).observe(document.querySelector('.app'),{childList:true,subtree:true});
-$('langBtn').onclick=()=>{save.taal=lang==='nl'?'en':'nl';store();setLang(save.taal);showMenu()};
+$('langBtn').onclick=()=>{save.taal=lang==='nl'?'en':'nl';store();setLang(save.taal);renderInst()};
 /* Terugknop van de telefoon: naar pauze of menu, niet meteen de app uit */
 const inApp=(typeof window!=='undefined'&&!!window.Capacitor)||(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches);
 if(inApp){let reserve=0;
@@ -3110,7 +3174,7 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    Alles gebruikt dezelfde knop als voorheen, dus elk scherm gaat terug naar
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
-                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',startP:'startBack',
+                 weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',
                  vriendP:'vriendBack',profielP:'profielBack'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
