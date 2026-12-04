@@ -71,6 +71,12 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .pasrow,.pashead{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;width:100%}
 .pasrow{background:#ffffff0d;border-radius:12px;padding:5px 8px;opacity:.6}.pasrow.open{opacity:1}.pasrow b{font:400 19px 'Lilita One',sans-serif;color:var(--yel);text-align:center}
 .pasrow .claim{width:100%;min-height:40px;font-size:15px;padding:0 6px}.pasrow .rw{justify-content:center;width:100%;font-size:13px}
+.pasKoop{width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#ffc53126,#ffffff0a);border:1.5px solid #ffc53180;border-radius:16px;padding:9px 11px;margin:2px 0 8px;text-align:left}
+.pasKoop canvas{width:46px;height:46px;flex:none}
+.pasKoop div{flex:1;min-width:0}.pasKoop b{display:block;font:400 16px 'Lilita One',sans-serif;letter-spacing:.3px}
+.pasKoop small{display:block;font:800 11.5px Nunito,sans-serif;opacity:.78;line-height:1.25}
+.pasKoop .btn{width:auto;flex:none;margin:0;padding:0 12px;min-height:44px;font-size:17px;display:flex;align-items:center;gap:5px}
+.pasKoopOk{width:100%;margin:2px 0 8px;font:900 12.5px Nunito,sans-serif;color:#3ddc97;text-align:center}
 .pashead{font-weight:900;font-size:12px;opacity:.75;padding:0 8px}.lockd{opacity:.65}
 #pasBar{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--yel));border-radius:4px}
 .stz{color:var(--yel);font-size:13px;letter-spacing:1px}
@@ -580,8 +586,9 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
         <div id="doelPas" class="doelgroep" hidden>
           <p class="line" id="pasInfo"></p>
           <p class="note" id="pasSeizoen" style="margin:-2px 0 6px"></p>
+          <div id="pasKoopVak"></div>
           <div class="bar" id="pasBarWrap" style="width:100%;height:10px"><i id="pasBar"></i></div>
-          <div class="pashead" id="pasHead"><span>Trede</span><span>Gratis</span><span>PRO</span></div>
+          <div class="pashead" id="pasHead"><span>Trede</span><span>Gratis</span><span>Pas</span></div>
           <div id="pasList" class="paslist"></div>
           <p class="note" id="pasNote">Verdien XP door te klimmen (1 XP per 25 m), eindbazen (+20), missies (+40) en de Dagelijkse Toren (+30). Elke maand een nieuwe pas!</p>
         </div>
@@ -765,6 +772,10 @@ const PRESTATIES=[
   {naam:'Het Zwarte Gat',  stat:'hoog',      doel:7800, beloning:1500,uitleg:'Het Zwarte Gat halen'}];
 // Seizoenspas: elke maand opnieuw. XP = 1 per 10 meter, +40 per eindbaas, +60 per missie.
 const PAS_TREDEN=20, PAS_XP=400;
+/* De pas-rij (met de 2 maandpoppetjes) koop je per maand voor munten.
+   PRO-spelers krijgen hem elke maand gratis. Als je de hele pas haalt,
+   verdien je meer munten terug dan hij kostte. */
+const PAS_MUNTEN=4000;
 const PAS_GRATIS=n=>40+n*18;                          // munten op de gratis rij
 const PAS_PRO=n=> n===10 ? {skin:seizoen().a.id}
                 : n===20 ? {skin:seizoen().b.id}
@@ -850,7 +861,7 @@ const EN={
   'Naam in de ranglijst':'Name on the leaderboard','Nog geen naam':'No name yet',
   'Opgeslagen. Zo sta je in de ranglijst.':'Saved. This is how you show up on the leaderboard.',
   'Maximaal level':'Max level','Je hebt de hoogste titel. Knap.':'You have the highest title. Well done.',
-  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Pas · trede 10':'Pass · tier 10','SEIZOEN':'SEASON','Pas · trede 20':'Pass · tier 20','Alleen deze maand: vrij te spelen in de seizoenspas':'This month only: unlock it in the season pass','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
+  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Pas · trede 10':'Pass · tier 10','Pas van deze maand: gratis met PRO':'This month\'s pass: free with PRO','Je hebt de pas van deze maand':'You have this month\'s pass','Pas van ':'Pass for ','De rij met ':'The row with ',', plus extra munten. Of gratis met PRO.':', plus extra coins. Or free with PRO.',' munten nodig. Speel nog even door, of koop munten in de winkel.':' more coins needed. Keep playing, or buy coins in the shop.','Alleen deze maand: vrij te spelen in de seizoenspas (koop de pas voor ':'This month only: unlock it in the season pass (buy the pass for ',' munten, of gratis met PRO)':' coins, or free with PRO)','SEIZOEN':'SEASON','Pas · trede 20':'Pass · tier 20','Alleen deze maand: vrij te spelen in de seizoenspas':'This month only: unlock it in the season pass','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
   'Beginner':'Beginner','Springer':'Jumper','Klimmer':'Climber',
   'Wolkenloper':'Cloud Walker','Sterrenjager':'Star Hunter','Gatreiziger':'Hole Traveller','Mythe':'Myth',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
   'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
@@ -1167,6 +1178,7 @@ function renderTrophies(){
 }
 // seizoenspas
 function pas(){if(!save.pas||save.pas.k!==monthKey())save.pas={k:monthKey(),xp:0,g:[],p:[]};return save.pas}
+const pasOpen=()=>pro()||!!pas().koop;
 const pasTrede=()=>Math.min(PAS_TREDEN,Math.floor(pas().xp/PAS_XP));
 /* ============================================================
    SPELERSLEVEL
@@ -1244,12 +1256,20 @@ function renderPass(){
   $('pasSeizoen').textContent=(sA&&sB)
     ? 'Alleen deze maand: '+sA.naam+' op trede 10 en '+sB.naam+' op trede 20. Volgende maand komen er twee andere.'
     : '';
+  if(pasOpen()){$('pasKoopVak').innerHTML=`<p class="pasKoopOk">${pro()?'Pas van deze maand: gratis met PRO':'Je hebt de pas van deze maand'}</p>`}
+  else{
+    $('pasKoopVak').innerHTML=`<div class="pasKoop"><canvas width="92" height="92"></canvas><div><b>Pas van ${monthName()}</b><small>De rij met ${sB?sB.naam:''} en ${sA?sA.naam:''}, plus extra munten. Of gratis met PRO.</small></div><button class="btn y" id="pasKoopBtn"><i class="coin"></i>${getal(PAS_MUNTEN)}</button></div><p class="note" id="pasKoopMsg" style="margin:-4px 0 6px"></p>`;
+    const kc=$('pasKoopVak').querySelector('canvas').getContext('2d');kc.scale(92/44,92/44);if(sB)drawBoink(kc,22,25,sB,0,0,1,{});
+    $('pasKoopBtn').onclick=()=>{
+      if(save.coins<PAS_MUNTEN){$('pasKoopMsg').textContent='Nog '+getal(PAS_MUNTEN-save.coins)+' munten nodig. Speel nog even door, of koop munten in de winkel.';snd(150,.2,'square',.05,120);return}
+      save.coins-=PAS_MUNTEN;pas().koop=true;store();tune([523,659,784,1046,1318]);buzz([30,30,60]);renderPass();if($('mCoins'))$('mCoins').textContent=save.coins};
+  }
   $('pasBar').style.width=(t>=PAS_TREDEN?100:Math.round((P.xp%PAS_XP)/PAS_XP*100))+'%';
   $('pasList').innerHTML=Array.from({length:PAS_TREDEN},(_,i)=>i+1).map(n=>{
     const open=t>=n,gOk=P.g.includes(n),pOk=P.p.includes(n),pr=PAS_PRO(n),sk=pr.skin&&SKINS.find(s=>s.id===pr.skin);
     const g=gOk?'<span class="okk">&#10003;</span>':open?`<button class="btn y claim" data-pg="${n}">+${PAS_GRATIS(n)}</button>`:`<span class="rw"><i class="coin"></i>${PAS_GRATIS(n)}</span>`;
     const lbl=sk?sk.naam:'<i class="coin"></i>'+pr.munten;
-    const p2=pOk?'<span class="okk">&#10003;</span>':open&&pro()?`<button class="btn m claim" data-pp="${n}">${sk?sk.naam:'+'+pr.munten}</button>`:`<span class="rw lockd">${lbl}</span>`;
+    const p2=pOk?'<span class="okk">&#10003;</span>':open&&pasOpen()?`<button class="btn m claim" data-pp="${n}">${sk?sk.naam:'+'+pr.munten}</button>`:`<span class="rw lockd">${lbl}</span>`;
     return `<div class="pasrow${open?' open':''}"><b>${n}</b><div>${g}</div><div class="prorow">${p2}</div></div>`}).join('');
 }
 // scorekaart
@@ -2937,7 +2957,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v14.7';
+const BOINK_VERSIE='v14.8';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -2949,7 +2969,7 @@ $('grid').addEventListener('click',e=>{
   if(xb){const s=SKINS.find(k=>k.id===xb.dataset.star),n=starsOf(s.id);if(n>=3)return;if(!buy(starPrijs(s,n)))return;save.stars=save.stars||{};save.stars[s.id]=n+1;store();renderShop();return}
   if(sb){const s=SKINS.find(k=>k.id===sb.dataset.skin);
     if(s.pro){if(!pro()){$('sMsg').textContent='Dit poppetje zit in de betaalde versie';return}}
-    else if(s.seizoen&&!save.owned.includes(s.id)){$('sMsg').textContent='Alleen deze maand: vrij te spelen in de seizoenspas';return}
+    else if(s.seizoen&&!save.owned.includes(s.id)){$('sMsg').textContent='Alleen deze maand: vrij te spelen in de seizoenspas (koop de pas voor '+getal(PAS_MUNTEN)+' munten, of gratis met PRO)';return}
     else if(s.lvl&&!save.owned.includes(s.id)){$('sMsg').textContent='Krijg je op level '+s.lvl+'. Haal hem op in je profiel.';return}
     else if(!save.owned.includes(s.id)){if(!buy(s.prijs))return;save.owned.push(s.id)}
     save.skin=s.id}
@@ -3318,7 +3338,7 @@ $('toMis').onclick=()=>openDoel('mis');$('toBek').onclick=()=>openDoel('bek');$(
 document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{dtab=b.dataset.dt;document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('on',x===b));renderDoel()});
 $('pasList').addEventListener('click',e=>{const g=e.target.closest('[data-pg]'),q=e.target.closest('[data-pp]'),P=pas(),t=pasTrede();
   if(g){const n=+g.dataset.pg;if(n>t||P.g.includes(n))return;P.g.push(n);save.coins+=PAS_GRATIS(n)}
-  if(q){const n=+q.dataset.pp;if(n>t||P.p.includes(n)||!pro())return;P.p.push(n);const r=PAS_PRO(n);if(r.skin){if(!save.owned.includes(r.skin))save.owned.push(r.skin)}else save.coins+=r.munten}
+  if(q){const n=+q.dataset.pp;if(n>t||P.p.includes(n)||!pasOpen())return;P.p.push(n);const r=PAS_PRO(n);if(r.skin){if(!save.owned.includes(r.skin))save.owned.push(r.skin)}else save.coins+=r.munten}
   store();tune([523,659,784,1046]);renderPass()});
 /* ================= LIVE RANKING (Supabase) ================= */
 // Hier staan de gegevens van je eigen Supabase-project.
