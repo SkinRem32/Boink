@@ -126,11 +126,13 @@ Staan die erin, dan gebruikt de bouwer automatisch jouw sleutel in plaats van de
 
 De Toren werkt gewoon zonder dit. Wil je ook een lijstje met de beste spelers
 van vandaag, plak dan `supabase/toren.sql` in Supabase → SQL Editor → Run.
-
-Wil je dat vrienden elkaars level, poppetje en stats kunnen zien ("Jij tegen je vriend"),
-plak dan ook `supabase/profiel.sql` in Supabase → SQL Editor → Run. Zonder dit zien
-vrienden alleen elkaars record, score van deze maand en toren van vandaag.
 Eén keer, daarna gaat het vanzelf.
+
+## Optioneel: vriendprofielen ("Jij tegen je vriend")
+
+Wil je dat vrienden elkaars level, poppetje en stats kunnen zien, plak dan ook
+`supabase/profiel.sql` in Supabase → SQL Editor → Run. Zonder dit zien vrienden
+alleen elkaars record, score van deze maand en toren van vandaag.
 
 ## Het spel aanpassen
 
