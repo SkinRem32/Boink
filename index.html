@@ -156,6 +156,21 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .spoorKnop i{width:42px;height:14px;border-radius:999px}
 .spoorKnop.on{border-color:var(--yel);background:#ffc53126}
 .spoorKnop.slot{opacity:.7}.spoorKnop.slot::after{content:'\1F512';position:absolute;top:3px;right:4px;font-size:10px}
+.radVak{position:relative;width:280px;height:280px;flex:none;margin:4px auto 0}
+.radVak canvas{width:280px;height:280px;filter:drop-shadow(0 8px 14px #0009)}
+.radPijl{position:absolute;left:50%;top:-6px;z-index:2;width:0;height:0;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid #fffaf0;filter:drop-shadow(0 2px 0 #1b1340) drop-shadow(0 3px 4px #0008)}
+.radMidden{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #1b1340;cursor:pointer;
+  font:400 19px 'Lilita One',sans-serif;letter-spacing:.5px;color:#1b1340;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc531 60%,#d99a00);box-shadow:0 4px 0 #8a5c00,0 0 0 4px #fffaf055}
+.radMidden:disabled{filter:grayscale(.6) brightness(.8);cursor:default}
+.radMidden.klaar{animation:radPuls 1.2s ease-in-out infinite}
+@keyframes radPuls{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.radUit{min-height:40px;font:400 30px/1.1 'Lilita One',sans-serif;color:#ffe27a;text-shadow:0 3px 0 #b8901c;opacity:0;transform:scale(.5);transition:opacity .2s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.radUit.aan{opacity:1;transform:scale(1)}
+.feestBalk{display:flex;align-items:center;justify-content:center;gap:8px;width:min(90%,330px);margin:2px auto 6px;border:0;border-radius:999px;padding:6px 14px;cursor:default;
+  background:linear-gradient(90deg,#ff4d6d,#ff9f1c,#ffc531,#ff9f1c,#ff4d6d);background-size:200% 100%;animation:feest 3s linear infinite;box-shadow:0 4px 14px #ff4d6d66;color:#1b1340}
+.feestBalk[hidden]{display:none}
+.feestBalk b{font:400 15px 'Lilita One',sans-serif;letter-spacing:.6px}.feestBalk span{font:900 11px Nunito,sans-serif}
+@keyframes feest{to{background-position:-200% 0}}
 /* ===== Vrienden ===== */
 .vrMijn{width:100%;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#ffc5311f,#ffffff08);border:1.5px solid #ffc53155;border-radius:16px;padding:9px 9px 9px 12px}
 .vrMijnL{flex:1;min-width:0;text-align:left}.vrMijnL small{font:900 9.5px Nunito,sans-serif;letter-spacing:1px;opacity:.7}
@@ -633,6 +648,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       </div>
     </div>
     <div class="zij" id="zij">
+      <button class="zijKnop" id="radBtn" aria-label="Rad van fortuin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ffc531" stroke="#1b1340" stroke-width="1.6"/><path d="M12 12 L12 2.5 A9.5 9.5 0 0 1 20.2 7.2 Z" fill="#ff4d6d"/><path d="M12 12 L20.2 7.2 A9.5 9.5 0 0 1 20.2 16.8 Z" fill="#3ddc97"/><path d="M12 12 L20.2 16.8 A9.5 9.5 0 0 1 12 21.5 Z" fill="#4fa3ff"/><path d="M12 12 L12 21.5 A9.5 9.5 0 0 1 3.8 16.8 Z" fill="#b07aff"/><path d="M12 12 L3.8 16.8 A9.5 9.5 0 0 1 3.8 7.2 Z" fill="#ff7a59"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1b1340" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="#fffaf0" stroke="#1b1340" stroke-width="1.4"/></svg><em>Rad</em><i class="dot" id="radDot" hidden></i></button>
       <button class="zijKnop" id="kistBtn" aria-label="PRO-kist"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="10" rx="2" fill="#a8622c" stroke="#1b1340" stroke-width="1.6"/><path d="M3 11 Q3 4 12 4 Q21 4 21 11 Z" fill="#c4783a" stroke="#1b1340" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="4.3" width="4" height="15.5" fill="#ffc531" stroke="#1b1340" stroke-width="1.2"/></svg><em>PRO-kist</em><i class="dot" id="kistDot" hidden></i><span class="zijSlot" id="kistSlot" hidden>&#128274;</span></button>
     </div>
     <div class="menuscroll">
@@ -643,6 +659,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <span class="heroName" id="heroName">Boink</span>
       <span class="heroSub">Tik om te wisselen</span>
     </button>
+    <button class="feestBalk" id="feestBalk" hidden><b>WEEKEND-FEEST</b><span>Dubbele munten in elk potje!</span></button>
     <div class="vandaag" id="vandaag">
       <div class="vkop"><b>VANDAAG</b><b id="vTel"></b></div>
       <div class="vmis" id="vMis"></div>
@@ -830,6 +847,15 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   </div>
 
   <div id="tst" role="status" aria-live="polite"></div>
+  <div class="ov dim" id="radP" hidden>
+    <div class="panel radPanel"><h2>Rad van fortuin</h2>
+      <div class="radVak"><div class="radPijl"></div><canvas id="radCv" width="560" height="560"></canvas><button class="radMidden" id="radDraai">DRAAI</button></div>
+      <div class="radUit" id="radUit"></div>
+      <p class="kistUitleg" id="radUitleg"></p>
+      <button class="btn y" id="radExtra">EXTRA DRAAI</button>
+      <button class="btn" id="radBack">TERUG</button>
+    </div>
+  </div>
   <div class="ov dim" id="kistP" hidden>
     <div class="panel kistPanel"><h2>PRO-kist</h2>
       <div class="kistVak" id="kistVak"><div class="kistStraal"></div><svg viewBox="0 0 120 100" class="kistSvg"><g class="kRomp"><rect x="14" y="44" width="92" height="48" rx="8" fill="#a8622c" stroke="#1b1340" stroke-width="4"/><rect x="14" y="44" width="92" height="12" fill="#8a4c1e"/><rect x="50" y="44" width="20" height="48" fill="#ffc531" stroke="#1b1340" stroke-width="3"/><rect x="54" y="58" width="12" height="14" rx="3" fill="#1b1340"/></g><g class="kDeksel"><path d="M14 46 Q14 14 60 14 Q106 14 106 46 Z" fill="#c4783a" stroke="#1b1340" stroke-width="4" stroke-linejoin="round"/><path d="M50 15 L70 15 L70 46 L50 46 Z" fill="#ffc531" stroke="#1b1340" stroke-width="3"/><path d="M24 34 Q30 22 46 20" fill="none" stroke="#ffffff70" stroke-width="4" stroke-linecap="round"/></g></svg><div class="kistSlotGroot" id="kistSlotGroot">&#128274;</div><div class="kistPrijs" id="kistPrijs"></div></div>
@@ -1001,14 +1027,14 @@ const MAAND_PRIJZEN=[
 //       // level 10 gaat oneindig door; elke 1500 m een nieuwe eindbaas
 const SKINS=[
   {id:'boink', naam:'Boink',    kleur:'#ff7a59',kleur2:'#d9482c',hoed:'',           prijs:0},
-  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:200},
-  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:400},
-  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:700},
-  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:1200},
-  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:2000},
-  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:3200},
-  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:6000,fx:'rook'},
-  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:11000,fx:'glans'},
+  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:300},
+  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:600},
+  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:1000},
+  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:1800},
+  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:3000},
+  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:5000},
+  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:9000,fx:'rook'},
+  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:16000,fx:'glans'},
   {id:'zwartgat',naam:'Zwart Gat',kleur:'#1a0426',kleur2:'#000000',hoed:'',prijs:0,pro:true,fx:'zwartgat'},
   {id:'magma',  naam:'Magma',    kleur:'#6b2410',kleur2:'#140604',hoed:'',prijs:0,pro:true,fx:'magma'},
   {id:'prisma', naam:'Prisma',   kleur:'#ffffff',kleur2:'#8ad4ff',hoed:'',prijs:0,pro:true,fx:'prisma'},
@@ -1024,10 +1050,10 @@ const SKINS=[
 // Upgrades: elk niveau maakt de power-up sterker. basis = prijs van niveau 1, daarna steeds duurder.
 // Vier upgrades van drie stappen. Elke stap moet je echt merken.
 const UPGRADES=[
-  {id:'vlieg',  naam:'Vliegkracht',uitleg:'Jetpack, propeller en raket houden het langer vol', basis:250,max:3},
-  {id:'vuur',   naam:'Vuurkracht', uitleg:'De blaster schiet veel langer',                     basis:300,max:3},
-  {id:'munt',   naam:'Muntenjager',uitleg:'Muntmagneet, en goudkoorts duurt langer',           basis:300,max:3},
-  {id:'redding',naam:'Redding',    uitleg:'Startschild, en vangnetten die je opvangen',        basis:500,max:3}];
+  {id:'vlieg',  naam:'Vliegkracht',uitleg:'Jetpack, propeller en raket houden het langer vol', basis:400,max:3},
+  {id:'vuur',   naam:'Vuurkracht', uitleg:'De blaster schiet veel langer',                     basis:450,max:3},
+  {id:'munt',   naam:'Muntenjager',uitleg:'Muntmagneet, en goudkoorts duurt langer',           basis:450,max:3},
+  {id:'redding',naam:'Redding',    uitleg:'Startschild, en vangnetten die je opvangen',        basis:700,max:3}];
 const UP_GROEI=2.2;
 const DAGBELONINGEN=[50,80,120,180,250,350,600];
 // Weekuitdaging: elke week een andere twist. Iedereen speelt dezelfde wereld.
@@ -1062,7 +1088,7 @@ const PAS_TREDEN=20, PAS_XP=400;
 /* De pas-rij (met de 2 maandpoppetjes) koop je per maand voor munten.
    PRO-spelers krijgen hem elke maand gratis. Als je de hele pas haalt,
    verdien je meer munten terug dan hij kostte. */
-const PAS_MUNTEN=4000;
+const PAS_MUNTEN=6000;
 const PAS_GRATIS=n=>40+n*18;                          // munten op de gratis rij
 const PAS_PRO=n=> n===10 ? {skin:seizoen().a.id}
                 : n===20 ? {skin:seizoen().b.id}
@@ -1148,7 +1174,7 @@ const EN={
   'Naam in de ranglijst':'Name on the leaderboard','Nog geen naam':'No name yet',
   'Opgeslagen. Zo sta je in de ranglijst.':'Saved. This is how you show up on the leaderboard.',
   'Maximaal level':'Max level','Je hebt de hoogste titel. Knap.':'You have the highest title. Well done.',
-  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','PRO-kist':'PRO chest','Munten & PRO':'Coins & PRO','Met PRO staat hier elke dag een kist met 200 tot 1.500 munten klaar.':'With PRO a chest with 200 to 1,500 coins waits here every day.','BEKIJK PRO':'SEE PRO','Morgen staat er weer een nieuwe kist klaar.':'A new chest is waiting tomorrow.','LEUK!':'NICE!','Vandaag al geopend. Over ':'Already opened today. In ',' uur staat er een nieuwe klaar.':' hours a new one is ready.','Jouw kist van vandaag staat klaar. Wat zit erin?':'Your chest for today is ready. What is inside?','OPENEN':'OPEN','JACKPOT!':'JACKPOT!','MUNTEN':'COINS','PRO-sporen':'PRO trails','Kies wat er achter je aan komt':'Pick what follows you','Alleen met PRO':'PRO only','PRO-sporen zijn alleen voor PRO. Kijk bij Munten & PRO.':'PRO trails are for PRO only. Check Coins & PRO.','Spoor gekozen: ':'Trail chosen: ','Regenboog':'Rainbow','Vuur':'Fire','Hartjes':'Hearts','Bubbels':'Bubbles','Goudstof':'Gold dust','Alle sterren! Dit poppetje is helemaal af.':'All stars! This character is complete.','Volgende ster: ':'Next star: ','Gouden naam + PRO-badge':'Golden name + PRO badge','In de ranking, bij je vrienden en in het spel ziet iedereen dat jij PRO bent':'In the ranking, with your friends and in the game, everyone sees you are PRO','Elke dag een PRO-kist':'A PRO chest every day','Elke dag gratis munten: 200 tot wel 1.500':'Free coins every day: 200 up to 1,500','De pas elke maand gratis':'The pass free every month','Elke maand twee nieuwe seizoenspoppetjes, zonder 4.000 munten te betalen':'Two new season characters every month, without paying 4,000 coins','Vier PRO-poppetjes':'Four PRO characters','Zwart Gat, Magma, Prisma en Diamant, meteen van jou':'Black Hole, Magma, Prism and Diamond, yours right away','Zes PRO-sporen':'Six PRO trails','Regenboog, vuur, hartjes, bubbels, goudstof of sterren achter je poppetje':'Rainbow, fire, hearts, bubbles, gold dust or stars behind your character','Nooit meer wachten, en gratis doorgaan na doodgaan':'No more waiting, and free continue after dying','Met PRO klim je niet hoger of sneller. De wereldranglijst blijft voor iedereen eerlijk.':'PRO does not make you climb higher or faster. The world ranking stays fair for everyone.','Naar een ander apparaat':'Move to another device','JOUW VRIENDCODE':'YOUR FRIEND CODE','Kopieer':'Copy','Deel':'Share','Code van je vriend':'Your friend\'s code','Jij en je vrienden':'You and your friends',' vrienden':' friends','1 vriend':'1 friend','Tik op een vriend om alles van hem te zien.':'Tap a friend to see everything about them.',' (jij)':' (you)','Level onbekend':'Level unknown','Nog geen vrienden. Deel je code, of vul hierboven de code van een vriend in. Dan zie je hier wie het hoogst komt.':'No friends yet. Share your code, or enter a friend\'s code above. Then you will see who climbs highest.','Toren vandaag':'Tower today','Eindbazen':'Bosses','Potjes':'Runs','Gelijkspel: ':'Tie: ','Jij wint ':'You win ',' wint ':' wins ','Even ophalen...':'Loading...','Kon de gegevens niet ophalen. Heb je internet?':'Could not load the data. Are you online?',' speelt nog een oude versie. Zodra hij de nieuwe heeft, zie je hier alles.':' is still on an old version. Once they update, you will see everything here.','SPEEL TEGEN ':'PLAY AGAINST ','NOG GEEN SCORE':'NO SCORE YET','Vriend verwijderen':'Remove friend','Zeker weten? Tik nog een keer':'Sure? Tap again',' is verwijderd':' was removed',' staat er nu bij!':' has been added!','Parcours van een vriend':'A friend\'s course','Kreeg je een parcours-code? Speel precies hetzelfde parcours en kijk wie hoger komt.':'Got a course code? Play the exact same course and see who gets higher.','XP: klimmen, eindbazen en missies':'XP: climbing, bosses and missions','Pas vol!':'Pass full!','PAS ACTIEF':'PASS ACTIVE',' + extra munten':' + extra coins','Laatste dag!':'Last day!','Pas helemaal vol!':'Pass complete!','Knap gedaan':'Well done','PAS ACTIEF · gratis met PRO':'PASS ACTIVE · free with PRO',', plus extra munten. Je krijgt meteen alles tot jouw trede.':', plus extra coins. You instantly get everything up to your tier.','Nieuw poppetje: ':'New character: ','Seizoen ':'Season ','TREDE':'TIER','Naar trede ':'To tier ','XP krijg je door te klimmen, eindbazen te verslaan en missies op te halen.':'You get XP by climbing, beating bosses and claiming missions.','ALLES OPHALEN':'CLAIM ALL','SPAARBOEKJE':'COLLECTION','Spaarboekje':'Collection book','Elke maand komen er 2 seizoenspoppetjes bij. Wat je verzamelt, is van jou en kun je altijd blijven gebruiken. Gemist? Volgend jaar in dezelfde maand komt hij terug.':'Every month 2 season characters are added. What you collect is yours to keep and use forever. Missed one? It comes back next year in the same month.',' verzameld':' collected',' dagen te gaan':' days left','PAS ACTIEF · deze maand van jou':'PASS ACTIVE · yours this month','Koop de pas':'Buy the pass',' munten nodig. Speel nog even door, of koop munten in de winkel. Met PRO krijg je de pas gratis.':' more coins needed. Keep playing, or buy coins in the shop. With PRO the pass is free.','De pas is van jou! Haal je beloningen op.':'The pass is yours! Claim your rewards.','PAS':'PASS','GRATIS':'FREE','Deze beloning zit in de pas. Koop de pas bovenaan, dan krijg je hem meteen.':'This reward is in the pass. Buy the pass at the top and you get it right away.','Nog niet zo ver: dit is trede ':'Not there yet: this is tier ','. Blijf klimmen!':'. Keep climbing!','! Hij staat nu ook in je spaarboekje.':'! It is in your collection book now too.','Gemist':'Missed','NU':'NOW',' gekozen!':' selected!','Deze haal je in de seizoenspas van deze maand.':'You can get this one in the season pass of this month.','Gemist. Hij komt terug in ':'Missed. It comes back in ',' · seizoen ':' · season ','Pas · trede 10':'Pass · tier 10','Pas van deze maand: gratis met PRO':'This month\'s pass: free with PRO','Je hebt de pas van deze maand':'You have this month\'s pass','Pas van ':'Pass for ','De rij met ':'The row with ',', plus extra munten. Of gratis met PRO.':', plus extra coins. Or free with PRO.',' munten nodig. Speel nog even door, of koop munten in de winkel.':' more coins needed. Keep playing, or buy coins in the shop.','Alleen deze maand: vrij te spelen in de seizoenspas (koop de pas voor ':'This month only: unlock it in the season pass (buy the pass for ',' munten, of gratis met PRO)':' coins, or free with PRO)','SEIZOEN':'SEASON','Pas · trede 20':'Pass · tier 20','Alleen deze maand: vrij te spelen in de seizoenspas':'This month only: unlock it in the season pass','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
+  'Nieuwe titel: ':'New title: ',' tot de titel ':' to the title ','Beloningen voor je level':'Rewards for your level','Rad van fortuin':'Wheel of fortune','Rad':'Wheel','DRAAI':'SPIN','EXTRA DRAAI':'EXTRA SPIN','Draaien...':'Spinning...','Je hebt nog 2 gratis draaien vandaag.':'You have 2 free spins left today.','Je hebt nog 1 gratis draai vandaag.':'You have 1 free spin left today.','Gratis draai gebruikt. Kijk een reclame voor nog een keer.':'Free spin used. Watch an ad for one more.','Morgen mag je weer draaien.':'You can spin again tomorrow.','WEEKEND-FEEST':'WEEKEND PARTY','Dubbele munten in elk potje!':'Double coins in every run!','WEEKEND-FEEST · 2X MUNTEN':'WEEKEND PARTY · 2X COINS',' (x2 weekend)':' (x2 weekend)','Met PRO staat hier elke dag een kist met munten klaar, soms zelfs een jackpot.':'With PRO a chest of coins waits here every day, sometimes even a jackpot.','Elke dag gratis munten, soms een jackpot':'Free coins every day, sometimes a jackpot','Twee keer draaien':'Spin twice','Elke dag twee gratis draaien aan het rad, zonder reclame':'Two free spins on the wheel every day, no ads','Elke maand twee nieuwe seizoenspoppetjes, zonder munten te betalen':'Two new season characters every month, without paying coins','PRO-kist':'PRO chest','Munten & PRO':'Coins & PRO','Met PRO staat hier elke dag een kist met 200 tot 1.500 munten klaar.':'With PRO a chest with 200 to 1,500 coins waits here every day.','BEKIJK PRO':'SEE PRO','Morgen staat er weer een nieuwe kist klaar.':'A new chest is waiting tomorrow.','LEUK!':'NICE!','Vandaag al geopend. Over ':'Already opened today. In ',' uur staat er een nieuwe klaar.':' hours a new one is ready.','Jouw kist van vandaag staat klaar. Wat zit erin?':'Your chest for today is ready. What is inside?','OPENEN':'OPEN','JACKPOT!':'JACKPOT!','MUNTEN':'COINS','PRO-sporen':'PRO trails','Kies wat er achter je aan komt':'Pick what follows you','Alleen met PRO':'PRO only','PRO-sporen zijn alleen voor PRO. Kijk bij Munten & PRO.':'PRO trails are for PRO only. Check Coins & PRO.','Spoor gekozen: ':'Trail chosen: ','Regenboog':'Rainbow','Vuur':'Fire','Hartjes':'Hearts','Bubbels':'Bubbles','Goudstof':'Gold dust','Alle sterren! Dit poppetje is helemaal af.':'All stars! This character is complete.','Volgende ster: ':'Next star: ','Gouden naam + PRO-badge':'Golden name + PRO badge','In de ranking, bij je vrienden en in het spel ziet iedereen dat jij PRO bent':'In the ranking, with your friends and in the game, everyone sees you are PRO','Elke dag een PRO-kist':'A PRO chest every day','Elke dag gratis munten: 200 tot wel 1.500':'Free coins every day: 200 up to 1,500','De pas elke maand gratis':'The pass free every month','Elke maand twee nieuwe seizoenspoppetjes, zonder 4.000 munten te betalen':'Two new season characters every month, without paying 4,000 coins','Vier PRO-poppetjes':'Four PRO characters','Zwart Gat, Magma, Prisma en Diamant, meteen van jou':'Black Hole, Magma, Prism and Diamond, yours right away','Zes PRO-sporen':'Six PRO trails','Regenboog, vuur, hartjes, bubbels, goudstof of sterren achter je poppetje':'Rainbow, fire, hearts, bubbles, gold dust or stars behind your character','Nooit meer wachten, en gratis doorgaan na doodgaan':'No more waiting, and free continue after dying','Met PRO klim je niet hoger of sneller. De wereldranglijst blijft voor iedereen eerlijk.':'PRO does not make you climb higher or faster. The world ranking stays fair for everyone.','Naar een ander apparaat':'Move to another device','JOUW VRIENDCODE':'YOUR FRIEND CODE','Kopieer':'Copy','Deel':'Share','Code van je vriend':'Your friend\'s code','Jij en je vrienden':'You and your friends',' vrienden':' friends','1 vriend':'1 friend','Tik op een vriend om alles van hem te zien.':'Tap a friend to see everything about them.',' (jij)':' (you)','Level onbekend':'Level unknown','Nog geen vrienden. Deel je code, of vul hierboven de code van een vriend in. Dan zie je hier wie het hoogst komt.':'No friends yet. Share your code, or enter a friend\'s code above. Then you will see who climbs highest.','Toren vandaag':'Tower today','Eindbazen':'Bosses','Potjes':'Runs','Gelijkspel: ':'Tie: ','Jij wint ':'You win ',' wint ':' wins ','Even ophalen...':'Loading...','Kon de gegevens niet ophalen. Heb je internet?':'Could not load the data. Are you online?',' speelt nog een oude versie. Zodra hij de nieuwe heeft, zie je hier alles.':' is still on an old version. Once they update, you will see everything here.','SPEEL TEGEN ':'PLAY AGAINST ','NOG GEEN SCORE':'NO SCORE YET','Vriend verwijderen':'Remove friend','Zeker weten? Tik nog een keer':'Sure? Tap again',' is verwijderd':' was removed',' staat er nu bij!':' has been added!','Parcours van een vriend':'A friend\'s course','Kreeg je een parcours-code? Speel precies hetzelfde parcours en kijk wie hoger komt.':'Got a course code? Play the exact same course and see who gets higher.','XP: klimmen, eindbazen en missies':'XP: climbing, bosses and missions','Pas vol!':'Pass full!','PAS ACTIEF':'PASS ACTIVE',' + extra munten':' + extra coins','Laatste dag!':'Last day!','Pas helemaal vol!':'Pass complete!','Knap gedaan':'Well done','PAS ACTIEF · gratis met PRO':'PASS ACTIVE · free with PRO',', plus extra munten. Je krijgt meteen alles tot jouw trede.':', plus extra coins. You instantly get everything up to your tier.','Nieuw poppetje: ':'New character: ','Seizoen ':'Season ','TREDE':'TIER','Naar trede ':'To tier ','XP krijg je door te klimmen, eindbazen te verslaan en missies op te halen.':'You get XP by climbing, beating bosses and claiming missions.','ALLES OPHALEN':'CLAIM ALL','SPAARBOEKJE':'COLLECTION','Spaarboekje':'Collection book','Elke maand komen er 2 seizoenspoppetjes bij. Wat je verzamelt, is van jou en kun je altijd blijven gebruiken. Gemist? Volgend jaar in dezelfde maand komt hij terug.':'Every month 2 season characters are added. What you collect is yours to keep and use forever. Missed one? It comes back next year in the same month.',' verzameld':' collected',' dagen te gaan':' days left','PAS ACTIEF · deze maand van jou':'PASS ACTIVE · yours this month','Koop de pas':'Buy the pass',' munten nodig. Speel nog even door, of koop munten in de winkel. Met PRO krijg je de pas gratis.':' more coins needed. Keep playing, or buy coins in the shop. With PRO the pass is free.','De pas is van jou! Haal je beloningen op.':'The pass is yours! Claim your rewards.','PAS':'PASS','GRATIS':'FREE','Deze beloning zit in de pas. Koop de pas bovenaan, dan krijg je hem meteen.':'This reward is in the pass. Buy the pass at the top and you get it right away.','Nog niet zo ver: dit is trede ':'Not there yet: this is tier ','. Blijf klimmen!':'. Keep climbing!','! Hij staat nu ook in je spaarboekje.':'! It is in your collection book now too.','Gemist':'Missed','NU':'NOW',' gekozen!':' selected!','Deze haal je in de seizoenspas van deze maand.':'You can get this one in the season pass of this month.','Gemist. Hij komt terug in ':'Missed. It comes back in ',' · seizoen ':' · season ','Pas · trede 10':'Pass · tier 10','Pas van deze maand: gratis met PRO':'This month\'s pass: free with PRO','Je hebt de pas van deze maand':'You have this month\'s pass','Pas van ':'Pass for ','De rij met ':'The row with ',', plus extra munten. Of gratis met PRO.':', plus extra coins. Or free with PRO.',' munten nodig. Speel nog even door, of koop munten in de winkel.':' more coins needed. Keep playing, or buy coins in the shop.','Alleen deze maand: vrij te spelen in de seizoenspas (koop de pas voor ':'This month only: unlock it in the season pass (buy the pass for ',' munten, of gratis met PRO)':' coins, or free with PRO)','SEIZOEN':'SEASON','Pas · trede 20':'Pass · tier 20','Alleen deze maand: vrij te spelen in de seizoenspas':'This month only: unlock it in the season pass','Klaar!':'Ready!',' en een nieuw poppetje: ':' and a new character: ',' · beloning in je profiel':' · reward in your profile','Krijg je op level ':'You get this at level ','. Haal hem op in je profiel.':'. Claim it in your profile.',' XP krijg je door te klimmen, missies op te halen en eindbazen te verslaan.':' You get XP by climbing, claiming missions and beating bosses.',' levels':' levels',' level':' level',
   'Beginner':'Beginner','Springer':'Jumper','Klimmer':'Climber',
   'Wolkenloper':'Cloud Walker','Sterrenjager':'Star Hunter','Gatreiziger':'Hole Traveller','Mythe':'Myth',' · Je verslaat ':' · You beat ',' m tot ':' m to ',' · Nog ':' · Still ','Kopieer code':'Copy code','Uitnodiging':'Invite','Speel':'Race',
   'Code gekopieerd. Plak hem maar in een appje.':'Code copied. Paste it into a message.',
@@ -1257,6 +1283,9 @@ if(!save.bek2){const st0=save.st||{};save.bek=PRESTATIES.filter(b=>(st0[b.stat]|
 if(!save.lxp2){const st=save.st||{};
   save.lxp=Math.max(save.lxp||0,Math.round((st.potjes||0)*35+(st.baas||0)*20+(save.best||0)/10));
   save.lxp2=1;store();}
+/* De prijzen zijn eenmalig omhoog gegaan (ongeveer x1,5). Wie al munten
+   had gespaard, krijgt er net zo veel bij, zodat niemand erop achteruit gaat. */
+if(!save.prijs3){save.coins=Math.round((save.coins||0)*1.5);save.prijs3=1;store();}
 /* "Totaal geklommen" werd pas later bijgehouden. Je hebt in elk geval je
    record geklommen, dus daar beginnen we minimaal mee. */
 if(!save.mtr1){save.st=save.st||{};save.st.meters=Math.max(save.st.meters||0,save.best||0);save.mtr1=1;store();}
@@ -1274,7 +1303,10 @@ const skin=()=>{const s=SKINS.find(s=>s.id===save.skin)||SKINS[0];return s.pro&&
 const mAt=y=>(START_Y-y)/10,yAt=m=>START_Y-m*10;
 const today=()=>new Date().toISOString().slice(0,10);
 const datumDelen=()=>{const t=today();return{jaar:+t.slice(0,4),maand:+t.slice(5,7),dag:+t.slice(8,10)}};
-const addCoins=n=>{const v=Math.ceil(n*(fever>0?2:1)*(starsOf(skin().id)>=3?1.1:1));save.coins+=v;coinsRun+=v;return v};
+/* Weekend-feest: zaterdag en zondag dubbele munten in je potjes. */
+const isWeekend=()=>{const d=new Date().getDay();return d===0||d===6};
+const muntKeer=()=>isWeekend()?2:1;
+const addCoins=n=>{const v=Math.ceil(n*(fever>0?2:1)*(starsOf(skin().id)>=3?1.1:1)*muntKeer());save.coins+=v;coinsRun+=v;return v};
 
 /* ---- fases (oneindig) ---- */
 const segs=[];
@@ -1331,7 +1363,7 @@ function renderDaily(){
 function claimDaily(){
   const d=daily();if(d.klaar)return;
   let extra='';save.coins+=DAGBELONINGEN[d.dag-1];
-  if(d.dag===7){const free=SKINS.filter(s=>!s.pro&&!save.owned.includes(s.id));if(free.length){const s=free[Math.floor(Math.random()*free.length)];save.owned.push(s.id);extra=' + '+s.naam+'!'}else save.coins+=500}
+  if(d.dag===7){const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!s.lvl&&!save.owned.includes(s.id));if(free.length){const s=free[Math.floor(Math.random()*free.length)];save.owned.push(s.id);extra=' + '+s.naam+'!'}else save.coins+=500}
   save.reeks={laatst:today(),dag:d.dag};store();tune([523,659,784,1046,1318]);renderDaily();$('dayNote').textContent='Opgehaald'+extra+' Kom morgen terug!';
 }
 /* ---- De Dagelijkse Toren ----
@@ -1643,7 +1675,7 @@ $('bpBack').onclick=showMenu;
 /* ================= PRO-KIST =================
    Elke dag een gratis kist voor PRO-spelers. Gratis spelers zien hem op
    slot, zodat ze weten wat PRO ze zou geven. k = kans in procenten. */
-const KIST_PRIJZEN=[{m:200,k:40},{m:300,k:25},{m:500,k:20},{m:800,k:10},{m:1500,k:5,groot:true}];
+const KIST_PRIJZEN=[{m:100,k:40},{m:150,k:25},{m:250,k:20},{m:400,k:10},{m:1000,k:5,groot:true}];
 const kistVandaag=()=>save.kist===today();
 function trekKist(){let r=Math.random()*100;for(const pz of KIST_PRIJZEN){if((r-=pz.k)<0)return pz}return KIST_PRIJZEN[0]}
 function updKist(){
@@ -1657,7 +1689,7 @@ function renderKist(open,prijs){
   $('kistPrijs').innerHTML=prijs?('+'+getal(prijs.m)+'<small>'+(prijs.groot?'JACKPOT!':'MUNTEN')+'</small>'):'';
   $('kistKansen').innerHTML=KIST_PRIJZEN.map(pz=>`<span class="${pz.groot?'groot':''}"><i class="coin"></i> ${getal(pz.m)}</span>`).join('');
   const k=$('kistOpen');k.hidden=false;
-  if(!heeft){$('kistUitleg').textContent='Met PRO staat hier elke dag een kist met 200 tot 1.500 munten klaar.';k.textContent='BEKIJK PRO';k.className='btn y'}
+  if(!heeft){$('kistUitleg').textContent='Met PRO staat hier elke dag een kist met munten klaar, soms zelfs een jackpot.';k.textContent='BEKIJK PRO';k.className='btn y'}
   else if(prijs){$('kistUitleg').textContent='Morgen staat er weer een nieuwe kist klaar.';k.textContent='LEUK!';k.className='btn m'}
   else if(al){const u=24-new Date().getHours();$('kistUitleg').textContent='Vandaag al geopend. Over '+u+(u===1?' uur':' uur')+' staat er een nieuwe klaar.';k.hidden=true}
   else{$('kistUitleg').textContent='Jouw kist van vandaag staat klaar. Wat zit erin?';k.textContent='OPENEN';k.className='btn y'}
@@ -1674,6 +1706,64 @@ $('kistOpen').onclick=()=>{
   setTimeout(()=>{renderKist(true,pz);tune(pz.groot?[523,659,784,1046,1318,1568]:[523,659,784,1046]);buzz(pz.groot?[60,40,60,40,120]:[40,30,60]);updKist();if($('mCoins'))$('mCoins').textContent=save.coins},600);
 };
 $('kistBack').onclick=showMenu;
+/* ================= RAD VAN FORTUIN =================
+   Elke dag 1 keer gratis draaien, en 1 keer extra met een reclame.
+   PRO draait 2 keer gratis. w = hoe groot het vak is (en dus de kans). */
+const RAD=[{m:50,w:20,kl:'#4fa3ff'},{m:300,w:10,kl:'#ff4d6d'},{m:100,w:20,kl:'#3ddc97'},{m:500,w:7,kl:'#ffc531'},
+           {m:150,w:15,kl:'#b07aff'},{m:1000,w:3,kl:'#fff3b0',groot:true},{m:200,w:15,kl:'#ff7a59'},{xp:100,w:10,kl:'#7fe3ff'}];
+const RAD_TOT=RAD.reduce((a,b)=>a+b.w,0);
+function rad(){if(!save.rad||save.rad.dag!==today())save.rad={dag:today(),n:0,ad:false};return save.rad}
+const radGratis=()=>pro()?2:1;
+const radKan=()=>rad().n<radGratis();
+function updRad(){const d=$('radDot');if(d)d.hidden=!radKan();const b=$('radBtn');if(b)b.classList.toggle('klaar',radKan())}
+let radHoek=0,radBezig=false;
+function tekenRad(){
+  const c=$('radCv');if(!c)return;const k=c.getContext('2d'),R=c.width/2;
+  k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);k.translate(R,R);k.rotate(radHoek);
+  let a=-Math.PI/2;
+  for(const v of RAD){const b=a+v.w/RAD_TOT*Math.PI*2;
+    k.beginPath();k.moveTo(0,0);k.arc(0,0,R-14,a,b);k.closePath();k.fillStyle=v.kl;k.fill();
+    k.strokeStyle='#1b1340';k.lineWidth=5;k.stroke();
+    k.save();k.rotate((a+b)/2);k.textAlign='right';k.fillStyle='#1b1340';
+    const t=v.xp?v.xp+' XP':String(v.m);k.font=(v.w<5?'30px':'38px')+' "Lilita One",sans-serif';
+    k.fillText(t,R-40,13);k.restore();a=b}
+  k.beginPath();k.arc(0,0,R-14,0,7);k.lineWidth=12;k.strokeStyle='#1b1340';k.stroke();
+  // lampjes rond het rad
+  for(let i=0;i<24;i++){const h=i/24*Math.PI*2;k.beginPath();k.arc(Math.cos(h)*(R-7),Math.sin(h)*(R-7),5,0,7);k.fillStyle=(i+Math.floor(time*6))%2?'#fff3b0':'#ffc531';k.fill()}
+}
+function renderRad(){
+  const r=rad(),over=radGratis()-r.n;
+  $('radDraai').disabled=radBezig||over<=0;$('radDraai').classList.toggle('klaar',over>0&&!radBezig);
+  const ex=$('radExtra');ex.hidden=pro()||over>0||r.ad||radBezig;
+  $('radUitleg').textContent=radBezig?'Draaien...':over>0?(over===2?'Je hebt nog 2 gratis draaien vandaag.':'Je hebt nog 1 gratis draai vandaag.'):(!pro()&&!r.ad?'Gratis draai gebruikt. Kijk een reclame voor nog een keer.':'Morgen mag je weer draaien.');
+  tekenRad();
+}
+let radLus=0;
+function openRad(){$('radUit').classList.remove('aan');renderRad();show('radP');clearInterval(radLus);radLus=setInterval(()=>{if($('radP').hidden){clearInterval(radLus);return}if(!radBezig)tekenRad()},160)}
+function trekRad(){let r=Math.random()*RAD_TOT;for(let i=0;i<RAD.length;i++){if((r-=RAD[i].w)<0)return i}return 0}
+function draaiRad(){
+  if(radBezig)return;radBezig=true;$('radUit').classList.remove('aan');
+  const i=trekRad();let a=0;for(let j=0;j<i;j++)a+=RAD[j].w;
+  const midden=(a+RAD[i].w*(.2+Math.random()*.6))/RAD_TOT*Math.PI*2;   // ergens in het vak, niet precies op de rand
+  const start=radHoek,doel=Math.ceil(start/(Math.PI*2))*Math.PI*2+Math.PI*2*5-midden;
+  const T=4200,t0=performance.now();let laatsteVak=-1;
+  renderRad();
+  const stap=nu=>{const f=Math.min(1,(nu-t0)/T),e=1-Math.pow(1-f,4);radHoek=start+(doel-start)*e;tekenRad();
+    // tikje bij elk vak dat langs de pijl komt
+    const onder=((-radHoek)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)/(Math.PI*2)*RAD_TOT;let acc=0,vak=0;for(let j=0;j<RAD.length;j++){acc+=RAD[j].w;if(onder<acc){vak=j;break}}
+    if(vak!==laatsteVak){laatsteVak=vak;snd(900,.03,'square',.03,700)}
+    if(f<1)requestAnimationFrame(stap);else klaar()};
+  requestAnimationFrame(stap);
+  const klaar=()=>{radBezig=false;const v=RAD[i];
+    if(v.xp){addXP(v.xp);$('radUit').textContent='+'+v.xp+' XP'}else{save.coins+=v.m;$('radUit').textContent='+'+getal(v.m)+(v.groot?' JACKPOT!':' munten')}
+    store();$('radUit').classList.add('aan');tune(v.groot?[523,659,784,1046,1318,1568]:[523,659,784,1046]);buzz(v.groot?[60,40,60,40,120]:[40,30,60]);
+    if($('mCoins'))$('mCoins').textContent=save.coins;renderRad();updRad()};
+}
+$('radBtn').onclick=openRad;
+$('radDraai').onclick=()=>{if(radBezig||!radKan())return;rad().n++;store();draaiRad()};
+$('radExtra').onclick=()=>{const r=rad();if(r.ad||pro()||radBezig)return;
+  reclame(5,()=>{r.ad=true;store();show('radP');draaiRad()})};
+$('radBack').onclick=showMenu;
 function openWinkel(t){tab=t||'skins';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));showShop('menu')}
 /* Eén plek voor meldingen: een wolkje bovenin, zodat een bericht nooit
    meer achter een knop onderin verdwijnt. De oude meldingsregels in de
@@ -2013,7 +2103,7 @@ function land(pl){
      en loopt je reeks op. Mis je het randje, dan begint de reeks opnieuw. */
   if(pl.type!=='grond'){
     const d=Math.min(p.x-pl.x,pl.x+pl.w-p.x),grens=Math.min(16,pl.w*.22);
-    if(d<grens){randReeks++;randRun++;const bon=Math.min(6,1+randReeks);
+    if(d<grens){randReeks++;randRun++;const bon=Math.min(6,1+randReeks)*muntKeer();
       save.coins+=bon;coinsRun+=bon;
       txt.push(pop('RANDJE!'+(randReeks>1?' x'+randReeks:'')+'  +'+bon,p.x,p.y-44,true,'#7fe3ff'));
       snd(880,.12,'triangle',.05,1500);if(randReeks>=3)buzz(18);
@@ -2052,10 +2142,12 @@ function die(cause){
   levelXP(geklommen/10-geklommen/25+10);
   life('meters',geklommen);
   /* Hoogte levert munten op. Het spel gaat over hoog komen, dus dat hoort
-     het meeste te betalen. 1 munt per 10 meter die je echt geklommen bent. */
+     het meeste te betalen. 1 munt per 20 meter die je echt geklommen bent.
+     In het weekend (weekend-feest) telt alles dubbel. */
   let bonus=0;
-  if(normal&&geklommen>0)bonus+=Math.floor(geklommen/10);
+  if(normal&&geklommen>0)bonus+=Math.floor(geklommen/20);
   if(rec)bonus+=100;                       // je eigen record verbeterd
+  bonus*=muntKeer();
   if(bonus>0){save.coins+=bonus;coinsRun+=bonus}
   if(normal&&startLvl===1&&h>((save.ghost&&save.ghost.h)||0)&&ghostRec.length>4)save.ghost={h,pts:ghostRec};
   let extra='';
@@ -2083,7 +2175,7 @@ function die(cause){
   else{const sgn=segAt(Math.max(0,save.best));el.className='medal none';el.innerHTML='Wereld '+lvl(sgn)+'<br><small>bereikt</small>'}
   const sg=segAt(Math.max(0,height));
   const nx=segs[segs.indexOf(sg)+1]||segAt(sg.end);
-  $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+(bonus>0?' · hoogtebonus +'+bonus:'')+extra;
+  $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+' · +'+coinsRun+' munten'+(isWeekend()?' (x2 weekend)':'')+(bonus>0?' · hoogtebonus +'+bonus:'')+extra;
   toonLevelNaPotje();
   $('dNote').textContent=vanafNul?'':'Oefenpotje: telt niet voor je record.';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Wereld '+lvl(nx)+' ':'Volgende: Wereld '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
   $('toLive').hidden=!!save.naam||!liveAan()||h<1;
@@ -3159,6 +3251,7 @@ function draw(){
     ctx.textAlign='left';ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(12,15,74,26,13);ctx.fill();
     const cg=ctx.createRadialGradient(22,25,1,25,28,8);cg.addColorStop(0,'#fff1a8');cg.addColorStop(1,'#e0a000');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(25,28,7.5,0,7);ctx.fill();
     outlined(save.coins,37,34,15,'#ffc531',2.6);
+    if(isWeekend()){ctx.font='12px "Lilita One",sans-serif';const mw=ctx.measureText(String(save.coins)).width;const xx=Math.max(92,37+mw+8);ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(xx,20,26,16,8);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',xx+13,32);ctx.textAlign='left'}
     if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.fillText('PRO',14,54)}
     if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.fillText('RANDJE x'+randReeks,14,pro()?68:56)}
     if(p.shield>0){ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(98,17);ctx.lineTo(108,21);ctx.lineTo(107,32);ctx.lineTo(98,38);ctx.lineTo(89,32);ctx.lineTo(88,21);ctx.closePath();ctx.fill();ctx.stroke()}
@@ -3222,7 +3315,8 @@ function toX(e){const r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.w
 const fingers=new Map();
 function steer(){let d=0,t=-1;for(const f of fingers.values())if(f.t>t){t=f.t;d=f.d}d=d||keyDir;return state==='play'&&modNow().spiegel?-d:d}
 let tapFx=0,tapT=0;
-function begin(){playStart=time;state='play';$('pauseBtn').hidden=false;jump(1);banner=startLvl>1?{t:2.6,k:'START IN WERELD '+startLvl,s:FASEN[startLvl-1].naam}:{t:2.6,k:'WERELD 1 · '+FASEN.length+' werelden te gaan',s:FASEN[0].naam}}
+function begin(){playStart=time;state='play';$('pauseBtn').hidden=false;jump(1);banner=startLvl>1?{t:2.6,k:'START IN WERELD '+startLvl,s:FASEN[startLvl-1].naam}:{t:2.6,k:'WERELD 1 · '+FASEN.length+' werelden te gaan',s:FASEN[0].naam};
+  if(isWeekend())banner={t:2.6,k:'WEEKEND-FEEST · 2X MUNTEN',s:banner.s}}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();
   if(state==='dead'){if(deadT>1&&!$('dead').hidden)again();return}
   if(state==='ready')begin();
@@ -3252,7 +3346,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP'];
+const OVS=['radP','kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false,xpRun=0,lvlBijStart=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();xpRun=0;lvlBijStart=spelerLevel().L;readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -3268,7 +3362,7 @@ $('pauseBtn').onclick=pause;
 $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
 $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-function showMenu(){readyY=START_Y;reset();state='menu';show('menu');tekenLevelKnop();updPasDot();updKist();
+function showMenu(){readyY=START_Y;reset();state='menu';show('menu');tekenLevelKnop();updPasDot();updKist();updRad();$('feestBalk').hidden=!isWeekend();
   $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);$('mWorldsMax').textContent=FASEN.length;{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
     $('torenBtn').textContent=over?'Naar de toren \u00b7 nog '+over:!d.klaar?'Beloning ophalen!':'Bekijk de stand';
     $('uitdSub').textContent=over?(lang==='en'?'Tower: '+over+' of '+TOREN_POG+' left':'Toren: nog '+over+' van '+TOREN_POG):!d.klaar?'Beloning klaar!':'Vandaag gespeeld';}
@@ -3315,10 +3409,10 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
    prijs  = wat er op de knop staat
    ============================================================ */
 const MUNTPAKKETTEN=[
-  {code:'munten_700',   munten:700,   prijs:'\u20AC 0,99'},
-  {code:'munten_2300',  munten:2300,  prijs:'\u20AC 2,99', extra:'+9% extra'},
-  {code:'munten_5000',  munten:5000,  prijs:'\u20AC 5,99', extra:'+18% extra', best:true},
-  {code:'munten_11000', munten:11000, prijs:'\u20AC 11,99',extra:'+30% extra'}];
+  {code:'munten_1500',  munten:1500,  prijs:'\u20AC 0,99'},
+  {code:'munten_5000',  munten:5000,  prijs:'\u20AC 2,99', extra:'+12% extra'},
+  {code:'munten_11000', munten:11000, prijs:'\u20AC 5,99', extra:'+22% extra', best:true},
+  {code:'munten_25000', munten:25000, prijs:'\u20AC 11,99',extra:'+40% extra'}];
 const PRO_CODE='boink_pro', PRO_PRIJS='\u20AC 4,99';
 
 /* De bijzondere poppetjes bewegen. Teken ze in de winkel een paar keer per
@@ -3349,8 +3443,9 @@ function koopMunten(code){
 }
 const PRO_VOORDELEN=[
   {t:'Gouden naam + PRO-badge',   u:'In de ranking, bij je vrienden en in het spel ziet iedereen dat jij PRO bent'},
-  {t:'Elke dag een PRO-kist',     u:'Elke dag gratis munten: 200 tot wel 1.500'},
-  {t:'De pas elke maand gratis',  u:'Elke maand twee nieuwe seizoenspoppetjes, zonder 4.000 munten te betalen'},
+  {t:'Elke dag een PRO-kist',     u:'Elke dag gratis munten, soms een jackpot'},
+  {t:'Twee keer draaien',         u:'Elke dag twee gratis draaien aan het rad, zonder reclame'},
+  {t:'De pas elke maand gratis',  u:'Elke maand twee nieuwe seizoenspoppetjes, zonder munten te betalen'},
   {t:'Vier PRO-poppetjes',        u:'Zwart Gat, Magma, Prisma en Diamant, meteen van jou'},
   {t:'Zes PRO-sporen',            u:'Regenboog, vuur, hartjes, bubbels, goudstof of sterren achter je poppetje'},
   {t:'Geen reclame',              u:'Nooit meer wachten, en gratis doorgaan na doodgaan'}];
@@ -3422,7 +3517,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v16.1';
+const BOINK_VERSIE='v16.2';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -4067,7 +4162,7 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
                  weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',kaartP:'kaartBack',
-                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack'};
+                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack',radP:'radBack'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
   const o=openScherm(); if(!o)return false;
