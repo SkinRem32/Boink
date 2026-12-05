@@ -36,6 +36,10 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
 bewerk('android/variables.gradle', [
   ['compileSdk 35', /compileSdkVersion\s*=\s*\d+/, 'compileSdkVersion = 35'],
   ['targetSdk 35',  /targetSdkVersion\s*=\s*\d+/,  'targetSdkVersion = 35'],
+  ['minSdk 23 (Android 6, nodig voor Google Play-aankopen)', /minSdkVersion\s*=\s*\d+/, 'minSdkVersion = 23'],
+]);
+bewerk('android/gradle.properties', [
+  ['stil over sdk 35', /$/, '\nandroid.suppressUnsupportedCompileSdk=35\n'],
 ]);
 
 // 1b. AdMob: de app-code moet in het manifest staan, anders start de app niet.
