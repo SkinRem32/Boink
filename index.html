@@ -379,6 +379,19 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .mis .claim{width:auto;min-height:44px;font-size:18px;padding:0 14px}
 .mis .rw{display:inline-flex;align-items:center;gap:5px;color:var(--yel);font-weight:900}
 .okk{font-weight:900;color:var(--mint);font-size:13px}
+.mis.bek{grid-template-columns:auto 1fr auto}
+.bekMed{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,#ffffff88,transparent 45%),var(--k);border:2px solid #00000044;box-shadow:inset 0 -3px 0 #0000002e}
+.mis.bek:not(.op) .bekMed{filter:grayscale(.85) brightness(.75)}
+.mis.bek.op{opacity:1;border:1.5px solid #ffc53155;background:linear-gradient(90deg,#ffc5311a,#ffffff0a)}
+.mis.bek.op .bar,.mis.bek.op .bar+small{display:none}
+.mis.bek .bekKlaar{color:var(--mint);font-weight:900;font-size:12px}
+.bekNiv{display:inline-block!important;margin-left:6px;padding:1px 7px;border-radius:99px;background:#ffffff18;font-size:10px!important;letter-spacing:.4px;text-transform:uppercase;vertical-align:2px}
+.mis.bek.goud .bekNiv{background:#ffc53133;color:#ffd96a}.mis.bek.pro .bekNiv{background:#c48aff33;color:#dcb8ff}
+.mis.bek.slot{opacity:.78}
+.proSlot{padding:6px 12px!important;font-size:12px!important;margin-top:4px;min-height:0!important}
+.mis.proMis{border:1.5px solid #c48aff88;background:linear-gradient(90deg,#c48aff26,#ffffff0a)}
+.mis.proMis .proTag2{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;background:#c48aff;color:#1b1340;font-size:10px;font-weight:900;vertical-align:2px}
 #monthBox[hidden],.rk[hidden]{display:none!important}
 .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
 .day{position:relative;background:#ffffff12;border:2px solid #ffffff20;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -532,6 +545,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   background:linear-gradient(90deg,#3ddc9733,#3ddc9711);border:1.5px solid #3ddc9788;color:#bfffe3;font:900 13px Nunito,sans-serif;animation:belPop .45s cubic-bezier(.2,1.4,.4,1) both .5s}
 .dlvlBel[hidden]{display:none}
 #dRij[hidden]{display:none}
+.dPw{font-size:12px!important;opacity:.75;margin-top:-2px!important}
+.dPw[hidden]{display:none}
 .dlvlBel i{font-style:normal;font-size:18px;opacity:.8}
 @keyframes belPop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 .medal .mw{display:block;font-size:17px;line-height:1}
@@ -743,6 +758,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       </div>
       <div class="dMunt" id="dMunt"><i class="coin"></i><b id="dMuntN">+0</b><span id="dMuntX"></span></div>
       <p class="line" id="dInfo"></p>
+      <p class="line dPw" id="dPw" hidden></p>
       <div class="dlvl" id="dLvl">
         <div class="dlvlKop"><b id="dLvlNr">Level 1</b><span id="dLvlTitel">Beginner</span><em id="dLvlXp">+0 XP</em></div>
         <div class="dlvlBar"><i id="dLvlBar"></i></div>
@@ -1124,6 +1140,7 @@ const MISSIES=[
   {stat:'combo',     tekst:'Haal een combo van {n}',       doelen:[2,3,5],max:true}];
 const MIS_VERSIE=MISSIES.map(m=>m.stat).join(',');
 const MISSIE_BELONING=[40,80,150];
+const PRO_MISSIE_BELONING=300, PRO_MISSIE_XP=100;
 // Maandklassement: beloningen (worden echt uitgedeeld zodra het online klassement er is)
 const MAAND_PRIJZEN=[
   {plek:'#1',     prijs:'Kampioen-poppetje + 5000 munten + gouden naam'},
@@ -1133,14 +1150,14 @@ const MAAND_PRIJZEN=[
 //       // level 10 gaat oneindig door; elke 1500 m een nieuwe eindbaas
 const SKINS=[
   {id:'boink', naam:'Boink',    kleur:'#ff7a59',kleur2:'#d9482c',hoed:'',           prijs:0},
-  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:300},
-  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:600},
-  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:1000},
-  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:1800},
-  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:3000},
-  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:5000},
-  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:12000,fx:'rook'},
-  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:25000,fx:'glans'},
+  {id:'mint',  naam:'Minty',    kleur:'#4fe0a4',kleur2:'#1f9e68',hoed:'kuif',       prijs:500},
+  {id:'skate', naam:'Skater',   kleur:'#5aa8ff',kleur2:'#2a6fd6',hoed:'pet',        prijs:1000},
+  {id:'dj',    naam:'DJ',       kleur:'#b07aff',kleur2:'#7a3fd6',hoed:'koptelefoon',prijs:2000},
+  {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:3500},
+  {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:6000},
+  {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:10000},
+  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:22000,fx:'rook'},
+  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:38000,fx:'glans'},
   {id:'zwartgat',naam:'Zwart Gat',kleur:'#1a0426',kleur2:'#000000',hoed:'',prijs:0,pro:true,fx:'zwartgat'},
   {id:'magma',  naam:'Magma',    kleur:'#6b2410',kleur2:'#140604',hoed:'',prijs:0,pro:true,fx:'magma'},
   {id:'prisma', naam:'Prisma',   kleur:'#ffffff',kleur2:'#8ad4ff',hoed:'',prijs:0,pro:true,fx:'prisma'},
@@ -1177,29 +1194,54 @@ const PARAPLU_TIJD=5, SCHOENEN_TIJD=6, HELM_TIJD=10, KAMER_TIJD=4;
 // Bekers. Niet "doe hetzelfde maar vaker", maar "speel eens anders".
 // stat = wat er geteld wordt, doel = hoeveel, beloning = munten
 const PRESTATIES=[
-  {naam:'Eerste sprong',   stat:'hoog',      doel:300,  beloning:50,  uitleg:'Haal 300 m'},
-  {naam:'Baasbreker',      stat:'baas',      doel:1,    beloning:100, uitleg:'Versla je eerste eindbaas'},
-  {naam:'Koorddanser',     stat:'randreeks', doel:5,    beloning:250, uitleg:'5 keer op rij op het randje landen'},
-  {naam:'Acrobaat',        stat:'rand',      doel:250,  beloning:500, uitleg:'250 randje-landingen in totaal'},
-  {naam:'Puurist',         stat:'puur',      doel:1000, beloning:400, uitleg:'1000 m halen zonder één power-up'},
-  {naam:'Geen schrammetje',stat:'schoonbaas',doel:3,    beloning:500, uitleg:'3 eindbazen verslaan zonder zelf een klap te krijgen'},
-  {naam:'Sprinter',        stat:'sprint',    doel:1000, beloning:350, uitleg:'1000 m binnen één minuut'},
-  {naam:'Nachtvlinder',    stat:'geenplet',  doel:3300, beloning:600, uitleg:'Het Noorderlicht halen zonder één monster te pletten'},
-  {naam:'Scherpschutter',  stat:'schiet',    doel:50,   beloning:300, uitleg:'50 monsters kapotschieten'},
-  {naam:'Schatzoeker',     stat:'kist',      doel:10,   beloning:300, uitleg:'10 schatkisten openen'},
-  {naam:'Ruimtereiziger',  stat:'hoog',      doel:5200, beloning:600, uitleg:'De Ruimte halen'},
-  {naam:'Het Zwarte Gat',  stat:'hoog',      doel:7800, beloning:1500,uitleg:'Het Zwarte Gat halen'}];
+  // niveau: brons, zilver, goud of pro. Bekers met dezelfde stat horen bij elkaar.
+  {naam:'Eerste sprong',      stat:'hoog',      doel:300,  beloning:50,  niveau:'brons', uitleg:'Haal 300 m'},
+  {naam:'Wolkenkrabber',      stat:'hoog',      doel:1500, beloning:200, niveau:'zilver',uitleg:'Haal 1500 m'},
+  {naam:'Ruimtereiziger',     stat:'hoog',      doel:5200, beloning:600, niveau:'goud',  uitleg:'De Ruimte halen'},
+  {naam:'Het Zwarte Gat',     stat:'hoog',      doel:7800, beloning:1500,niveau:'goud',  uitleg:'Het Zwarte Gat halen'},
+  {naam:'Baasbreker',         stat:'baas',      doel:1,    beloning:100, niveau:'brons', uitleg:'Versla je eerste eindbaas'},
+  {naam:'Bazenjager',         stat:'baas',      doel:10,   beloning:300, niveau:'zilver',uitleg:'Versla 10 eindbazen'},
+  {naam:'Bazenbaas',          stat:'baas',      doel:50,   beloning:800, niveau:'goud',  uitleg:'Versla 50 eindbazen'},
+  {naam:'Geen schrammetje',   stat:'schoonbaas',doel:3,    beloning:400, niveau:'zilver',uitleg:'3 eindbazen verslaan zonder zelf een klap te krijgen'},
+  {naam:'Onaantastbaar',      stat:'schoonbaas',doel:15,   beloning:900, niveau:'goud',  uitleg:'15 eindbazen verslaan zonder een klap te krijgen'},
+  {naam:'Op het randje',      stat:'randreeks', doel:3,    beloning:80,  niveau:'brons', uitleg:'3 keer op rij op het randje landen'},
+  {naam:'Koorddanser',        stat:'randreeks', doel:5,    beloning:250, niveau:'zilver',uitleg:'5 keer op rij op het randje landen'},
+  {naam:'Balanskoning',       stat:'randreeks', doel:8,    beloning:700, niveau:'goud',  uitleg:'8 keer op rij op het randje landen'},
+  {naam:'Acrobaat',           stat:'rand',      doel:250,  beloning:400, niveau:'zilver',uitleg:'250 randje-landingen in totaal'},
+  {naam:'Evenwichtskunstenaar',stat:'rand',     doel:1000, beloning:800, niveau:'goud',  uitleg:'1000 randje-landingen in totaal'},
+  {naam:'Pletter',            stat:'plet',      doel:25,   beloning:80,  niveau:'brons', uitleg:'25 monsters pletten'},
+  {naam:'Monsterschrik',      stat:'plet',      doel:150,  beloning:300, niveau:'zilver',uitleg:'150 monsters pletten'},
+  {naam:'Monsterplaag',       stat:'plet',      doel:500,  beloning:700, niveau:'goud',  uitleg:'500 monsters pletten'},
+  {naam:'Scherpschutter',     stat:'schiet',    doel:50,   beloning:300, niveau:'zilver',uitleg:'50 monsters kapotschieten'},
+  {naam:'Sluipschutter',      stat:'schiet',    doel:250,  beloning:700, niveau:'goud',  uitleg:'250 monsters kapotschieten'},
+  {naam:'Gelukje',            stat:'kist',      doel:1,    beloning:50,  niveau:'brons', uitleg:'Open je eerste schatkist'},
+  {naam:'Schatzoeker',        stat:'kist',      doel:10,   beloning:300, niveau:'zilver',uitleg:'10 schatkisten openen'},
+  {naam:'Piratenkoning',      stat:'kist',      doel:40,   beloning:800, niveau:'goud',  uitleg:'40 schatkisten openen'},
+  {naam:'Puurist',            stat:'puur',      doel:1000, beloning:400, niveau:'zilver',uitleg:'1000 m halen zonder één power-up'},
+  {naam:'Puur talent',        stat:'puur',      doel:2500, beloning:900, niveau:'goud',  uitleg:'2500 m halen zonder één power-up'},
+  {naam:'Sprinter',           stat:'sprint',    doel:1000, beloning:350, niveau:'zilver',uitleg:'1000 m binnen één minuut'},
+  {naam:'Bliksemschicht',     stat:'sprint',    doel:1800, beloning:800, niveau:'goud',  uitleg:'1800 m binnen één minuut'},
+  {naam:'Nachtvlinder',       stat:'geenplet',  doel:3300, beloning:600, niveau:'goud',  uitleg:'Het Noorderlicht halen zonder één monster te pletten'},
+  {naam:'Doorzetter',         stat:'potjes',    doel:50,   beloning:100, niveau:'brons', uitleg:'Speel 50 potjes'},
+  {naam:'Volhouder',          stat:'potjes',    doel:250,  beloning:300, niveau:'zilver',uitleg:'Speel 250 potjes'},
+  {naam:'Onverwoestbaar',     stat:'potjes',    doel:1000, beloning:1000,niveau:'goud',  uitleg:'Speel 1000 potjes'},
+  // alleen met PRO
+  {naam:'Kistenopener',       stat:'prokist',   doel:10,   beloning:300, niveau:'pro',   uitleg:'Open 10 PRO-kisten'},
+  {naam:'Kistenkraker',       stat:'prokist',   doel:50,   beloning:1000,niveau:'pro',   uitleg:'Open 50 PRO-kisten'},
+  {naam:'Gouden sprong',      stat:'prohoog',   doel:2000, beloning:500, niveau:'pro',   uitleg:'Haal 2000 m met een PRO-poppetje'},
+  {naam:'Ruimte in stijl',    stat:'prohoog',   doel:5200, beloning:1000,niveau:'pro',   uitleg:'Haal de Ruimte met een PRO-poppetje'}];
+
 // Seizoenspas: elke maand opnieuw. XP = 1 per 10 meter, +40 per eindbaas, +60 per missie.
 const PAS_TREDEN=20, PAS_XP=400;
 /* De pas-rij (met de 2 maandpoppetjes) koop je per maand voor munten.
-   PRO-spelers krijgen hem elke maand gratis. Als je de hele pas haalt,
-   verdien je meer munten terug dan hij kostte. */
+   PRO-spelers krijgen hem elke maand gratis. Haal je de hele pas, dan krijg
+   je ongeveer de helft van de prijs terug in munten, plus de 2 poppetjes. */
 const PAS_MUNTEN=6000;
 const PAS_GRATIS=n=>40+n*18;                          // munten op de gratis rij
 const PAS_PRO=n=> n===10 ? {skin:seizoen().a.id}
                 : n===20 ? {skin:seizoen().b.id}
-                : n%5===0 ? {munten:400+n*30}
-                : {munten:60+n*20};
+                : n%5===0 ? {munten:500}
+                : {munten:40+n*10};
 //   // dag 1 t/m 7 op rij inloggen (dag 7 = ook gratis poppetje)
 const DOOD={val:['Naar beneden!','Dat ging snel...','Zwaartekracht wint.'],monster:['Opgepeuzeld!','Monster 1, jij 0.','Hap! Weg Boink.'],
   baas:['De baas won deze keer.','Bam! Baas-klap.'],bliksem:['Geflitst!','Zzzzap!'],meteoor:['Meteoor in je gezicht!','Ruimtepuin, au.']};
@@ -1350,6 +1392,9 @@ const EN={
   'Muntmagneet, en goudkoorts duurt langer':'Coin magnet, and gold fever lasts longer','Startschild, en vangnetten die je opvangen':'Starting shield, and safety nets that catch you',
   'Account':'Account','Welke voortgang houden?':'Which progress do you want to keep?','Op je account staat andere voortgang dan op deze telefoon. Kies welke je wilt houden. De andere raak je kwijt.':'Your account has different progress than this phone. Choose which one to keep. You will lose the other one.','Toch niet inloggen':'Do not sign in after all','Bewaar je voortgang':'Save your progress','Log in met Google. Nieuwe telefoon, of raak je deze kwijt? Dan heb je al je munten, poppetjes en levels meteen terug.':'Sign in with Google. New phone, or lost this one? Then you get all your coins, characters and levels back right away.','Later':'Later','Bewaar je voortgang met Google':'Save your progress with Google','Van je account':'From your account','Van deze telefoon':'From this phone','Inloggen met Google':'Sign in with Google','Bewaar je voortgang. Nieuwe telefoon? Log in en je hebt alles meteen terug.':'Save your progress. New phone? Sign in and you get everything back right away.','Nu opslaan':'Save now','Uitloggen':'Sign out','Account verwijderen':'Delete account','Geen internet. Probeer het straks nog eens.':'No internet. Please try again later.','Inloggen met Google komt binnenkort':'Sign in with Google is coming soon','Inloggen werkt in de app en op de website':'Signing in works in the app and on the website','Inloggen lukt nu niet. Update de app.':'Signing in does not work right now. Please update the app.','Ingelogd met Google!':'Signed in with Google!','Inloggen is niet gelukt. Probeer het nog eens.':'Signing in failed. Please try again.','Je voortgang staat veilig in je account':'Your progress is safe in your account','Welkom terug! Je voortgang is opgehaald.':'Welcome back! Your progress has been loaded.','Je voortgang van je andere toestel is opgehaald.':'Your progress from your other device has been loaded.','Je voortgang van je account is opgehaald.':'Your progress from your account has been loaded.','Deze voortgang staat nu in je account':'This progress is now in your account','Opslaan lukte niet. We proberen het straks opnieuw.':'Saving failed. We will try again soon.','Niet ingelogd. Je speelt verder met deze telefoon.':'Not signed in. You keep playing on this phone.','Opgeslagen in je account':'Saved in your account','Opslaan lukte niet. Heb je internet?':'Saving failed. Are you online?','Uitgelogd. Je voortgang blijft bewaard in je account.':'Signed out. Your progress stays saved in your account.','Je account is verwijderd. Op deze telefoon speel je gewoon verder.':'Your account was deleted. You can keep playing on this phone.','Verwijderen lukte niet. Heb je internet?':'Deleting failed. Are you online?',
   'Je beloning ligt klaar in je profiel':'Your reward is waiting in your profile','Onderin staan nu de Winkel, je Doelen, de Pas en meer.':'The Shop, your Goals, the Pass and more are now at the bottom.','Nieuw vrijgespeeld: het Rad van fortuin en Uitdagingen!':'New unlocked: the Wheel of fortune and Challenges!','Hoogtebonus +':'Height bonus +',
+  'Paraplu':'Umbrella','Veerschoenen':'Spring shoes','Helm':'Helmet','Schatkist':'Treasure chest','Muntenkamer':'Coin room','Raket':'Rocket','Schild van je upgrade':'Shield from your upgrade',
+  'Elke dag een extra missie met PRO':'An extra mission every day with PRO','Elke dag een PRO-missie':'A PRO mission every day','Een 4e, grotere missie per dag: 300 munten en extra XP':'A 4th, bigger mission every day: 300 coins and extra XP','Vier PRO-bekers':'Four PRO trophies','Extra bekers die alleen PRO-spelers kunnen halen':'Extra trophies that only PRO players can win','Haal 1500 m':'Reach 1500 m','Bazenjager':'Boss hunter','Versla 10 eindbazen':'Defeat 10 bosses','Versla 50 eindbazen':'Defeat 50 bosses','Onaantastbaar':'Untouchable','15 eindbazen verslaan zonder een klap te krijgen':'Defeat 15 bosses without getting hit','Op het randje':'On the edge','3 keer op rij op het randje landen':'Land on the edge 3 times in a row','Balanskoning':'Balance king','8 keer op rij op het randje landen':'Land on the edge 8 times in a row','Evenwichtskunstenaar':'Tightrope artist','1000 randje-landingen in totaal':'1000 edge landings in total','Pletter':'Squasher','25 monsters pletten':'Squash 25 monsters','Monsterschrik':'Monster scare','150 monsters pletten':'Squash 150 monsters','Monsterplaag':'Monster plague','500 monsters pletten':'Squash 500 monsters','Sluipschutter':'Sniper','250 monsters kapotschieten':'Shoot 250 monsters','Gelukje':'Lucky find','Open je eerste schatkist':'Open your first treasure chest','Piratenkoning':'Pirate king','40 schatkisten openen':'Open 40 treasure chests','Puur talent':'Pure talent','2500 m halen zonder één power-up':'Reach 2500 m without a single power-up','Bliksemschicht':'Lightning bolt','1800 m binnen één minuut':'1800 m within one minute','Speel 50 potjes':'Play 50 runs','Volhouder':'Stayer','Speel 250 potjes':'Play 250 runs','Onverwoestbaar':'Indestructible','Speel 1000 potjes':'Play 1000 runs','Kistenopener':'Chest opener','Open 10 PRO-kisten':'Open 10 PRO chests','Kistenkraker':'Chest cracker','Open 50 PRO-kisten':'Open 50 PRO chests','Gouden sprong':'Golden jump','Haal 2000 m met een PRO-poppetje':'Reach 2000 m with a PRO character','Ruimte in stijl':'Space in style','Haal de Ruimte met een PRO-poppetje':'Reach Space with a PRO character',
+  'Gewonnen':'Won',
   ' bereik':' range'};
 let lang='nl';
 const TT_CACHE=new Map();let FRAG=[];
@@ -1396,6 +1441,9 @@ save.lv=save.lv||{};if(save.upg&&save.upg.schild)save.lv.schild=1;if(save.upg&&s
    oude niveaus worden omgerekend en naar boven afgerond. */
 /* Bekers stonden op nummer in de opslag. Eenmalig omzetten naar namen, op
    basis van wat je volgens je statistieken al echt had gehaald. */
+if(!save.bek3&&save.bek2){const st0=save.st||{};save.bek=save.bek||[];let n=0,m=0;
+  for(const b of PRESTATIES){if(b.niveau!=='pro'&&!save.bek.includes(b.naam)&&(st0[b.stat]||0)>=b.doel){save.bek.push(b.naam);save.coins+=b.beloning;n++;m+=b.beloning}}
+  save.bek3=1;if(n)save.bekNieuw={n,m};store();}
 if(!save.bek2){const st0=save.st||{};save.bek=PRESTATIES.filter(b=>(st0[b.stat]||0)>=b.doel).map(b=>b.naam);save.bek2=1;store();}
 /* Het spelerslevel is later toegevoegd. Wie al speelde begint niet op level 1,
    maar krijgt een schatting mee op basis van wat hij al gedaan heeft. */
@@ -1684,17 +1732,22 @@ const weekTwist=()=>WEEK_TWISTS[weekNr()%WEEK_TWISTS.length];
 const codeOf=(seed,h)=>'B'+seed.toString(36).toUpperCase().padStart(4,'0')+'-'+Math.max(0,h|0).toString(36).toUpperCase();
 function parseCode(c){const m=String(c||'').trim().toUpperCase().replace(/\s/g,'').match(/^B([0-9A-Z]{1,5})-([0-9A-Z]{1,4})$/);if(!m)return null;return{seed:parseInt(m[1],36),h:parseInt(m[2],36)}}
 // levenslange tellers + bekers
-const MAXSTAT=['hoog','combo','randreeks','puur','geenplet','sprint'];
+const MAXSTAT=['hoog','combo','randreeks','puur','geenplet','sprint','prohoog'];
 function life(stat,n){save.st=save.st||{};const max=MAXSTAT.includes(stat);save.st[stat]=max?Math.max(save.st[stat]||0,n):(save.st[stat]||0)+n;
   save.bek=save.bek||[];
-  PRESTATIES.forEach(b=>{if(b.stat===stat&&!save.bek.includes(b.naam)&&save.st[stat]>=b.doel){save.bek.push(b.naam);save.coins+=b.beloning;
+  PRESTATIES.forEach(b=>{if(b.stat===stat&&!save.bek.includes(b.naam)&&save.st[stat]>=b.doel&&(b.niveau!=='pro'||pro())){save.bek.push(b.naam);save.coins+=b.beloning;
     if(state==='play'){melding('beker','BEKER GEWONNEN',b.naam,'#ffc531',b.beloning);tune([523,659,784,1046,1318])}
     else if(state==='dead'){banner={t:2.6,k:'BEKER GEWONNEN · +'+b.beloning,s:b.naam};tune([523,659,784,1046,1318])}}})}
+const BEKER_KLEUR={brons:'#e0955a',zilver:'#cfd8e6',goud:'#ffc531',pro:'#c48aff'};
+const BEKER_NAAM={brons:'Brons',zilver:'Zilver',goud:'Goud',pro:'PRO'};
 function renderTrophies(){
-  const st=save.st||{},bek=save.bek||[];
-  $('bekList').innerHTML=PRESTATIES.map(b=>{const have=bek.includes(b.naam),v=Math.min(b.doel,st[b.stat]||0);
-    return `<div class="mis${have?' op':''}"><div><b>${have?'&#127942; ':''}${b.naam}</b><small style="display:block;opacity:.72;margin:1px 0 3px">${b.uitleg}</small><div class="bar"><i style="width:${Math.round(v/b.doel*100)}%"></i></div><small>${v} / ${b.doel}</small></div><span class="rw"><i class="coin"></i>${b.beloning}</span></div>`}).join('');
-  $('bekCount').textContent=bek.length+' / '+PRESTATIES.length;
+  const st=save.st||{},bek=save.bek||[],isPro=pro();
+  $('bekList').innerHTML=PRESTATIES.map(b=>{const have=bek.includes(b.naam),v=Math.min(b.doel,st[b.stat]||0),slot=b.niveau==='pro'&&!isPro;
+    return `<div class="mis bek ${b.niveau}${have?' op':''}${slot?' slot':''}"><i class="bekMed" style="--k:${BEKER_KLEUR[b.niveau]}">${have?'&#127942;':slot?'&#128274;':''}</i><div><b>${b.naam}</b><small class="bekNiv">${BEKER_NAAM[b.niveau]}</small><small style="display:block;opacity:.72;margin:1px 0 3px">${b.uitleg}</small>`+
+      (slot?`<button class="btn y proSlot" data-pro="1">Alleen met PRO</button>`:`<div class="bar"><i style="width:${Math.round(v/b.doel*100)}%"></i></div><small>${getal(v)} / ${getal(b.doel)}</small>`)+
+      (have?`<small class="bekKlaar">&#10003; ${tt('Gewonnen')}</small>`:'')+
+      `</div><span class="rw"><i class="coin"></i>${getal(b.beloning)}</span></div>`}).join('');
+  $('bekCount').textContent=bek.length+' / '+PRESTATIES.filter(b=>b.niveau!=='pro'||isPro).length;
 }
 // seizoenspas
 function pas(){if(!save.pas||save.pas.k!==monthKey()){save.pas={k:monthKey(),xp:0,g:[],p:[]};if(typeof store==='function')store()}return save.pas}
@@ -1724,9 +1777,9 @@ const TITELS=[[1,'Beginner'],[5,'Springer'],[10,'Klimmer'],[15,'Hoogvlieger'],[2
 /* Beloning voor elk spelerslevel. Elk level munten, en bij elke nieuwe titel
    iets groots: veel munten, en soms een poppetje dat je nergens kunt kopen.
    Je haalt ze op in je profiel. Ook wie al hoger was, kan ze nog ophalen. */
-const LVL_EXTRA={5:{munten:300},10:{skin:'klimmer',munten:500},15:{munten:800},20:{skin:'wolkloper',munten:1000},
-  30:{skin:'sterjager',munten:1500},40:{munten:2000},50:{skin:'mythe',munten:3000},75:{munten:5000}};
-const lvlBeloning=L=>{const e=LVL_EXTRA[L];return{L,munten:(e&&e.munten)||Math.min(250,30+5*L),skin:(e&&e.skin)||null,groot:!!e}};
+const LVL_EXTRA={5:{munten:300},10:{skin:'klimmer',munten:500},15:{munten:600},20:{skin:'wolkloper',munten:800},
+  30:{skin:'sterjager',munten:1200},40:{munten:1500},50:{skin:'mythe',munten:2000},75:{munten:3000},100:{munten:5000}};
+const lvlBeloning=L=>{const e=LVL_EXTRA[L];return{L,munten:(e&&e.munten)||Math.min(150,20+4*L),skin:(e&&e.skin)||null,groot:!!e}};
 function lvlOpTeHalen(){const L=spelerLevel().L,uit=[];for(let k=(save.lvlOp||1)+1;k<=L;k++)uit.push(k);return uit}
 function haalLvlBeloning(){
   const lijst=lvlOpTeHalen();if(!lijst.length)return null;
@@ -1906,7 +1959,7 @@ $('kistOpen').onclick=()=>{
   if(!pro()){openWinkel('pro');return}
   if($('kistOpen').textContent==='LEUK!'){showMenu();return}
   if(kistVandaag())return;
-  const pz=trekKist();save.kist=today();save.coins+=pz.m;store();
+  const pz=trekKist();save.kist=today();save.coins+=pz.m;track('prokist',1);store();
   const v=$('kistVak');v.classList.add('schud');buzz([20,30,20,30,20]);tune([392,440,494]);
   $('kistOpen').hidden=true;
   setTimeout(()=>{renderKist(true,pz);tune(pz.groot?[523,659,784,1046,1318,1568]:[523,659,784,1046]);buzz(pz.groot?[60,40,60,40,120]:[40,30,60]);updKist();if($('mCoins'))$('mCoins').textContent=save.coins},600);
@@ -2188,7 +2241,7 @@ function tekenSeizoen(){
   ctx.globalAlpha=1;
 }
 
-const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||400)*.35*(n+1))/10)*10);
+const starPrijs=(s,n)=>Math.max(150,Math.round(((s.prijs||600)*.25*(n+1))/10)*10);
 // schatkist
 function openChest(){
   track('kist',1);const free=SKINS.filter(s=>!s.pro&&!s.seizoen&&!s.lvl&&!save.owned.includes(s.id));
@@ -2198,7 +2251,7 @@ function openChest(){
   for(let k=0;k<24;k++)parts.push({x:p.x,y:p.y-20,vx:rnd(-220,220),vy:rnd(-320,-60),t:.9,t0:.9,c:pickOne(['#ffd75e','#fffaf0','#ff9f1c']),s:rnd(4,8),round:true});
 }
 function rescue(){
-  nets--;p.y=camY+H-40;p.vy=-SPEL.sprong*1.55;p.inv=1.2;p.jet=0;p.prop=0;netT=.9;
+  nets--;p.y=camY+H-40;p.vy=-SPEL.sprong*1.55;p.inv=1.2;p.jet=0;p.prop=0;p.boost=1;netT=.9;pwLog('net');
   banner={t:1.8,k:'JE VANGNET IS OP',s:'VANGNET!'};
   if(eersteNet&&nets===0){eersteNet=false;coach('eerstenet','Gered! Bij je eerste potje vangt een vangnet je één keer op. Daarna moet je het zelf doen!',null,true)}tune([392,523,659]);buzz([60,40,60]);shake=.3;
 }
@@ -2231,10 +2284,21 @@ let leegte=0;              // de duisternis die van onderen omhoog kruipt
 let vlaggen=[];   // echte spelers die net boven je staan, als vlaggen in de wereld
 let schildTerug=false,stil=0,stilWarn=0,grondWeg=false,nets=0,netT=0,bonusT=0,starTrail=[],friendBeat=false;
 let hitStop=0,bullets=[],gunT=0,coinStreak=0,lastCoin=0,fever=0,playStart=0,lastMile=0,trail=[];
+/* Wat je dit potje aan power-ups kreeg, ook de dingen die vanzelf gaan
+   (goudkoorts, vangnet, schild van je upgrade). Staat op het eindscherm,
+   zodat je altijd ziet waar een boost vandaan kwam. */
+let runPw=[];
+const PW_NAMEN={paraplu:'Paraplu',schoenen:'Veerschoenen',helm:'Helm',kist:'Schatkist',portaal:'Muntenkamer',raket:'Raket',jet:'Jetpack',prop:'Propeller',
+  blaster:'Blaster',schild:'Schild',koorts:'Goudkoorts',net:'Vangnet',schildterug:'Schild van je upgrade'};
+const pwLog=k=>{runPw.push(k)};
+function pwTekst(){
+  const tel={};for(const k of runPw)tel[k]=(tel[k]||0)+1;
+  return Object.keys(tel).map(k=>tt(PW_NAMEN[k]||k)+(tel[k]>1?' x'+tel[k]:'')).join(', ');
+}
 let boss=null,hold=null,bossDone,bombs,bolts,meteors,boltT,meteorT,rain,skyFlash=0,games=0;
 const clouds=Array.from({length:9},(_,i)=>({x:rnd(-40,W),y:i*130+rnd(0,60),s:rnd(.6,1.3),z:rnd(.12,.3)}));
 const stars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random(),s:rnd(.8,2.2),tw:Math.random()*6}));
-function reset(){
+function reset(){runPw=[];
   p={x:W/2,y:START_Y-PH/2,vy:0,vx:0,sq:0,blink:2,gun:0,combo:0,par:0,schoen:0,helm:0,boost:1,jetMax:2.6,shield:START_SCHILD(),inv:0,jet:0,prop:0,look:0};
   plats=[{x:-20,y:START_Y,w:W+40,type:'grond'}];coins=[];mons=[];items=[];parts=[];txt=[];bombs=[];bolts=[];meteors=[];bullets=[];
   camY=START_Y-H*.72;topY=START_Y;height=0;coinsRun=0;banner=null;revived=false;passedR=[];segNr=1;meldingen=[];vliegers=[];muntPuls=0;traag=0;juichT=0;coachRij=[];eersteNet=false;
@@ -2473,7 +2537,7 @@ function die(cause){
      het meeste te betalen. 1 munt per 20 meter die je echt geklommen bent.
      In het weekend (weekend-feest) telt alles dubbel. */
   let bonus=0;
-  if(normal&&geklommen>0)bonus+=Math.floor(geklommen/20);
+  if(normal&&geklommen>0)bonus+=Math.floor(geklommen/25);
   if(rec)bonus+=100;                       // je eigen record verbeterd
   bonus*=muntKeer();
   if(bonus>0){save.coins+=bonus;coinsRun+=bonus}
@@ -2489,7 +2553,7 @@ function die(cause){
     if(h>=WEEK_DOEL&&!save.week.claimed){save.week.claimed=true;save.coins+=WEEK_BELONING;extra=' · +'+WEEK_BELONING+' weekbeloning!'}}
   if(run.mode==='vriend')extra=h>=run.doel?' · Vriend verslagen!':' · Nog '+Math.ceil(run.doel-h)+' m tot je vriend';
   if(normal&&vanafNul&&h>monthBest())save.maand={k:monthKey(),best:h};
-  track('potjes',1);
+  track('potjes',1);if(vanafNul&&skin().pro)track('prohoog',h);
   if(vanafNul){track('hoog',h);
     if(puurRun)track('puur',h);
     if(pletRun===0)track('geenplet',h);
@@ -2507,6 +2571,7 @@ function die(cause){
     pl?faseLabel(sg):'', bonus>0?'Hoogtebonus +'+bonus:''].filter(Boolean);
    $('dInfo').textContent=delen.join(' · ')+extra;$('dInfo').hidden=!$('dInfo').textContent.trim();}
   toonLevelNaPotje();
+  {const t=pwTekst();$('dPw').textContent=t?tt('Power-ups')+': '+t:'';$('dPw').hidden=!t;}
   $('dT').classList.toggle('record',!!rec);$('dMuntX').textContent=isWeekend()?'x2 weekend':'';
   telMunten(coinsRun);if(rec)setTimeout(()=>feest(),850);
   $('dNote').textContent=vanafNul?'':'Oefenpotje: telt niet voor je record.';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Wereld '+lvl(nx)+' ':'Volgende: Wereld '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
@@ -2523,7 +2588,7 @@ const lvl=sg=>sg.wereld||Math.min(sg.nr,FASEN.length);
    Een nieuwe speler ziet eerst alleen SPELEN. Na het eerste potje komen de
    tabbladen en de missies erbij, na drie potjes het Rad en Uitdagingen, en
    later de PRO-kist. Wie al langer speelt, ziet gewoon alles. */
-function menuStap(){const t=save.tries||0;return t<1?0:t<3?1:t<5?2:3}
+function menuStap(){const t=Math.max(save.tries||0,(save.best||0)>=300?5:0);return t<1?0:t<3?1:t<5?2:3}
 const MENU_NIEUW={1:'Onderin staan nu de Winkel, je Doelen, de Pas en meer.',2:'Nieuw vrijgespeeld: het Rad van fortuin en Uitdagingen!'};
 function menuRust(){
   const st=menuStap(), m=$('menu');if(!m||!m.dataset)return;
@@ -2696,7 +2761,7 @@ function update(dt){
   if(save.best>0&&height>=save.best&&!passedR.includes('__rec')){passedR.push('__rec');banner={t:2,k:'NIEUW RECORD',s:'Ga zo door!'};tune([784,988,1175]);juich()}
   // items
   for(const it of items){if(it.got)continue;const ix=it.pl.x+it.dx,iy=it.pl.y-18;
-    if(Math.abs(p.x-ix)<26&&Math.abs(p.y-iy)<34){it.got=true;buzz(30);puurRun=false;
+    if(Math.abs(p.x-ix)<26&&Math.abs(p.y-iy)<34){it.got=true;buzz(30);puurRun=false;pwLog(it.k);
       if(it.k==='paraplu'){p.par=PARAPLU_TIJD;txt.push(pop('PARAPLU!',p.x,p.y-40,true));snd(700,.3,'sine',.06,900)}
       if(it.k==='schoenen'){p.schoen=SCHOENEN_TIJD;txt.push(pop('VEERSCHOENEN!',p.x,p.y-40,true));snd(300,.3,'triangle',.07,900)}
       if(it.k==='helm'){p.helm=HELM_TIJD;txt.push(pop('HELM!',p.x,p.y-40,true));snd(220,.3,'square',.06,440)}
@@ -2712,7 +2777,7 @@ function update(dt){
   for(const c of coins){if(c.got)continue;c.b+=dt*5;const d=Math.hypot(p.x-c.x,p.y-c.y);
     if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(p.x-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
     if(d<26){c.got=true;addCoins(1);if(vliegers.length<16)vliegers.push({x:c.x,y:c.y-camY,t:0});track('munt',1);parts.push({ring:true,x:c.x,y:c.y,t:.3,t0:.3,c:'#ffe88a'});coinStreak=time-lastCoin<.7?coinStreak+1:0;lastCoin=time;
-      if(coinStreak>=FEVER_REEKS-1&&fever<=0){fever=KOORTS_TIJD();banner={t:2.2,k:'DUBBELE MUNTEN + MAGNEET',s:'GOUDKOORTS!'};tune([523,659,784,1046,1318,1568]);buzz([40,30,40,30,80])}const f=988*Math.pow(1.06,Math.min(coinStreak,12));snd(f,.07,'square',.04,f*1.33);for(let k=0;k<5;k++)parts.push({x:c.x,y:c.y,vx:rnd(-90,90),vy:rnd(-120,0),t:.4,t0:.4,c:'#ffd75e',s:rnd(3,5),round:true})}}
+      if(coinStreak>=FEVER_REEKS-1&&fever<=0){fever=KOORTS_TIJD();pwLog('koorts');banner={t:2.2,k:'DUBBELE MUNTEN + MAGNEET',s:'GOUDKOORTS!'};tune([523,659,784,1046,1318,1568]);buzz([40,30,40,30,80])}const f=988*Math.pow(1.06,Math.min(coinStreak,12));snd(f,.07,'square',.04,f*1.33);for(let k=0;k<5;k++)parts.push({x:c.x,y:c.y,vx:rnd(-90,90),vy:rnd(-120,0),t:.4,t0:.4,c:'#ffd75e',s:rnd(3,5),round:true})}}
   // monsters
   for(const mo of mons){
     if(mo.dead){mo.vy+=1200*dt;mo.y+=mo.vy*dt;continue}
@@ -2760,7 +2825,7 @@ function update(dt){
      - Is er geen duisternis, dan val je gewoon van het scherm af. */
   const doodLijn = leegte>4 ? camY+H-leegte : camY+H+10+PH/2;
   if(p.y>doodLijn){if(nets>0)rescue();else die('val')}
-  if(!schildTerug&&lv('redding')>=2&&height-startH>=SCHILD_TERUG_M){schildTerug=true;if(p.shield<=0){p.shield=1;txt.push(pop('SCHILD TERUG!',p.x,p.y-44,true,'#7fe3ff'));tune([523,784,1046]);buzz(30)}}
+  if(!schildTerug&&lv('redding')>=2&&height-startH>=SCHILD_TERUG_M){schildTerug=true;if(p.shield<=0){p.shield=1;pwLog('schildterug');txt.push(pop('SCHILD TERUG!',p.x,p.y-44,true,'#7fe3ff'));tune([523,784,1046]);buzz(30)}}
 }
 function bossStats(wereld,ronde){
   const L=Math.min(wereld,FASEN.length),B=BAZEN[L]||BAAS_LAATSTE,extra=Math.min(3,ronde-1);
@@ -2813,9 +2878,23 @@ function missions(){
   }
   return save.mis.lijst;
 }
+/* De PRO-missie: elke dag een 4e, grotere missie. Gratis spelers zien hem
+   op slot. Hij gebruikt een andere opdracht dan de gewone drie. */
+function proMissie(){
+  missions();
+  if(!save.mis.pro){
+    const bezet=save.mis.lijst.map(m=>m.stat);let h=dayHash(save.mis.dag)^0x5bd1e995;
+    const pool=MISSIES.filter(M=>!bezet.includes(M.stat));h=(h*1103515245+12345)>>>0;
+    const M=pool[h%pool.length],ruw=M.doelen[2]*(M.max?1.2:1.5);
+    const doel=ruw>=200?Math.round(ruw/50)*50:Math.round(ruw);
+    save.mis.pro={stat:M.stat,doel,prog:0,klaar:false,op:false,max:!!M.max,beloning:PRO_MISSIE_BELONING,tekst:M.tekst.replace('{n}',doel),pro:true};
+    bewaarStil();
+  }
+  return save.mis.pro;
+}
 function track(stat,n){
   life(stat,n);
-  for(const m of missions()){
+  for(const m of (pro()?[...missions(),proMissie()]:missions())){
     if(m.stat!==stat||m.klaar)continue;
     m.prog=m.max?Math.max(m.prog,n):m.prog+n;
     if(m.prog>=m.doel){m.prog=m.doel;m.klaar=true;if(state==='play'){melding('vink','MISSIE KLAAR',m.tekst,'#3ddc97',m.beloning);tune([659,880,1046])}}
@@ -2823,10 +2902,14 @@ function track(stat,n){
   store();
 }
 function renderMissions(){
+  const pm=proMissie(),isPro=pro();
   $('misList').innerHTML=missions().map((m,i)=>`<div class="mis${m.op?' op':''}"><div><b>${m.tekst}</b><div class="bar"><i style="width:${Math.round(m.prog/m.doel*100)}%"></i></div><small>${Math.floor(m.prog)} / ${m.doel}</small></div>${m.op?'<span class="okk">Opgehaald</span>':m.klaar?`<button class="btn y claim" data-i="${i}">+${m.beloning}</button>`:`<span class="rw"><i class="coin"></i>${m.beloning}</span>`}</div>`).join('');
+  $('misList').insertAdjacentHTML('beforeend',`<div class="mis proMis${pm.op?' op':''}"><div><b><span class="proTag2">PRO</span>${pm.tekst}</b>`+
+    (isPro?`<div class="bar"><i style="width:${Math.round(pm.prog/pm.doel*100)}%"></i></div><small>${Math.floor(pm.prog)} / ${pm.doel}</small>`:`<small style="display:block;margin-top:3px">${tt('Elke dag een extra missie met PRO')}</small>`)+
+    `</div>${!isPro?'<button class="btn y proSlot" data-pro="1">PRO</button>':pm.op?'<span class="okk">Opgehaald</span>':pm.klaar?`<button class="btn y claim" data-i="pro">+${pm.beloning}</button>`:`<span class="rw"><i class="coin"></i>${pm.beloning}</span>`}</div>`);
   updDot();
 }
-function updDot(){$('misDot').hidden=!missions().some(m=>m.klaar&&!m.op);if(typeof updPasDot==='function')updPasDot()}
+function updDot(){const pm=pro()?proMissie():null;$('misDot').hidden=!(missions().some(m=>m.klaar&&!m.op)||(pm&&pm.klaar&&!pm.op));if(typeof updPasDot==='function')updPasDot()}
 function monthKey(){return new Date().toISOString().slice(0,7)}
 function monthBest(){return save.maand&&save.maand.k===monthKey()?save.maand.best:0}
 function monthName(){const i=datumDelen().maand-1;
@@ -3860,10 +3943,10 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.
    prijs  = wat er op de knop staat
    ============================================================ */
 const MUNTPAKKETTEN=[
-  {code:'munten_1500',  munten:1500,  prijs:'\u20AC 0,99'},
-  {code:'munten_5000',  munten:5000,  prijs:'\u20AC 2,99', extra:'+12% extra'},
-  {code:'munten_11000', munten:11000, prijs:'\u20AC 5,99', extra:'+22% extra', best:true},
-  {code:'munten_25000', munten:25000, prijs:'\u20AC 11,99',extra:'+40% extra'}];
+  {code:'munten_2000',  munten:2000,  prijs:'\u20AC 0,99'},
+  {code:'munten_6500',  munten:6500,  prijs:'\u20AC 2,99', extra:'+8% extra'},
+  {code:'munten_14000', munten:14000, prijs:'\u20AC 5,99', extra:'+16% extra', best:true},
+  {code:'munten_32000', munten:32000, prijs:'\u20AC 11,99',extra:'+32% extra'}];
 const PRO_CODE='boink_pro', PRO_PRIJS='\u20AC 4,99';
 
 /* De bijzondere poppetjes bewegen. Teken ze in de winkel een paar keer per
@@ -3898,6 +3981,8 @@ const PRO_VOORDELEN=[
   {t:'Gouden naam + PRO-badge',   u:'In de ranking, bij je vrienden en in het spel ziet iedereen dat jij PRO bent'},
   {t:'Elke dag een PRO-kist',     u:'Elke dag gratis munten, soms een jackpot'},
   {t:'Twee keer draaien',         u:'Elke dag twee gratis draaien aan het rad, zonder reclame'},
+  {t:'Elke dag een PRO-missie',   u:'Een 4e, grotere missie per dag: 300 munten en extra XP'},
+  {t:'Vier PRO-bekers',           u:'Extra bekers die alleen PRO-spelers kunnen halen'},
   {t:'De pas elke maand gratis',  u:'Elke maand twee nieuwe seizoenspoppetjes, zonder munten te betalen'},
   {t:'Vier PRO-poppetjes',        u:'Zwart Gat, Magma, Prisma en Diamant, meteen van jou'},
   {t:'Zes PRO-sporen',            u:'Regenboog, vuur, hartjes, bubbels, goudstof of sterren achter je poppetje'},
@@ -3972,7 +4057,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v17.1';
+const BOINK_VERSIE='v17.2';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -4058,7 +4143,12 @@ function zetNaam(ruw){
 $('naamOk').onclick=()=>{const f=zetNaam($('liveNaam').value);if(f){$('liveJij').textContent=f;return}renderLive()};
 $('liveNaam').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('naamOk').click()});
 
-$('misList').addEventListener('click',e=>{const b=e.target.closest('.claim');if(!b)return;const m=missions()[+b.dataset.i];if(!m||!m.klaar||m.op)return;m.op=true;addXP(40);save.coins+=m.beloning;store();tune([523,659,784,1046]);renderMissions()});
+$('misList').addEventListener('click',e=>{
+  if(e.target.closest('.proSlot')){openWinkel('pro');return}
+  const b=e.target.closest('.claim');if(!b)return;
+  const m=b.dataset.i==='pro'?(pro()?proMissie():null):missions()[+b.dataset.i];if(!m||!m.klaar||m.op)return;
+  m.op=true;addXP(m.pro?PRO_MISSIE_XP:40);save.coins+=m.beloning;store();tune([523,659,784,1046]);renderMissions()});
+$('bekList').addEventListener('click',e=>{if(e.target.closest('.proSlot'))openWinkel('pro')});
 document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));rtab=b.dataset.rt;rankTabs();
   renderLive();laadBoards().then(renderLive)});$('rankBack').onclick=()=>{const f=rankFrom;rankFrom='menu';f==='dead'?show('dead'):showMenu()};
 $('spidKopie').onclick=()=>{const c=codeToon(deviceId());
@@ -4921,6 +5011,8 @@ if(isApp()){try{const P=window.Capacitor.Plugins||{};if(P.App&&P.App.addListener
 })}catch(e){}}
 {let m=null;try{m=sessionStorage.getItem('boinkMelding');sessionStorage.removeItem('boinkMelding')}catch(e){}
  if(m)setTimeout(()=>toast(m,'goed'),700)}
+if(save.bekNieuw){const b=save.bekNieuw;delete save.bekNieuw;bewaarStil();
+  setTimeout(()=>toast((lang==='en'?'New trophies! You already earned '+b.n+': +':'Nieuwe bekers! Je had er al '+b.n+' verdiend: +')+getal(b.m)+(lang==='en'?' coins':' munten'),'goed'),1400)}
 if(accMag()){
   googleBeschikbaar().then(()=>renderMenuAcc());
   if(ingelogd())setTimeout(()=>cloudVergelijk(false),1500);
