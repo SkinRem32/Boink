@@ -134,6 +134,39 @@ Wil je dat vrienden elkaars level, poppetje en stats kunnen zien, plak dan ook
 `supabase/profiel.sql` in Supabase → SQL Editor → Run. Zonder dit zien vrienden
 alleen elkaars record, score van deze maand en toren van vandaag.
 
+## Je cijfers bekijken (spelers, terugkomers, geld)
+
+1. Open `supabase/cijfers.sql` en verander `JOUW-GEHEIME-CODE` in een eigen
+   geheime code (minstens 12 tekens).
+2. Plak het hele bestand in Supabase → SQL Editor → Run.
+3. Open **https://skinrem32.github.io/Boink/cijfers.html** en vul je code in.
+
+Het spel stuurt de cijfers vanzelf. Vul onderaan de pagina je eigen
+spelerscode in, dan tel je zelf niet mee.
+
+## Inloggen met Google
+
+Spelers kunnen zonder account spelen. Met inloggen staat hun voortgang veilig
+op de server. Zonder deze stappen zegt de knop "komt binnenkort".
+
+1. **Supabase:** plak `supabase/account.sql` in SQL Editor → Run.
+2. **Google Cloud** (console.cloud.google.com): maak een project, vul het
+   "OAuth-toestemmingsscherm" in (naam BOINK!, je e-mail, link naar
+   `privacy.html`). Maak dan bij Credentials een **OAuth client ID** van het
+   type **Web application**. Zet bij "Authorized redirect URIs":
+   `https://nbnhmtxtaoovdwswltzm.supabase.co/auth/v1/callback`
+3. **Supabase → Authentication → Sign In / Providers → Google:** aanzetten en de
+   Client ID en Client Secret uit stap 2 plakken.
+4. **Supabase → Authentication → URL Configuration → Redirect URLs:** voeg toe:
+   - `com.skinrem32.boink://login` (de app)
+   - `https://skinrem32.github.io/Boink/**` (de website)
+
+Klaar. Spelers vinden de knop bij Instellingen → Account.
+
+Let op voor later (iPhone): als je in de App Store inloggen met Google
+aanbiedt, vraagt Apple meestal ook "Inloggen met Apple". Dat regelen we als de
+iPhone-versie zover is.
+
 ## Het spel aanpassen
 
 Bijna alle instellingen staan bovenaan het `<script>`-gedeelte in `index.html`,

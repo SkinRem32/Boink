@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b1340">
+<title>BOINK! Cijfers</title>
+<style>
+:root{color-scheme:dark;--bg:#1b1340;--kaart:#ffffff0d;--rand:#ffffff1c;--ink:#efefef;--ink2:#a9a3c4;--grid:#ffffff14;--as:#ffffff33;
+  --actief:#338ced;--nieuw:#e76624;--goed:#53c556;--let:#e5a62a;--laag:#ff7b7c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:.3px}
+h1 span{color:#ffc531}
+.sub{margin:0 0 16px;color:var(--ink2);font-size:13.5px}
+h2{font-size:16px;margin:0 0 4px}
+.uitleg{margin:0 0 12px;color:var(--ink2);font-size:13px}
+.kaart{background:var(--kaart);border:1px solid var(--rand);border-radius:16px;padding:14px;margin:0 0 12px}
+.rij{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--rand);background:#0000002e;color:var(--ink);padding:0 12px;font:600 15px system-ui,sans-serif}
+button{height:44px;border:0;border-radius:12px;padding:0 16px;font:800 14px system-ui,sans-serif;cursor:pointer;background:#ffc531;color:#1b1340}
+button.zacht{background:#ffffff14;color:var(--ink);border:1px solid var(--rand)}
+button.aan{background:#ffffff;color:#1b1340}
+.knoppen{display:flex;gap:6px;margin:0 0 12px}
+.knoppen button{flex:1;height:38px;font-size:13px;padding:0 6px;white-space:nowrap}
+.melding{margin:8px 0 0;font-size:13.5px;color:var(--laag)}
+.melding.ok{color:var(--goed)}
+.tegels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
+@media(min-width:620px){.tegels{grid-template-columns:repeat(4,1fr)}}
+.tegel{background:var(--kaart);border:1px solid var(--rand);border-radius:14px;padding:11px 12px}
+.tegel small{display:block;color:var(--ink2);font-size:12px;font-weight:700}
+.tegel b{display:block;font-size:26px;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.tegel em{display:block;font-style:normal;color:var(--ink2);font-size:11.5px}
+.terug{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tr{border-radius:12px;background:#0000002a;padding:10px;border:1px solid var(--rand)}
+.tr small{display:block;color:var(--ink2);font-weight:700;font-size:12px}
+.tr b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.tr .oordeel{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;margin-top:2px}
+.tr .n{display:block;color:var(--ink2);font-size:11.5px}
+.oordeel.goed{color:var(--goed)}.oordeel.let{color:var(--let)}.oordeel.laag{color:var(--laag)}.oordeel.weinig{color:var(--ink2)}
+.legenda{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legenda i.lijn{height:3px;border-radius:2px;vertical-align:3px}
+.grafiek{position:relative}
+.grafiek svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#0b0b0bee;border:1px solid var(--rand);border-radius:10px;padding:7px 9px;font-size:12.5px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:2}
+.tip b{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 6px;border-bottom:1px solid var(--grid);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:700;font-size:12px}
+.tabelwrap{max-height:340px;overflow:auto}
+.tabelwrap td,.tabelwrap th{white-space:nowrap}
+#perdag td,#perdag th{padding:6px 4px}
+.geld td:last-child{font-weight:800}
+.geld tr.totaal td{border-top:2px solid var(--as);border-bottom:0;font-size:15px}
+.klein{font-size:12px;color:var(--ink2);margin:8px 0 0}
+.twee{display:grid;gap:12px}
+@media(min-width:620px){.twee{grid-template-columns:1fr 1fr}}
+.verborgen{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>BOINK! <span>Cijfers</span></h1>
+<p class="sub" id="sub">Hoeveel mensen spelen er, en komen ze terug?</p>
+
+<div class="kaart" id="inlog">
+  <h2>Je geheime code</h2>
+  <p class="uitleg">De code die je in <b>cijfers.sql</b> hebt gezet. Hij wordt op dit toestel onthouden.</p>
+  <div class="rij"><input id="code" type="password" autocomplete="current-password" placeholder="Geheime code"><button id="open">OPEN</button></div>
+  <p class="melding" id="melding"></p>
+</div>
+
+<div id="alles" class="verborgen">
+  <div class="knoppen" id="periode">
+    <button class="zacht" data-d="7">7 dagen</button>
+    <button class="zacht aan" data-d="30">30 dagen</button>
+    <button class="zacht" data-d="90">90 dagen</button>
+    <button class="zacht" id="ververs" title="Opnieuw ophalen">&#8635;</button>
+  </div>
+
+  <div class="tegels">
+    <div class="tegel"><small>Spelers vandaag</small><b id="tVandaag">-</b><em id="tVandaagNieuw"></em></div>
+    <div class="tegel"><small>Afgelopen 7 dagen</small><b id="tWeek">-</b><em>verschillende spelers</em></div>
+    <div class="tegel"><small>Afgelopen 30 dagen</small><b id="tMaand">-</b><em>verschillende spelers</em></div>
+    <div class="tegel"><small>Spelers ooit</small><b id="tTotaal">-</b><em id="tTotaalExtra"></em></div>
+  </div>
+
+  <div class="kaart">
+    <h2>Komen ze terug?</h2>
+    <p class="uitleg">Van de spelers die begonnen, hoeveel procent kwam precies 1, 7 of 30 dagen later weer spelen. Dit is het belangrijkste getal van je game.</p>
+    <div class="terug" id="terug"></div>
+    <p class="klein">Goed = net zo goed als de beste games (1 dag: 35%, 7 dagen: 15%, 30 dagen: 5%). Gemiddeld = zoals de meeste games (22% / 4% / 0,7%).</p>
+  </div>
+
+  <div class="kaart">
+    <h2>Spelers per dag</h2>
+    <p class="uitleg">Blauw: hoeveel verschillende mensen die dag speelden. Oranje: hoeveel daarvan nieuw waren. Tik op een dag voor de details.</p>
+    <div class="legenda"><span><i style="background:var(--actief)"></i>Spelers</span><span><i class="lijn" style="background:var(--nieuw)"></i>Nieuwe spelers</span></div>
+    <div class="grafiek" id="grafiek"><div class="tip" id="tip"></div></div>
+  </div>
+
+  <div class="kaart">
+    <h2>Geld (schatting)</h2>
+    <p class="uitleg" id="geldUitleg">Wat je ongeveer overhoudt in deze periode, na BTW en Googles deel (15%), vóór inkomstenbelasting.</p>
+    <table class="geld" id="geld"></table>
+    <p class="klein">Reclame: ongeveer 0,5 cent per bekeken reclame. Het echte bedrag zie je in AdMob. Aankopen: na BTW (21%) en 15% voor Google.</p>
+  </div>
+
+  <div class="twee">
+    <div class="kaart">
+      <h2>Per startdag</h2>
+      <p class="uitleg">Van de nieuwe spelers op die dag: hoeveel kwamen de dag erna terug, en een week later?</p>
+      <div class="tabelwrap"><table id="groepen"></table></div>
+    </div>
+    <div class="kaart">
+      <h2>Waarop spelen ze? (7 dagen)</h2>
+      <table id="platform"></table>
+      <h2 style="margin-top:14px">Welke versie? (7 dagen)</h2>
+      <table id="versies"></table>
+    </div>
+  </div>
+
+  <div class="kaart">
+    <h2>Laatste aankopen</h2>
+    <table id="aankopen"></table>
+  </div>
+
+  <div class="kaart">
+    <h2>Alles per dag</h2>
+    <div class="tabelwrap"><table id="perdag"></table></div>
+  </div>
+
+  <div class="kaart">
+    <h2>Jezelf niet meetellen</h2>
+    <p class="uitleg">Vul de spelerscodes in van je eigen telefoons (staat in het spel bij je profiel, bijvoorbeeld ABCD-EFGH-JKMN). Die tellen dan niet mee. Meerdere codes scheiden met een komma.</p>
+    <div class="rij"><input id="negeer" placeholder="ABCD-EFGH-JKMN, ..." autocomplete="off" spellcheck="false"><button id="negeerOk" class="zacht">OPSLAAN</button></div>
+    <p class="klein"><button class="zacht" id="vergeet" style="height:34px;font-size:12px">Code vergeten op dit toestel</button></p>
+  </div>
+</div>
+</main>
+
+<script>
+const SUPA={url:'https://nbnhmtxtaoovdwswltzm.supabase.co',key:'sb_publishable_cZCTV8FNri8I0eO3t4ov_A_yukM5B7f'};
+// wat jij ongeveer overhoudt per aankoop (na 21% BTW en 15% Google)
+const NETTO={munten_1500:.70,munten_5000:2.10,munten_11000:4.21,munten_25000:8.42,boink_pro:3.51};
+const NAMEN={munten_1500:'1.500 munten',munten_5000:'5.000 munten',munten_11000:'11.000 munten',munten_25000:'25.000 munten',boink_pro:'PRO'};
+const PER_RECLAME=.005;
+const $=id=>document.getElementById(id);
+const getal=n=>Math.round(n||0).toLocaleString('nl-NL');
+const euro=n=>'€ '+(n||0).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dagNaam=d=>new Date(d+'T12:00:00Z').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+const kort=d=>new Date(d+'T12:00:00Z').toLocaleDateString('nl-NL',{day:'numeric',month:'numeric'});
+const codeNetjes=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+const lees=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const zet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+
+let dagen=30, data=null;
+
+async function haal(){
+  const code=$('code').value.trim();
+  if(!code){$('melding').textContent='Vul je geheime code in.';return}
+  $('melding').className='melding ok';$('melding').textContent='Even ophalen...';
+  const negeer=lees('boinkNegeer').split(',').map(codeNetjes).filter(x=>x.length>=8);
+  try{
+    const r=await fetch(SUPA.url+'/rest/v1/rpc/boink_cijfers',{method:'POST',
+      headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'},
+      body:JSON.stringify({p_code:code,p_tot:new Date().toISOString().slice(0,10),p_dagen:dagen,p_negeer:negeer})});
+    if(!r.ok){
+      const t=await r.text();
+      $('melding').className='melding';
+      if(/verkeerde code/.test(t))$('melding').textContent='Die code klopt niet.';
+      else if(r.status===404||/boink_cijfers/.test(t))$('melding').textContent='De cijfers staan nog niet aan. Draai eerst supabase/cijfers.sql in Supabase.';
+      else $('melding').textContent='Ophalen lukte niet ('+r.status+'). Probeer het zo nog eens.';
+      return;
+    }
+    data=await r.json();
+    zet('boinkCijferCode',code);
+    $('melding').textContent='';$('inlog').classList.add('verborgen');$('alles').classList.remove('verborgen');
+    toon();
+  }catch(e){$('melding').className='melding';$('melding').textContent='Geen verbinding. Heb je internet?'}
+}
+
+function oordeel(n,p){
+  // grenzen: gemiddelde games en de beste games
+  const g={1:[22,35],7:[4,15],30:[.7,5]}[n];
+  if(p>=g[1])return ['goed','&#10003; Goed'];
+  if(p>=g[0])return ['let','&#126; Gemiddeld'];
+  return ['laag','! Laag'];
+}
+
+function toon(){
+  const d=data, reeks=d.reeks||[], vandaag=reeks[reeks.length-1]||{};
+  $('sub').textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+' · laatste '+d.dagen+' dagen';
+  $('tVandaag').textContent=getal(vandaag.actief);
+  $('tVandaagNieuw').textContent=getal(vandaag.nieuw)+' nieuw · '+getal(vandaag.potjes)+' potjes';
+  const t=d.totaal||{};
+  $('tWeek').textContent=getal(t.week);$('tMaand').textContent=getal(t.maand);$('tTotaal').textContent=getal(t.spelers);
+  $('tTotaalExtra').textContent=getal(t.ingelogd)+' ingelogd · '+getal(t.pro)+' PRO';
+
+  // terugkomers
+  const tg=d.terug||{};
+  $('terug').innerHTML=[1,7,30].map(n=>{
+    const x=tg[n]||{spelers:0,terug:0}, p=pct(x.terug,x.spelers);
+    const titel=n===1?'Na 1 dag':n===7?'Na 7 dagen':'Na 30 dagen';
+    if(x.spelers<20)return `<div class="tr"><small>${titel}</small><b>${x.spelers?String(p).replace('.',',')+'%':'-'}</b><span class="oordeel weinig">Nog te weinig spelers</span><span class="n">${getal(x.terug)} van ${getal(x.spelers)}</span></div>`;
+    const [k,l]=oordeel(n,p);
+    return `<div class="tr"><small>${titel}</small><b>${String(p).replace('.',',')}%</b><span class="oordeel ${k}">${l}</span><span class="n">${getal(x.terug)} van ${getal(x.spelers)}</span></div>`;
+  }).join('');
+
+  grafiek(reeks);
+
+  // geld
+  const prod=d.producten||{};
+  const reclames=reeks.reduce((a,x)=>a+(x.reclames||0),0);
+  let rijen='<tr><th>Wat</th><th>Aantal</th><th>Jij krijgt</th></tr>';
+  let totaal=reclames*PER_RECLAME;
+  rijen+=`<tr><td>Reclames bekeken</td><td>${getal(reclames)}</td><td>${euro(reclames*PER_RECLAME)}</td></tr>`;
+  for(const id of Object.keys(NETTO)){const n=prod[id]||0;totaal+=n*NETTO[id];rijen+=`<tr><td>${NAMEN[id]}</td><td>${getal(n)}</td><td>${euro(n*NETTO[id])}</td></tr>`}
+  for(const id of Object.keys(prod))if(!(id in NETTO))rijen+=`<tr><td>${esc(id)}</td><td>${getal(prod[id])}</td><td>?</td></tr>`;
+  rijen+=`<tr class="totaal"><td>Totaal</td><td></td><td>${euro(totaal)}</td></tr>`;
+  $('geld').innerHTML=rijen;
+  $('geldUitleg').textContent='Wat je ongeveer overhoudt in de laatste '+d.dagen+' dagen, na BTW en Googles deel (15%), vóór inkomstenbelasting. Per dag gemiddeld '+euro(totaal/d.dagen)+'.';
+
+  // per startdag
+  const gr=d.groepen||[];
+  $('groepen').innerHTML='<tr><th>Startdag</th><th>Nieuw</th><th>Dag erna</th><th>Week later</th></tr>'+gr.map(x=>{
+    const c=(v)=>v==null?'<span style="color:var(--ink2)">nog niet</span>':x.nieuw?getal(v)+' <span style="color:var(--ink2)">('+String(pct(v,x.nieuw)).replace('.',',')+'%)</span>':'0';
+    return `<tr><td>${dagNaam(x.dag)}</td><td>${getal(x.nieuw)}</td><td>${c(x.d1)}</td><td>${c(x.d7)}</td></tr>`}).join('');
+
+  // platform en versies
+  const tabel=(o,naam)=>{const k=Object.keys(o||{}).sort((a,b)=>o[b]-o[a]);const som=k.reduce((a,x)=>a+o[x],0);
+    return `<tr><th>${naam}</th><th>Spelers</th><th>Deel</th></tr>`+(k.length?k.map(x=>`<tr><td>${esc(PLATFORM[x]||x)}</td><td>${getal(o[x])}</td><td>${String(pct(o[x],som)).replace('.',',')}%</td></tr>`).join(''):'<tr><td colspan="3">Nog niets</td></tr>')};
+  $('platform').innerHTML=tabel(d.platform,'Waarop');$('versies').innerHTML=tabel(d.versies,'Versie');
+
+  // laatste aankopen
+  const la=d.laatste_aankopen||[];
+  $('aankopen').innerHTML='<tr><th>Dag</th><th>Wat</th><th>Waar</th><th>Jij krijgt</th></tr>'+(la.length?la.map(x=>`<tr><td>${dagNaam(x.dag)}</td><td>${esc(NAMEN[x.product]||x.product)}</td><td>${esc(PLATFORM[x.platform]||x.platform)}</td><td>${NETTO[x.product]!=null?euro(NETTO[x.product]):'?'}</td></tr>`).join(''):'<tr><td colspan="4">Nog geen aankopen</td></tr>');
+
+  // alles per dag
+  $('perdag').innerHTML='<tr><th>Dag</th><th>Spelers</th><th>Nieuw</th><th>Potjes</th><th>Reclame</th><th>Koop</th><th>Min.</th></tr>'+
+    reeks.slice().reverse().map(x=>`<tr><td>${kort(x.dag)}</td><td>${getal(x.actief)}</td><td>${getal(x.nieuw)}</td><td>${getal(x.potjes)}</td><td>${getal(x.reclames)}</td><td>${getal(x.aankopen)}</td><td>${x.actief?Math.round(x.minuten/x.actief):0}</td></tr>`).join('');
+}
+const PLATFORM={android:'Android-app',ios:'iPhone-app',web:'Website',webgratis:'Gratis website',app:'App',onbekend:'Onbekend'};
+
+/* staafgrafiek (spelers) met een lijn (nieuwe spelers), één as */
+function grafiek(reeks){
+  const box=$('grafiek'), tip=$('tip');
+  const B=Math.max(320,Math.min(820,box.clientWidth||600)), Hh=210, L=34, R=8, T=10, O=26;
+  const n=reeks.length||1, w=(B-L-R)/n;
+  const max=Math.max(4,...reeks.map(x=>Math.max(x.actief,x.nieuw)));
+  // nette stappen: 1, 2, 5, 10, 20, 50 ... zodat elke lijn een rond getal is
+  let stap=1;for(const m of [1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000,20000,50000,100000]){stap=m;if(m*4>=max)break}
+  const top=stap*4;
+  const y=v=>T+(Hh-T-O)*(1-v/top);
+  let s=`<svg viewBox="0 0 ${B} ${Hh}" role="img" aria-label="Spelers en nieuwe spelers per dag">`;
+  for(let i=0;i<=4;i++){const v=top*i/4,yy=y(v);s+=`<line x1="${L}" x2="${B-R}" y1="${yy}" y2="${yy}" stroke="${i?'#ffffff14':'#ffffff33'}" stroke-width="1"/><text x="${L-6}" y="${yy+4}" fill="#a9a3c4" font-size="11" text-anchor="end">${getal(v)}</text>`}
+  const bw=Math.max(2,Math.min(22,w-2));
+  reeks.forEach((x,i)=>{
+    const cx=L+w*i+w/2, h=Math.max(0,y(0)-y(x.actief));
+    if(h>0){const r=Math.min(4,bw/2,h);const x0=cx-bw/2,y0=y(x.actief),y1=y(0);
+      s+=`<path d="M${x0},${y1}V${y0+r}Q${x0},${y0} ${x0+r},${y0}H${x0+bw-r}Q${x0+bw},${y0} ${x0+bw},${y0+r}V${y1}Z" fill="var(--actief)"/>`}
+    const elke=Math.ceil(n/7);
+    if(i%elke===0||i===n-1)s+=`<text x="${cx}" y="${Hh-8}" fill="#a9a3c4" font-size="11" text-anchor="middle">${kort(x.dag)}</text>`;
+  });
+  const pts=reeks.map((x,i)=>`${L+w*i+w/2},${y(x.nieuw)}`).join(' ');
+  s+=`<polyline points="${pts}" fill="none" stroke="var(--nieuw)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(n<=31)reeks.forEach((x,i)=>{s+=`<circle cx="${L+w*i+w/2}" cy="${y(x.nieuw)}" r="3" fill="var(--nieuw)" stroke="var(--bg)" stroke-width="2"/>`});
+  s+=`<line id="kruis" x1="0" x2="0" y1="${T}" y2="${y(0)}" stroke="#ffffff55" stroke-width="1" opacity="0"/>`;
+  reeks.forEach((x,i)=>{s+=`<rect data-i="${i}" x="${L+w*i}" y="${T}" width="${w}" height="${y(0)-T}" fill="transparent"/>`});
+  s+='</svg>';
+  box.innerHTML=s;box.appendChild(tip);
+  const svg=box.querySelector('svg'), kruis=svg.querySelector('#kruis');
+  const toonTip=e=>{
+    const r=e.target.closest('rect[data-i]');if(!r){tip.style.opacity=0;kruis.setAttribute('opacity',0);return}
+    const x=reeks[+r.dataset.i], sch=svg.getBoundingClientRect().width/B, cx=(L+w*(+r.dataset.i)+w/2);
+    kruis.setAttribute('x1',cx);kruis.setAttribute('x2',cx);kruis.setAttribute('opacity',1);
+    tip.innerHTML=`<b>${dagNaam(x.dag)}</b>${getal(x.actief)} spelers<br>${getal(x.nieuw)} nieuw<br>${getal(x.potjes)} potjes`;
+    tip.style.opacity=1;
+    const tw=tip.offsetWidth, px=cx*sch;
+    tip.style.left=Math.max(0,Math.min(box.clientWidth-tw,px-tw/2))+'px';tip.style.top='-6px';
+  };
+  svg.addEventListener('pointermove',toonTip);svg.addEventListener('pointerdown',toonTip);
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;kruis.setAttribute('opacity',0)});
+}
+
+$('open').onclick=haal;
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')haal()});
+document.querySelectorAll('#periode [data-d]').forEach(b=>b.onclick=()=>{dagen=+b.dataset.d;document.querySelectorAll('#periode [data-d]').forEach(x=>x.classList.toggle('aan',x===b));haal()});
+$('ververs').onclick=haal;
+$('negeer').value=lees('boinkNegeer');
+$('negeerOk').onclick=()=>{zet('boinkNegeer',$('negeer').value.split(',').map(x=>x.trim()).filter(Boolean).join(', '));$('negeer').value=lees('boinkNegeer');haal()};
+$('vergeet').onclick=()=>{zet('boinkCijferCode','');$('code').value='';data=null;$('alles').classList.add('verborgen');$('inlog').classList.remove('verborgen')};
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(data)grafiek(data.reeks||[])},150)});
+const bewaard=lees('boinkCijferCode');if(bewaard){$('code').value=bewaard;haal()}
+</script>
+</body>
+</html>

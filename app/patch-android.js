@@ -50,6 +50,13 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
    '<application$1>\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="' + ADMOB_APP_ID + '"/>'],
 ]);
 
+// 1c. Inloggen met Google: na het inloggen stuurt de browser je terug naar
+//     com.skinrem32.boink://login. Dit zorgt dat die link de app opent.
+bewerk('android/app/src/main/AndroidManifest.xml', [
+  ['terugkom-link na inloggen', /(<category android:name="android\.intent\.category\.LAUNCHER"\s*\/>\s*<\/intent-filter>)/,
+   '$1\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.skinrem32.boink" android:host="login" />\n            </intent-filter>'],
+]);
+
 // 2. Schermvullend
 bewerk('android/app/src/main/res/values/styles.xml', [
   ['schermvullend', /(<style name="AppTheme[^"]*"[^>]*>)/g,

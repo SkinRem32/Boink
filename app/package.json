@@ -4,10 +4,12 @@
   "private": true,
   "description": "BOINK! als Android- en iOS-app",
   "dependencies": {
+    "@capacitor-community/admob": "^6.0.0",
     "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/browser": "^6.0.0",
     "@capacitor/core": "^6.2.0",
     "@capacitor/ios": "^6.2.0",
-    "@capacitor-community/admob": "^6.0.0",
     "cordova-plugin-purchase": "^13.10.0"
   },
   "devDependencies": {

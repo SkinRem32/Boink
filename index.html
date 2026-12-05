@@ -175,6 +175,30 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 @keyframes feest{to{background-position:-200% 0}}
 .instKop{width:100%;margin:6px 0 -2px 2px;text-align:left;font:900 10.5px Nunito,sans-serif;letter-spacing:1.2px;opacity:.6;text-transform:uppercase}
 .instRij span small{display:block;font:800 10.5px Nunito,sans-serif;opacity:.6;margin-top:1px}
+.accBox{width:100%;background:#ffffff0b;border:1.5px solid #ffffff17;border-radius:14px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:9px}
+.accBox[hidden]{display:none}
+.accBox p{margin:0;font:700 13px Nunito,sans-serif;opacity:.85;line-height:1.35}
+.gKnop{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:#fff;color:#1f1f1f;font:800 15px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0000004d}
+.gKnop svg{flex:none;width:20px;height:20px}
+.gKnop:active{transform:translateY(2px);box-shadow:0 1px 0 #0000004d}
+.gKnop:disabled{opacity:.6}
+.accWie{display:flex;align-items:center;gap:10px;min-width:0}
+.accWie>i{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3ddc97,#2aa7ff);display:grid;place-items:center;font:900 17px Nunito,sans-serif;font-style:normal;color:#1b1340}
+.accWie>div{min-width:0}
+.accWie b{display:block;font:900 14px Nunito,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accWie small{display:block;font:700 11.5px Nunito,sans-serif;opacity:.7;margin-top:1px}
+.accWie small.ok{color:#7dffc4;opacity:.9}
+.accLinks{display:flex;gap:16px;flex-wrap:wrap}
+.accLinks button{background:none;border:0;color:#fffaf0;opacity:.72;font:800 12.5px Nunito,sans-serif;padding:3px 0;text-decoration:underline;cursor:pointer}
+.accLinks button.weg{color:#ff9aa8}
+.accKeus{width:100%;text-align:left;background:#ffffff10;border:2px solid #ffffff22;border-radius:14px;padding:12px 13px;color:#fffaf0;margin-top:8px;cursor:pointer;font:700 13px Nunito,sans-serif;line-height:1.4}
+.accKeus b{display:block;font:900 16px Nunito,sans-serif;margin-bottom:3px}
+.accKeus.cloud{border-color:#3ddc9799;background:#3ddc9714}
+.accKeus:active{transform:scale(.98)}
+.accTipTxt{margin:0 0 12px}
+.pfAcc{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:linear-gradient(90deg,#2aa7ff2e,#ffffff08);border:1.5px solid #2aa7ff77;border-radius:13px;padding:11px 13px;color:#fffaf0;font:900 14px Nunito,sans-serif;cursor:pointer}
+.pfAcc[hidden]{display:none}
+.pfAcc i{font-style:normal;font-size:20px;opacity:.7}
 .instHulp{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:4px;background:linear-gradient(90deg,#3ddc9726,#ffffff08);border:1.5px solid #3ddc9766;border-radius:13px;padding:11px 13px;color:#fffaf0;font:900 14px Nunito,sans-serif;cursor:pointer}
 .instHulp i{font-style:normal;font-size:20px;opacity:.7}
 .webMelding{grid-column:1/-1;background:linear-gradient(90deg,#7fe3ff26,#ffffff08);border:1.5px solid #7fe3ff66;border-radius:14px;padding:9px 12px;text-align:left;font:800 12px/1.4 Nunito,sans-serif;margin-bottom:6px}
@@ -761,6 +785,8 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 
   <div class="ov dim" id="instP" hidden>
     <div class="panel"><h2>Instellingen</h2>
+      <p class="instKop" id="accKop" hidden>Account</p>
+      <div class="accBox" id="accBox" hidden></div>
       <p class="instKop">Geluid en gevoel</p>
       <div class="instLijst">
         <div class="instRij"><span>Geluid</span><button class="instKnop" id="mute"><svg viewBox="0 0 24 24" id="muteIco"></svg><em id="muteTxt">Alles aan</em></button></div>
@@ -785,6 +811,23 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="link instWis" id="wisData">Mijn gegevens wissen</button>
       <button class="link" id="verBtn">Versie</button>
       <button class="btn" id="instBack">TERUG</button>
+    </div>
+  </div>
+
+  <div class="ov dim" id="accKeusP" hidden>
+    <div class="panel"><h2>Welke voortgang houden?</h2>
+      <p class="note">Op je account staat andere voortgang dan op deze telefoon. Kies welke je wilt houden. De andere raak je kwijt.</p>
+      <button class="accKeus cloud" id="accKeusCloud" type="button"></button>
+      <button class="accKeus" id="accKeusHier" type="button"></button>
+      <button class="link" id="accKeusUit" type="button">Toch niet inloggen</button>
+    </div>
+  </div>
+
+  <div class="ov dim" id="accTipP" hidden>
+    <div class="panel"><h2>Bewaar je voortgang</h2>
+      <p class="note accTipTxt">Log in met Google. Nieuwe telefoon, of raak je deze kwijt? Dan heb je al je munten, poppetjes en levels meteen terug.</p>
+      <button class="gKnop" id="accTipIn" type="button"></button>
+      <button class="link" id="accTipLater" type="button">Later</button>
     </div>
   </div>
 
@@ -827,6 +870,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       </div>
       <div class="pfBel" id="pfBel"></div>
       <div class="pfGrid" id="pfGrid"></div>
+      <button class="pfAcc" id="pfAcc" type="button" hidden><span>Bewaar je voortgang met Google</span><i>&#8250;</i></button>
       <p class="line vrlabel">Naam in de ranglijst</p>
       <div style="display:flex;gap:8px;width:100%">
         <input id="pfNaamIn" class="codein" maxlength="16" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;text-transform:none;letter-spacing:.3px;font:900 17px Nunito,sans-serif;height:48px;padding:0 14px;text-align:left">
@@ -1289,6 +1333,7 @@ const EN={
   'Elke dag op rij de toren spelen = grotere beloning. Dag overslaan? Dan begin je weer bij dag 1.':'Play the tower on consecutive days for a bigger reward. Skip a day and you start at day 1 again.','Vliegkracht':'Flight power','Vuurkracht':'Fire power','Muntenjager':'Coin hunter','Redding':'Rescue','Schild':'Shield',
   'Jetpack, propeller en raket houden het langer vol':'Jetpack, propeller and rocket last longer','De blaster schiet veel langer':'The blaster fires much longer',
   'Muntmagneet, en goudkoorts duurt langer':'Coin magnet, and gold fever lasts longer','Startschild, en vangnetten die je opvangen':'Starting shield, and safety nets that catch you',
+  'Account':'Account','Welke voortgang houden?':'Which progress do you want to keep?','Op je account staat andere voortgang dan op deze telefoon. Kies welke je wilt houden. De andere raak je kwijt.':'Your account has different progress than this phone. Choose which one to keep. You will lose the other one.','Toch niet inloggen':'Do not sign in after all','Bewaar je voortgang':'Save your progress','Log in met Google. Nieuwe telefoon, of raak je deze kwijt? Dan heb je al je munten, poppetjes en levels meteen terug.':'Sign in with Google. New phone, or lost this one? Then you get all your coins, characters and levels back right away.','Later':'Later','Bewaar je voortgang met Google':'Save your progress with Google','Van je account':'From your account','Van deze telefoon':'From this phone','Inloggen met Google':'Sign in with Google','Bewaar je voortgang. Nieuwe telefoon? Log in en je hebt alles meteen terug.':'Save your progress. New phone? Sign in and you get everything back right away.','Nu opslaan':'Save now','Uitloggen':'Sign out','Account verwijderen':'Delete account','Geen internet. Probeer het straks nog eens.':'No internet. Please try again later.','Inloggen met Google komt binnenkort':'Sign in with Google is coming soon','Inloggen werkt in de app en op de website':'Signing in works in the app and on the website','Inloggen lukt nu niet. Update de app.':'Signing in does not work right now. Please update the app.','Ingelogd met Google!':'Signed in with Google!','Inloggen is niet gelukt. Probeer het nog eens.':'Signing in failed. Please try again.','Je voortgang staat veilig in je account':'Your progress is safe in your account','Welkom terug! Je voortgang is opgehaald.':'Welcome back! Your progress has been loaded.','Je voortgang van je andere toestel is opgehaald.':'Your progress from your other device has been loaded.','Je voortgang van je account is opgehaald.':'Your progress from your account has been loaded.','Deze voortgang staat nu in je account':'This progress is now in your account','Opslaan lukte niet. We proberen het straks opnieuw.':'Saving failed. We will try again soon.','Niet ingelogd. Je speelt verder met deze telefoon.':'Not signed in. You keep playing on this phone.','Opgeslagen in je account':'Saved in your account','Opslaan lukte niet. Heb je internet?':'Saving failed. Are you online?','Uitgelogd. Je voortgang blijft bewaard in je account.':'Signed out. Your progress stays saved in your account.','Je account is verwijderd. Op deze telefoon speel je gewoon verder.':'Your account was deleted. You can keep playing on this phone.','Verwijderen lukte niet. Heb je internet?':'Deleting failed. Are you online?',
   ' bereik':' range'};
 let lang='nl';
 const TT_CACHE=new Map();let FRAG=[];
@@ -1325,7 +1370,11 @@ const versSpeler=!localStorage.getItem('boink');
 try{Object.assign(save,JSON.parse(localStorage.getItem('boink')||'{}'))}catch(e){}
 // een nieuwe speler hoeft geen oude omrekeningen van prijzen te krijgen
 if(versSpeler){save.prijs2=1;save.prijs3=1}
-const store=()=>{try{localStorage.setItem('boink',JSON.stringify(save))}catch(e){}};
+/* store() bewaart op de telefoon. Ben je ingelogd, dan gaat het even later
+   ook naar je account (zie ACCOUNT verderop). bewaarStil() bewaart alleen. */
+var stopBewaren=false;   // na "gegevens wissen" of vlak voor herladen: niets meer terugschrijven
+const bewaarStil=()=>{if(stopBewaren)return;try{localStorage.setItem('boink',JSON.stringify(save))}catch(e){}};
+const store=()=>{if(cloudKlaar)save.cloudVuil=1;bewaarStil();cloudPlan()};
 save.lv=save.lv||{};if(save.upg&&save.upg.schild)save.lv.schild=1;if(save.upg&&save.upg.magneet&&!save.lv.magneet)save.lv.magneet=1;save.upg={};
 /* Zeven upgrades werden er vier. Wie al had gekocht, raakt niets kwijt:
    oude niveaus worden omgerekend en naar boven afgerond. */
@@ -2391,7 +2440,7 @@ function die(cause){
   state='dead';deadT=0;shake=.6;flash=cause==='val'?0:.3;buzz([100,50,150]);snd(cause==='val'?400:160,.6,'sawtooth',.09,60);
   $('pauseBtn').hidden=true;p.jet=0;p.prop=0;
   if(cause!=='val')for(let k=0;k<26;k++)parts.push({x:p.x,y:p.y,vx:rnd(-280,280),vy:rnd(-360,80),t:1,t0:1,c:pickOne([skin().kleur,'#fffaf0','#ffc531']),s:rnd(4,9),round:Math.random()<.5});
-  save.tries++;games++;const h=Math.floor(height),normal=run.mode==='normaal';
+  save.tries++;games++;cijferPotje();const h=Math.floor(height),normal=run.mode==='normaal';
   /* Begin je hoger via "Start hoger", dan krijg je die meters cadeau. Dat is
      oefenen, geen prestatie: zo'n potje telt niet voor je record, je maandscore,
      je bekers of de wereldranglijst. XP krijg je wel, over wat je echt klom. */
@@ -2489,10 +2538,10 @@ async function echteReclame(soort,klaar,anders){
   try{
     if(soort==='tussen'){
       await A.prepareInterstitial({adId:WINKEL.reclameCodes.tussen,isTesting:WINKEL.admobTest});
-      await A.showInterstitial();klaar();
+      await A.showInterstitial();telReclame();klaar();
     }else{
       await A.prepareRewardVideoAd({adId:WINKEL.reclameCodes.beloond,isTesting:WINKEL.admobTest});
-      await A.showRewardVideoAd();klaar();
+      await A.showRewardVideoAd();telReclame();klaar();
     }
   }catch(e){anders()}
 }
@@ -2506,7 +2555,7 @@ function kassaStart(){
                 {id:'boink_pro',type:ProductType.NON_CONSUMABLE,platform:Platform.GOOGLE_PLAY}]);
     K.when().approved(tx=>tx.verify()).verified(r=>r.finish()).finished(tx=>{
       save.kopen=save.kopen||[];const tid=tx.transactionId||'';if(tid&&save.kopen.includes(tid))return;if(tid)save.kopen.push(tid);
-      for(const pr of (tx.products||[]))geefAankoop(pr.id)});
+      for(const pr of (tx.products||[])){geefAankoop(pr.id);telAankoop(tid?tid+':'+pr.id:'',pr.id)}});
     K.when().productUpdated(pr=>{if(pr&&pr.id==='boink_pro'&&pr.owned&&!pro()){save.versie='betaald';store()}});
     K.initialize([Platform.GOOGLE_PLAY]).then(()=>{kassa=K}).catch(()=>{});
   }catch(e){kassa=null}
@@ -3709,7 +3758,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['hulpP','radP','kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP'];
+const OVS=['hulpP','radP','kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP','accKeusP','accTipP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false,xpRun=0,lvlBijStart=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();xpRun=0;lvlBijStart=spelerLevel().L;readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -3725,7 +3774,7 @@ $('pauseBtn').onclick=pause;
 $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
 $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-function showMenu(){readyY=START_Y;reset();state='menu';show('menu');tekenLevelKnop();updPasDot();updKist();updRad();$('feestBalk').hidden=!isWeekend();
+function showMenu(){readyY=START_Y;reset();state='menu';show('menu');accMenu();tekenLevelKnop();updPasDot();updKist();updRad();$('feestBalk').hidden=!isWeekend();
   $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);$('mWorldsMax').textContent=FASEN.length;{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
     $('torenBtn').textContent=over?'Naar de toren \u00b7 nog '+over:!d.klaar?'Beloning ophalen!':'Bekijk de stand';
     $('uitdSub').textContent=over?(lang==='en'?'Tower: '+over+' of '+TOREN_POG+' left':'Toren: nog '+over+' van '+TOREN_POG):!d.klaar?'Beloning klaar!':'Vandaag gespeeld';}
@@ -3884,7 +3933,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v16.9';
+const BOINK_VERSIE='v17.0';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -3941,7 +3990,10 @@ $('wisData').onclick=async()=>{
   $('wisData').textContent='Bezig...';
   try{if(liveAan())await supaRPC('delete_score',{p_device:deviceId()})}catch(e){}
   try{if(liveAan())await supaRPC('delete_profiel',{p_device:deviceId()})}catch(e){}
-  try{localStorage.removeItem('boink')}catch(e){}
+  try{if(liveAan())await supaRPC('wis_cijfers',{p_speler:deviceId()})}catch(e){}
+  try{if(ingelogd())await accRPC('verwijder_account')}catch(e){}
+  stopBewaren=true;
+  try{localStorage.removeItem('boink');localStorage.removeItem('boinkAcc')}catch(e){}
   $('wisData').textContent='Gewist. Het spel start opnieuw op.';
   setTimeout(()=>location.reload(),1200);
 };
@@ -4059,7 +4111,7 @@ $('kaartBtn').onclick=()=>{audioOn();kaartVan='menu';renderKaart();show('kaartP'
 $('kaartBack').onclick=()=>{if(kaartVan==='profiel'){renderProfiel();show('profielP')}else showMenu()};
 
 /* ================= INSTELLINGEN ================= */
-function renderInst(){
+function renderInst(){renderAcc();
   setMute();
   $('trilBtn').textContent=save.trilUit?'Uit':'Aan';
   $('trilBtn').classList.toggle('uit',!!save.trilUit);
@@ -4131,7 +4183,7 @@ function renderLvlBel(msg){
     renderProfiel();renderLvlBel('+'+getal(r.m)+' munten'+(namen.length?' en een nieuw poppetje: '+namen.join(', ')+'!':'!'));
     if($('mLvl'))tekenLevelKnop();$('mCoins').textContent=save.coins};
 }
-function renderProfiel(){
+function renderProfiel(){renderMenuAcc();
   const lv=spelerLevel(), st=save.st||{};
   // je poppetje groot bovenin
   const c=$('pfCv'), k=c.getContext('2d');
@@ -4537,6 +4589,304 @@ if(inApp){let reserve=0;
     if(open)showMenu();
     /* in het menu: nog een keer terug sluit de app */
   });}
+/* ================= ACCOUNT: inloggen met Google =================
+   Iedereen speelt meteen, zonder account. Log je in met Google, dan staat
+   je voortgang ook veilig op de server. Nieuwe telefoon? Inloggen en je hebt
+   alles terug. Dit werkt pas als supabase/account.sql is gedraaid en Google
+   aan staat in Supabase. Tot die tijd zegt de knop "komt binnenkort".
+   In de app gaat inloggen via de browser en komt hij terug via de link
+   com.skinrem32.boink://login. Op de website gewoon via de pagina zelf. */
+const APP_TERUG='com.skinrem32.boink://login';
+const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const accMag=()=>liveAan()&&!GRATIS_WEB;
+let sessie=null;try{sessie=JSON.parse(localStorage.getItem('boinkAcc')||'null')}catch(e){}
+function sessieBewaar(){try{sessie?localStorage.setItem('boinkAcc',JSON.stringify(sessie)):localStorage.removeItem('boinkAcc')}catch(e){}}
+const ingelogd=()=>!!(sessie&&sessie.rt);
+let googleAan=null;
+async function googleBeschikbaar(){
+  if(googleAan!==null)return googleAan;
+  try{
+    const r=await fetch(SUPA.url+'/auth/v1/settings',{headers:{apikey:SUPA.key}});
+    if(!r.ok)return false;
+    const j=await r.json();googleAan=!!(j&&j.external&&j.external.google);
+  }catch(e){return false}
+  return googleAan;
+}
+function jwtInfo(t){try{return JSON.parse(decodeURIComponent(escape(atob(String(t).split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return {}}}
+/* Leest de inlog-gegevens uit de terugkom-link. Geeft 'ok', 'fout' of ''. */
+function sessieUit(tekst){
+  const q=new URLSearchParams(String(tekst||'').replace(/^[#?]/,''));
+  if(q.get('error')||q.get('error_description'))return 'fout';
+  const at=q.get('access_token'),rt=q.get('refresh_token');
+  if(!at||!rt)return '';
+  const info=jwtInfo(at);
+  sessie={at,rt,exp:Date.now()+(+q.get('expires_in')||3600)*1000,email:info.email||'',id:info.sub||''};
+  sessieBewaar();return 'ok';
+}
+/* Een geldige sleutel. Na een uur verloopt hij; dan halen we een nieuwe.
+   Er loopt er altijd maar één tegelijk, anders raakt de server in de war. */
+let verversBezig=null;
+async function accToken(){
+  if(!ingelogd())return null;
+  if(Date.now()<sessie.exp-60000)return sessie.at;
+  if(!verversBezig)verversBezig=(async()=>{
+    try{
+      const r=await fetch(SUPA.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',
+        headers:{apikey:SUPA.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sessie.rt})});
+      if(r.status===400||r.status===401||r.status===403){sessie=null;sessieBewaar();renderAcc();return null}
+      if(!r.ok)return null;
+      const j=await r.json();if(!sessie||!j.access_token)return null;
+      sessie.at=j.access_token;sessie.rt=j.refresh_token||sessie.rt;sessie.exp=Date.now()+(+j.expires_in||3600)*1000;
+      if(j.user&&j.user.email)sessie.email=j.user.email;
+      sessieBewaar();return sessie.at;
+    }catch(e){return null}
+    finally{setTimeout(()=>{verversBezig=null},0)}
+  })();
+  return verversBezig;
+}
+async function accRPC(fn,body,houdVast){
+  const t=await accToken();if(!t)throw new Error('geen sessie');
+  const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:!!houdVast,
+    headers:{apikey:SUPA.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  if(!r.ok)throw new Error('http '+r.status);
+  const tx=await r.text();return tx?JSON.parse(tx):null;
+}
+
+/* ---- inloggen en uitloggen ---- */
+async function inloggen(knop){
+  if(!accMag())return;
+  if(knop)knop.disabled=true;
+  const aan=await googleBeschikbaar();
+  if(knop)knop.disabled=false;
+  if(!aan){toast(navigator.onLine===false?'Geen internet. Probeer het straks nog eens.':'Inloggen met Google komt binnenkort','fout');return}
+  let terug=null;
+  if(isApp())terug=APP_TERUG;
+  else if(/^https?:$/.test(location.protocol))terug=location.origin+location.pathname;
+  if(!terug){toast('Inloggen werkt in de app en op de website','fout');return}
+  const url=SUPA.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(terug);
+  if(isApp()){
+    const P=window.Capacitor.Plugins||{};
+    if(P.Browser){try{await P.Browser.open({url});return}catch(e){}}
+    toast('Inloggen lukt nu niet. Update de app.','fout');return;
+  }
+  location.href=url;
+}
+function naInlogLink(uitkomst){
+  if(uitkomst==='ok'){toast('Ingelogd met Google!','goed');renderAcc();renderMenuAcc();cloudVergelijk(true);stuurCijfers()}
+  else if(uitkomst==='fout')toast('Inloggen is niet gelukt. Probeer het nog eens.','fout');
+}
+async function uitloggen(opslaan){
+  if(opslaan&&ingelogd()&&save.cloudVuil)await cloudOp();
+  const t=sessie&&sessie.at;
+  if(t){try{fetch(SUPA.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+t}}).catch(()=>{})}catch(e){}}
+  sessie=null;sessieBewaar();keusData=null;save.cloudT=null;save.cloudVuil=0;bewaarStil();renderAcc();renderMenuAcc();
+}
+
+/* ---- voortgang naar en van de server ---- */
+const CLOUD_LOS=['cloudT','cloudVuil','ds','accTip'];   // dingen die bij deze telefoon horen
+function saveVoorCloud(){const s=JSON.parse(JSON.stringify(save));for(const k of CLOUD_LOS)delete s[k];return s}
+/* vaste volgorde, zodat we twee voortgangen eerlijk kunnen vergelijken */
+function vasteVorm(o){if(Array.isArray(o))return '['+o.map(vasteVorm).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().filter(k=>o[k]!==undefined).map(k=>JSON.stringify(k)+':'+vasteVorm(o[k])).join(',')+'}';return JSON.stringify(o)}
+function zelfdeTijd(a,b){if(!a||!b)return false;if(a===b)return true;const x=Date.parse(a),y=Date.parse(b);return isFinite(x)&&isFinite(y)&&Math.abs(x-y)<2}
+const saveLeeg=s=>!s||((s.lxp||0)<120&&(s.tries||0)<5&&(s.owned||[]).length<=1);
+var cloudKlaar=false, cloudWacht=null, keusData=null;
+let cloudTimer=0,cloudBezig=false,cloudLaatsteCheck=0,laatsteVorm='';
+function cloudPlan(){
+  if(!cloudKlaar||!ingelogd())return;
+  clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudOp(),12000);
+}
+async function cloudOp(hard,houdVast){
+  if(!ingelogd()||!accMag()||keusData)return false;
+  if(cloudBezig){cloudPlan();return false}
+  if(!hard&&!save.cloudVuil)return true;
+  const data=saveVoorCloud(), vorm=vasteVorm(data);
+  if(!hard&&vorm===laatsteVorm){save.cloudVuil=0;bewaarStil();return true}   // er is niets echt veranderd
+  cloudBezig=true;clearTimeout(cloudTimer);
+  try{
+    save.cloudVuil=0;
+    const t=await accRPC('bewaar_save',{p_data:data},houdVast);
+    if(t)save.cloudT=t;laatsteVorm=vorm;bewaarStil();renderAccTijd();return true;
+  }catch(e){save.cloudVuil=1;bewaarStil();return false}
+  finally{cloudBezig=false}
+}
+/* Kijkt wat er op je account staat en zorgt dat telefoon en account weer
+   hetzelfde zijn. Alleen als het echt niet duidelijk is, vragen we het. */
+async function cloudVergelijk(naLogin){
+  if(!ingelogd()||!accMag()||keusData)return;
+  cloudLaatsteCheck=Date.now();
+  let rij=null;
+  try{const r=await accRPC('haal_save');rij=Array.isArray(r)?r[0]:r}catch(e){return}
+  const klaar=()=>{if(naLogin)toast('Je voortgang staat veilig in je account','goed')};
+  if(!rij||!rij.data){if(await cloudOp(true))klaar();return}
+  const cd=rij.data, ct=rij.bijgewerkt;
+  const cdKaal=Object.assign({},cd);for(const k of CLOUD_LOS)delete cdKaal[k];
+  if(zelfdeTijd(ct,save.cloudT)){laatsteVorm=vasteVorm(cdKaal);if(save.cloudVuil)cloudOp();klaar();return}
+  if(vasteVorm(saveVoorCloud())===vasteVorm(cdKaal)){laatsteVorm=vasteVorm(cdKaal);save.cloudT=ct;save.cloudVuil=0;bewaarStil();renderAccTijd();klaar();return}
+  if(saveLeeg(save)&&!saveLeeg(cd)){zetCloudSave(cd,ct,'Welkom terug! Je voortgang is opgehaald.');return}
+  if(saveLeeg(cd)){if(await cloudOp(true))klaar();return}
+  if(save.cloudT&&!save.cloudVuil){zetCloudSave(cd,ct,'Je voortgang van je andere toestel is opgehaald.');return}
+  if(cd.spid&&cd.spid===save.spid){
+    if((save.tries||0)>=(cd.tries||0)){if(await cloudOp(true))klaar()}
+    else zetCloudSave(cd,ct,'Je voortgang van je andere toestel is opgehaald.');
+    return;
+  }
+  toonKeus(cd,ct);
+}
+/* Zet de voortgang van je account op deze telefoon. Tijdens een potje
+   wachten we tot je weer in het menu bent. */
+function zetCloudSave(data,tijd,melding){
+  if(state!=='menu'){cloudWacht={soort:'zet',data,tijd,melding};return}
+  const kopen=[...new Set([...(save.kopen||[]),...(data.kopen||[])])];
+  const wasPro=save.versie==='betaald', ds=save.ds, accTip=save.accTip;
+  for(const k of Object.keys(save))delete save[k];
+  Object.assign(save,data);
+  save.kopen=kopen;if(wasPro)save.versie='betaald';
+  if(ds)save.ds=ds;if(accTip)save.accTip=accTip;
+  save.cloudT=tijd;save.cloudVuil=0;bewaarStil();stopBewaren=true;
+  try{sessionStorage.setItem('boinkMelding',melding||'')}catch(e){}
+  location.reload();
+}
+function saveTekst(s){
+  const lv=spelerLevel(s.lxp||0).L, en=lang==='en', pop=(s.owned||[]).length;
+  return 'Level '+lv+' · '+getal(s.coins)+(en?' coins · ':' munten · ')+pop+(en?(pop===1?' character':' characters'):(pop===1?' poppetje':' poppetjes'))+' · record '+afstand(s.best)+(s.versie==='betaald'?' · PRO':'');
+}
+function toonKeus(cd,ct){
+  keusData={cd,ct};
+  if(state!=='menu'){cloudWacht={soort:'keus'};return}
+  $('accKeusCloud').innerHTML='<b>'+esc(tt('Van je account'))+'</b><span data-notr>'+esc(saveTekst(cd))+'</span>';
+  $('accKeusHier').innerHTML='<b>'+esc(tt('Van deze telefoon'))+'</b><span data-notr>'+esc(saveTekst(save))+'</span>';
+  show('accKeusP');
+}
+$('accKeusCloud').onclick=()=>{const k=keusData;if(!k)return;keusData=null;zetCloudSave(k.cd,k.ct,'Je voortgang van je account is opgehaald.')};
+$('accKeusHier').onclick=async()=>{keusData=null;showMenu();if(await cloudOp(true))toast('Deze voortgang staat nu in je account','goed');else toast('Opslaan lukte niet. We proberen het straks opnieuw.','fout')};
+$('accKeusUit').onclick=()=>{uitloggen(false);showMenu();toast('Niet ingelogd. Je speelt verder met deze telefoon.')};
+
+/* Elke keer dat het menu opent: iets dat nog moest wachten, of de tip. */
+function accMenu(){
+  if(!cloudKlaar)return;
+  if(cloudWacht){const w=cloudWacht;cloudWacht=null;
+    if(w.soort==='zet'){zetCloudSave(w.data,w.tijd,w.melding);return}
+    if(w.soort==='keus'&&keusData){setTimeout(()=>{if(state==='menu'&&keusData)toonKeus(keusData.cd,keusData.ct)},300);return}}
+  if(keusData){setTimeout(()=>{if(state==='menu'&&keusData&&$('accKeusP').hidden)toonKeus(keusData.cd,keusData.ct)},300);return}
+  renderMenuAcc();
+  setTimeout(accTipMisschien,700);
+}
+/* Eén keer, na een paar potjes: "bewaar je voortgang". Nooit tijdens het spelen. */
+function accTipMisschien(){
+  if(!accMag()||ingelogd()||save.accTip||state!=='menu'||$('menu').hidden)return;
+  if(spelerLevel().L<3||(save.tries||0)<6||googleAan!==true)return;
+  save.accTip=1;bewaarStil();
+  $('accTipIn').innerHTML=GLOGO+'<span>'+esc(tt('Inloggen met Google'))+'</span>';
+  show('accTipP');
+}
+$('accTipIn').onclick=e=>{showMenu();inloggen(e.currentTarget)};
+$('accTipLater').onclick=()=>showMenu();
+$('pfAcc').onclick=e=>inloggen(e.currentTarget);
+function renderMenuAcc(){const b=$('pfAcc');if(b)b.hidden=!(accMag()&&!ingelogd()&&googleAan!==false)}
+
+/* ---- het blokje Account bij Instellingen ---- */
+let accWegStap=0;
+function renderAcc(){
+  const box=$('accBox');if(!box)return;
+  const mag=accMag();box.hidden=!mag;$('accKop').hidden=!mag;if(!mag)return;
+  if(!ingelogd()){
+    box.innerHTML='<p>'+esc(tt('Bewaar je voortgang. Nieuwe telefoon? Log in en je hebt alles meteen terug.'))+'</p>'+
+      '<button class="gKnop" id="accIn" type="button">'+GLOGO+'<span>'+esc(tt('Inloggen met Google'))+'</span></button>';
+    $('accIn').onclick=e=>inloggen(e.currentTarget);
+    return;
+  }
+  const mail=sessie.email||'Google';
+  box.innerHTML='<div class="accWie"><i>'+esc((mail[0]||'G').toUpperCase())+'</i><div><b data-notr>'+esc(mail)+'</b><small id="accTijd"></small></div></div>'+
+    '<div class="accLinks"><button id="accNu" type="button">'+esc(tt('Nu opslaan'))+'</button><button id="accUit" type="button">'+esc(tt('Uitloggen'))+'</button><button id="accWeg" class="weg" type="button">'+esc(tt('Account verwijderen'))+'</button></div>';
+  renderAccTijd();
+  $('accNu').onclick=async()=>{$('accNu').disabled=true;const ok=await cloudOp(true);if($('accNu'))$('accNu').disabled=false;toast(ok?'Opgeslagen in je account':'Opslaan lukte niet. Heb je internet?',ok?'goed':'fout')};
+  $('accUit').onclick=async()=>{await uitloggen(true);toast('Uitgelogd. Je voortgang blijft bewaard in je account.','goed')};
+  accWegStap=0;
+  $('accWeg').onclick=async()=>{
+    const b=$('accWeg');
+    if(accWegStap===0){accWegStap=1;b.textContent=tt('Zeker weten? Tik nog een keer');setTimeout(()=>{if(accWegStap===1&&$('accWeg')){accWegStap=0;$('accWeg').textContent=tt('Account verwijderen')}},5000);return}
+    accWegStap=2;b.textContent=tt('Bezig...');
+    try{await accRPC('verwijder_account');sessie=null;sessieBewaar();save.cloudT=null;save.cloudVuil=0;bewaarStil();renderAcc();renderMenuAcc();
+      toast('Je account is verwijderd. Op deze telefoon speel je gewoon verder.','goed')}
+    catch(e){toast('Verwijderen lukte niet. Heb je internet?','fout');renderAcc()}
+  };
+}
+function renderAccTijd(){
+  const el=$('accTijd');if(!el||!ingelogd())return;
+  const t=save.cloudT?Date.parse(save.cloudT):0, en=lang==='en';
+  el.classList.toggle('ok',!!t&&!save.cloudVuil);
+  if(!t){el.textContent=en?'Not saved yet':'Nog niet opgeslagen';return}
+  const m=Math.floor((Date.now()-t)/60000);
+  const wanneer=m<1?(en?'just now':'net'):m<60?m+(en?' min ago':' min geleden'):new Date(t).toLocaleString(en?'en-GB':'nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  el.textContent=(en?'Progress saved · ':'Voortgang bewaard · ')+wanneer;
+}
+
+/* ================= CIJFERS (anoniem) =================
+   Zodat jij kunt zien hoeveel spelers er zijn en wie terugkomt. Per dag
+   alleen: je spelerscode, hoeveel potjes, echte reclames en minuten, en of
+   je PRO of ingelogd bent. Geen naam, geen e-mail. Werkt pas als
+   supabase/cijfers.sql is gedraaid; daarvoor gaat het stil mis. */
+function platformNaam(){
+  if(GRATIS_WEB)return 'webgratis';
+  if(isApp()){try{return String(window.Capacitor.getPlatform()||'app').replace(/[^a-z]/g,'')}catch(e){return 'app'}}
+  return 'web';
+}
+function dagStat(){const d=today();if(!save.ds||save.ds.dag!==d)save.ds={dag:d,p:0,r:0,s:0};return save.ds}
+let cijferTimer=0,zichtbaarSinds=Date.now();
+function telTijd(){const nu=Date.now();if(!document.hidden)dagStat().s+=Math.min(3*3600,Math.max(0,(nu-zichtbaarSinds)/1000));zichtbaarSinds=nu}
+function stuurCijfers(direct){
+  if(!liveAan())return;
+  clearTimeout(cijferTimer);
+  cijferTimer=setTimeout(()=>{
+    const d=dagStat();
+    try{fetch(SUPA.url+'/rest/v1/rpc/tel_bezoek',{method:'POST',keepalive:true,headers:supaHead(),body:JSON.stringify({
+      p_speler:deviceId(),p_dag:d.dag,p_eerste:save.eerste||d.dag,p_potjes:d.p,p_reclames:d.r,p_minuten:Math.round(d.s/60),
+      p_platform:platformNaam(),p_versie:BOINK_VERSIE,p_ingelogd:ingelogd(),p_pro:pro()})}).catch(()=>{})}catch(e){}
+  },direct?0:3000);
+}
+function cijferPotje(){telTijd();dagStat().p++;stuurCijfers()}
+function telReclame(){dagStat().r++;bewaarStil();stuurCijfers()}
+function telAankoop(id,product){
+  if(!liveAan()||!product)return;
+  try{fetch(SUPA.url+'/rest/v1/rpc/tel_aankoop',{method:'POST',keepalive:true,headers:supaHead(),body:JSON.stringify({
+    p_id:String(id||(product+'-'+deviceId()+'-'+Date.now())).slice(0,300),p_speler:deviceId(),p_product:product,p_dag:today(),p_platform:platformNaam()})}).catch(()=>{})}catch(e){}
+}
+if(!save.eerste){save.eerste=today();bewaarStil()}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    dagStat().s+=Math.min(3*3600,Math.max(0,(Date.now()-zichtbaarSinds)/1000));zichtbaarSinds=Date.now();stuurCijfers(true);
+    if(ingelogd()&&save.cloudVuil)cloudOp(false,JSON.stringify(save).length<60000);
+  }else{
+    zichtbaarSinds=Date.now();stuurCijfers();
+    if(ingelogd()&&Date.now()-cloudLaatsteCheck>5*60000)cloudVergelijk(false);
+  }
+});
+
+/* ---- opstarten ---- */
+renderAcc();
+cloudKlaar=true;
+// terug van inloggen op de website: de gegevens staan in het adres
+if(typeof location!=='undefined'){const h=location.hash||'',q=location.search||'';
+ if(/access_token=|error_description=/.test(h)||/error_description=/.test(q)){
+   const r=sessieUit(/access_token=|error/.test(h)?h:q);
+   try{history.replaceState(null,'',location.pathname)}catch(e){}
+   if(accMag())setTimeout(()=>naInlogLink(r),400);
+ }}
+// terug van inloggen in de app
+if(isApp()){try{const P=window.Capacitor.Plugins||{};if(P.App&&P.App.addListener)P.App.addListener('appUrlOpen',ev=>{
+  const u=String(ev&&ev.url||'');if(!u.startsWith(APP_TERUG))return;
+  try{const c=P.Browser&&P.Browser.close&&P.Browser.close();if(c&&c.catch)c.catch(()=>{})}catch(e){}
+  const rest=u.slice(APP_TERUG.length);
+  naInlogLink(sessieUit(rest.includes('#')?rest.slice(rest.indexOf('#')+1):rest));
+})}catch(e){}}
+{let m=null;try{m=sessionStorage.getItem('boinkMelding');sessionStorage.removeItem('boinkMelding')}catch(e){}
+ if(m)setTimeout(()=>toast(m,'goed'),700)}
+if(accMag()){
+  googleBeschikbaar().then(()=>renderMenuAcc());
+  if(ingelogd())setTimeout(()=>cloudVergelijk(false),1500);
+}
+setTimeout(()=>stuurCijfers(true),2500);
+
 resize();showMenu();requestAnimationFrame(loop);
 laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de wereld */
 /* ---- terug kunnen zonder naar beneden te scrollen ----
@@ -4546,7 +4896,7 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
                  weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',kaartP:'kaartBack',
-                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack',radP:'radBack',hulpP:'hulpBack'};
+                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack',radP:'radBack',hulpP:'hulpBack',accTipP:'accTipLater'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
   const o=openScherm(); if(!o)return false;
