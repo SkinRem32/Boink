@@ -520,8 +520,22 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .dlvl{width:min(100%,320px);margin:2px auto 4px;text-align:left}
 .dlvlKop{display:flex;align-items:baseline;gap:7px;margin-bottom:4px}
 .dlvlKop b{font:400 17px "Lilita One",sans-serif;color:var(--mayo);letter-spacing:.4px}
-.dlvlKop span{font:900 11.5px Nunito,sans-serif;color:#fffaf0a6;flex:1}
-.dlvlKop em{font:900 12px Nunito,sans-serif;color:var(--mint);font-style:normal}
+.dlvlKop span{font:900 11.5px Nunito,sans-serif;color:#fffaf0a6;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlvlKop em{font:900 12px Nunito,sans-serif;color:var(--mint);font-style:normal;flex:none;white-space:nowrap}
+#menu[data-stap="0"] .tabbar,#menu[data-stap="0"] #vandaag{display:none!important}
+#menu[data-stap="0"] #zij,#menu[data-stap="1"] #zij,#menu[data-stap="0"] #uitdBtn,#menu[data-stap="1"] #uitdBtn,
+#menu[data-stap="0"] #feestBalk,#menu[data-stap="1"] #feestBalk{display:none!important}
+#menu[data-stap="2"] #kistBtn{display:none!important}
+#menu.stapNieuw[data-nieuw="1"] .tabbar,#menu.stapNieuw[data-nieuw="1"] #vandaag,
+#menu.stapNieuw[data-nieuw="2"] #zij,#menu.stapNieuw[data-nieuw="2"] #uitdBtn{animation:belPop .5s cubic-bezier(.2,1.4,.4,1) both .25s}
+.dlvlBel{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(90deg,#3ddc9733,#3ddc9711);border:1.5px solid #3ddc9788;color:#bfffe3;font:900 13px Nunito,sans-serif;animation:belPop .45s cubic-bezier(.2,1.4,.4,1) both .5s}
+.dlvlBel[hidden]{display:none}
+#dRij[hidden]{display:none}
+.dlvlBel i{font-style:normal;font-size:18px;opacity:.8}
+@keyframes belPop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.medal .mw{display:block;font-size:17px;line-height:1}
+.medal .mn{display:block;font:900 9.5px/1.1 Nunito,sans-serif;opacity:.8;margin-top:3px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dlvlBar{height:9px;border-radius:99px;background:#ffffff1f;overflow:hidden}
 .dlvlBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3ddc97,#7fe3ff)}
 .dlvl.omhoog .dlvlKop b{color:var(--yel)}
@@ -732,12 +746,13 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <div class="dlvl" id="dLvl">
         <div class="dlvlKop"><b id="dLvlNr">Level 1</b><span id="dLvlTitel">Beginner</span><em id="dLvlXp">+0 XP</em></div>
         <div class="dlvlBar"><i id="dLvlBar"></i></div>
+        <button class="dlvlBel" id="dLvlBel" type="button" hidden><span>Je beloning ligt klaar in je profiel</span><i>&#8250;</i></button>
       </div>
       <p class="note" id="dNext" style="color:var(--yel)"></p>
       <button class="btn" id="again">NOG 1 KEER</button>
       <button class="btn m s" id="revive">DOORGAAN (1x)</button>
       <button class="btn m xs" id="toLive" hidden>Zet in de wereldranglijst</button>
-      <div class="row"><button class="btn y xs" id="toShop2">Winkel</button><button class="btn y xs" id="dare">Uitdagen</button></div>
+      <div class="row" id="dRij"><button class="btn y xs" id="toShop2">Winkel</button><button class="btn y xs" id="dare">Uitdagen</button></div>
       <p class="note" id="dNote"></p>
       <button class="link" id="toMenu">Terug naar menu</button>
     </div>
@@ -1334,6 +1349,7 @@ const EN={
   'Jetpack, propeller en raket houden het langer vol':'Jetpack, propeller and rocket last longer','De blaster schiet veel langer':'The blaster fires much longer',
   'Muntmagneet, en goudkoorts duurt langer':'Coin magnet, and gold fever lasts longer','Startschild, en vangnetten die je opvangen':'Starting shield, and safety nets that catch you',
   'Account':'Account','Welke voortgang houden?':'Which progress do you want to keep?','Op je account staat andere voortgang dan op deze telefoon. Kies welke je wilt houden. De andere raak je kwijt.':'Your account has different progress than this phone. Choose which one to keep. You will lose the other one.','Toch niet inloggen':'Do not sign in after all','Bewaar je voortgang':'Save your progress','Log in met Google. Nieuwe telefoon, of raak je deze kwijt? Dan heb je al je munten, poppetjes en levels meteen terug.':'Sign in with Google. New phone, or lost this one? Then you get all your coins, characters and levels back right away.','Later':'Later','Bewaar je voortgang met Google':'Save your progress with Google','Van je account':'From your account','Van deze telefoon':'From this phone','Inloggen met Google':'Sign in with Google','Bewaar je voortgang. Nieuwe telefoon? Log in en je hebt alles meteen terug.':'Save your progress. New phone? Sign in and you get everything back right away.','Nu opslaan':'Save now','Uitloggen':'Sign out','Account verwijderen':'Delete account','Geen internet. Probeer het straks nog eens.':'No internet. Please try again later.','Inloggen met Google komt binnenkort':'Sign in with Google is coming soon','Inloggen werkt in de app en op de website':'Signing in works in the app and on the website','Inloggen lukt nu niet. Update de app.':'Signing in does not work right now. Please update the app.','Ingelogd met Google!':'Signed in with Google!','Inloggen is niet gelukt. Probeer het nog eens.':'Signing in failed. Please try again.','Je voortgang staat veilig in je account':'Your progress is safe in your account','Welkom terug! Je voortgang is opgehaald.':'Welcome back! Your progress has been loaded.','Je voortgang van je andere toestel is opgehaald.':'Your progress from your other device has been loaded.','Je voortgang van je account is opgehaald.':'Your progress from your account has been loaded.','Deze voortgang staat nu in je account':'This progress is now in your account','Opslaan lukte niet. We proberen het straks opnieuw.':'Saving failed. We will try again soon.','Niet ingelogd. Je speelt verder met deze telefoon.':'Not signed in. You keep playing on this phone.','Opgeslagen in je account':'Saved in your account','Opslaan lukte niet. Heb je internet?':'Saving failed. Are you online?','Uitgelogd. Je voortgang blijft bewaard in je account.':'Signed out. Your progress stays saved in your account.','Je account is verwijderd. Op deze telefoon speel je gewoon verder.':'Your account was deleted. You can keep playing on this phone.','Verwijderen lukte niet. Heb je internet?':'Deleting failed. Are you online?',
+  'Je beloning ligt klaar in je profiel':'Your reward is waiting in your profile','Onderin staan nu de Winkel, je Doelen, de Pas en meer.':'The Shop, your Goals, the Pass and more are now at the bottom.','Nieuw vrijgespeeld: het Rad van fortuin en Uitdagingen!':'New unlocked: the Wheel of fortune and Challenges!','Hoogtebonus +':'Height bonus +',
   ' bereik':' range'};
 let lang='nl';
 const TT_CACHE=new Map();let FRAG=[];
@@ -1740,8 +1756,8 @@ function toonLevelNaPotje(){
     setTimeout(()=>tune([523,659,784,1046]),350);
     // een nieuwe titel is een groter moment dan alleen een level
     if(titelVan(lv.L)!==titelVan(lvlBijStart))$('dLvlTitel').textContent='Nieuwe titel: '+titelVan(lv.L);
-    $('dLvlXp').textContent='+'+xpRun+' XP · beloning in je profiel';
   }
+  $('dLvlBel').hidden=!omhoog;
   if($('mLvl'))tekenLevelKnop();
 }
 function addXP(n){
@@ -2484,19 +2500,42 @@ function die(cause){
   $('dScore').textContent=h;$('dBest').textContent=save.best;$('dNew').hidden=!rec;
   const el=$('medal'),pl=wereldPlek();
   if(pl){el.className='medal '+(pl<=3?'goud':pl<=10?'zilver':pl<=100?'brons':'none');el.innerHTML='#'+pl+'<br><small>wereld</small>'}
-  else{const sgn=segAt(Math.max(0,save.best));el.className='medal none';el.innerHTML='Wereld '+lvl(sgn)+'<br><small>bereikt</small>'}
   const sg=segAt(Math.max(0,height));
+  if(!pl){el.className='medal none';el.innerHTML='<span class="mw">Wereld '+lvl(sg)+'</span><span class="mn">'+esc(tt(sg.def.naam))+(sg.ronde>1?' '+sg.ronde:'')+'</span>'}
   const nx=segs[segs.indexOf(sg)+1]||segAt(sg.end);
-  $('dInfo').textContent=(run.mode==='week'?'Weekuitdaging · ':run.mode==='vriend'?'Vriend-uitdaging · ':run.mode==='toren'?'Dagelijkse Toren · ':'')+faseLabel(sg)+(bonus>0?' · hoogtebonus +'+bonus:'')+extra;
+  {const delen=[run.mode==='week'?'Weekuitdaging':run.mode==='vriend'?'Vriend-uitdaging':run.mode==='toren'?'Dagelijkse Toren':'',
+    pl?faseLabel(sg):'', bonus>0?'Hoogtebonus +'+bonus:''].filter(Boolean);
+   $('dInfo').textContent=delen.join(' · ')+extra;$('dInfo').hidden=!$('dInfo').textContent.trim();}
   toonLevelNaPotje();
   $('dT').classList.toggle('record',!!rec);$('dMuntX').textContent=isWeekend()?'x2 weekend':'';
   telMunten(coinsRun);if(rec)setTimeout(()=>feest(),850);
   $('dNote').textContent=vanafNul?'':'Oefenpotje: telt niet voor je record.';$('dNext').textContent=(nx.nr>save.werelden&&nx.nr<=FASEN.length?'Nog niet ontdekt: Wereld '+lvl(nx)+' ':'Volgende: Wereld '+lvl(nx)+' ')+(nx.nr>save.werelden&&nx.nr<=FASEN.length?'??? ':nx.def.naam+' ')+'op '+nx.start+' m';
   $('toLive').hidden=!!save.naam||!liveAan()||h<1;
   $('revive').hidden=revived;$('revive').textContent=pro()?'DOORGAAN (gratis)':'DOORGAAN (reclame)';
+  /* de eerste twee potjes: alleen het belangrijkste, de rest komt vanzelf */
+  const nieuwtje=(save.tries||0)<=2;
+  if(nieuwtje){$('revive').hidden=true;$('toLive').hidden=true}
+  $('dRij').hidden=nieuwtje;
   setTimeout(()=>{if(state==='dead')$('dead').hidden=false},800);
 }
 const lvl=sg=>sg.wereld||Math.min(sg.nr,FASEN.length);
+/* ---- Rustig beginnen ----
+   Een nieuwe speler ziet eerst alleen SPELEN. Na het eerste potje komen de
+   tabbladen en de missies erbij, na drie potjes het Rad en Uitdagingen, en
+   later de PRO-kist. Wie al langer speelt, ziet gewoon alles. */
+function menuStap(){const t=save.tries||0;return t<1?0:t<3?1:t<5?2:3}
+const MENU_NIEUW={1:'Onderin staan nu de Winkel, je Doelen, de Pas en meer.',2:'Nieuw vrijgespeeld: het Rad van fortuin en Uitdagingen!'};
+function menuRust(){
+  const st=menuStap(), m=$('menu');if(!m||!m.dataset)return;
+  m.dataset.stap=st;
+  if(save.menuStap==null){save.menuStap=st;bewaarStil();return}
+  if(st>save.menuStap){
+    const nieuw=[];for(let i=save.menuStap+1;i<=st;i++)if(MENU_NIEUW[i])nieuw.push(i);
+    save.menuStap=st;bewaarStil();
+    if(nieuw.length){const laatste=nieuw[nieuw.length-1];setTimeout(()=>{if(state==='menu')toast(MENU_NIEUW[laatste],'goed')},500);
+      m.classList.remove('stapNieuw');void m.offsetWidth;m.classList.add('stapNieuw');m.dataset.nieuw=laatste}
+  }
+}
 const faseLabel=sg=>'Wereld '+lvl(sg)+' · '+sg.def.naam+(sg.ronde>1?' · Diepte '+sg.ronde:'');
 function revive(){
   revived=true;state='play';show('');$('pauseBtn').hidden=false;
@@ -3774,7 +3813,7 @@ $('pauseBtn').onclick=pause;
 $('resume').onclick=()=>{show('');state='play';$('pauseBtn').hidden=false};
 $('quit').onclick=showMenu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-function showMenu(){readyY=START_Y;reset();state='menu';show('menu');accMenu();tekenLevelKnop();updPasDot();updKist();updRad();$('feestBalk').hidden=!isWeekend();
+function showMenu(){readyY=START_Y;reset();state='menu';show('menu');menuRust();accMenu();tekenLevelKnop();updPasDot();updKist();updRad();$('feestBalk').hidden=!isWeekend();
   $('pauseBtn').hidden=true;$('mBest').textContent=save.best;$('mCoins').textContent=save.coins;$('mWorlds').textContent=Math.min(save.werelden,FASEN.length);$('mWorldsMax').textContent=FASEN.length;{const t=toren(),d=daily(),over=Math.max(0,TOREN_POG-t.pog);
     $('torenBtn').textContent=over?'Naar de toren \u00b7 nog '+over:!d.klaar?'Beloning ophalen!':'Bekijk de stand';
     $('uitdSub').textContent=over?(lang==='en'?'Tower: '+over+' of '+TOREN_POG+' left':'Toren: nog '+over+' van '+TOREN_POG):!d.klaar?'Beloning klaar!':'Vandaag gespeeld';}
@@ -3933,7 +3972,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v17.0';
+const BOINK_VERSIE='v17.1';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -4227,6 +4266,7 @@ function renderProfiel(){renderMenuAcc();
   $('pfMsg').textContent='';
 }
 $('mLvl').onclick=()=>{renderProfiel();show('profielP')};
+$('dLvlBel').onclick=()=>{renderProfiel();show('profielP')};
 $('pfGrid').addEventListener('click',e=>{if(e.target.closest('[data-kaart]')){kaartVan='profiel';renderKaart();show('kaartP')}if(e.target.closest('[data-boekje]')){boekVan='profiel';openBoek()}});
 $('profielBack').onclick=showMenu;
 $('pfNaamOk').onclick=()=>{
