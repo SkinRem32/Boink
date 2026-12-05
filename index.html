@@ -1513,7 +1513,83 @@ function thunder(far){
   const v=(far?.05:.14)*SFEER_VOLUME;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(far?.4:.05));g.gain.exponentialRampToValueAtTime(.0001,t+(far?2.6:2));
   s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+3);
 }
+/* ================= MUZIEK PER WERELD =================
+   Het spel maakt zijn eigen muziek. Elke wereld heeft een eigen tempo (bpm),
+   toonsoort (toon), akkoorden (akk: [grondtoon, 'M'=vrolijk of 'm'=somber]),
+   baslijn (bas), drums (kick/snare/hat) en melodie-ritme (mel).
+   x = speel, o = speel de kwint, . = stil. 16 stapjes per maat.
+   Hoe hoger je in een wereld komt, hoe meer lagen erbij komen:
+   laag 1 = akkoorden + bas, 2 = + hi-hat en arpeggio, 3 = + drums, 4 = + melodie. */
+const MUZIEK={
+  menu:         {bpm:92, toon:60,akk:[[0,'M'],[9,'m'],[5,'M'],[7,'M']],  bas:'x.......x...o...',kick:'x.......x.......',snare:'....x.......x...',hat:'..x...x...x...x.',mel:'x..x..x...x.x...',lead:'triangle',arp:true},
+  weide:        {bpm:112,toon:60,akk:[[0,'M'],[7,'M'],[9,'m'],[5,'M']],  bas:'x..x..x.x..x..x.',kick:'x...x...x...x...',snare:'....x.......x...',hat:'..x...x...x...x.',mel:'x.x.x..xx.x.x...',lead:'triangle'},
+  bomen:        {bpm:116,toon:62,akk:[[0,'M'],[5,'M'],[9,'m'],[7,'M']],  bas:'x...x.o.x...x.o.',kick:'x.....x.x.......',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.',mel:'x..x.x..x..x.x..',lead:'square'},
+  wolken:       {bpm:100,toon:65,akk:[[0,'M'],[4,'m'],[5,'M'],[2,'m']],  bas:'x.......o.......',kick:'x.......x.......',snare:'........x.......',hat:'..x...x...x...x.',mel:'x...x..x....x...',lead:'sine',arp:true},
+  snoep:        {bpm:128,toon:67,akk:[[0,'M'],[9,'m'],[2,'m'],[7,'M']],  bas:'x.x...x.x.x...x.',kick:'x...x...x...x...',snare:'....x.......x..x',hat:'.xx..xx..xx..xx.',mel:'xx.x.xx.x.xx.x..',lead:'square'},
+  zonsondergang:{bpm:104,toon:57,akk:[[0,'m'],[8,'M'],[3,'M'],[10,'M']], bas:'x..x....x..x..o.',kick:'x.....x...x.....',snare:'....x.......x...',hat:'x.x.x.x.x.x.x.x.',mel:'x...x.x.x...xx..',lead:'triangle',arp:true},
+  onweer:       {bpm:132,toon:57,akk:[[0,'m'],[8,'M'],[3,'M'],[10,'M']], bas:'xx..xx..xx..xx..',kick:'x..x..x.x..x..x.',snare:'....x.......x...',hat:'xxxxxxxxxxxxxxxx',mel:'x.xx.x.xx.x.x.x.',lead:'sawtooth'},
+  noorderlicht: {bpm:108,toon:62,akk:[[0,'m'],[5,'M'],[10,'M'],[3,'M']], bas:'x.......x...o...',kick:'x.......x.......',snare:'....x.......x...',hat:'..x...x...x...x.',mel:'x..x..x.x..x....',lead:'sine',arp:true},
+  ruimte:       {bpm:96, toon:48,akk:[[0,'m'],[7,'m'],[8,'M'],[5,'m']],  bas:'x...............',kick:'x.......x.......',snare:'............x...',hat:'....x.......x...',mel:'x.....x...x.....',lead:'sine',arp:true},
+  melkweg:      {bpm:120,toon:52,akk:[[0,'m'],[3,'M'],[10,'M'],[5,'m']], bas:'x..x..x.x..x..x.',kick:'x...x...x...x...',snare:'....x.......x...',hat:'.x.x.x.x.x.x.x.x',mel:'x.x..x.x.x..x...',lead:'triangle',arp:true},
+  zwartgat:     {bpm:138,toon:43,akk:[[0,'m'],[1,'M'],[0,'m'],[8,'M']],  bas:'x.xx.xx.x.xx.xx.',kick:'x..x..x...x..x..',snare:'....x.......x...',hat:'xxxxxxxxxxxxxxxx',mel:'x..xx..x.x..x...',lead:'sawtooth'},
+  anderekant:   {bpm:124,toon:64,akk:[[0,'M'],[8,'M'],[5,'M'],[3,'M']],  bas:'x..x..x...x..x..',kick:'x...x...x...x...',snare:'....x.......x...',hat:'..xx..xx..xx..xx',mel:'x.x.xx..x.x.x...',lead:'square',arp:true},
+  weefsel:      {bpm:140,toon:45,akk:[[0,'m'],[0,'m'],[3,'M'],[10,'M']], bas:'x.x.x.x.x.x.x.x.',kick:'x...x...x...x...',snare:'....x.......x...',hat:'.x.x.x.x.x.x.x.x',mel:'x..x.x..x..x.xx.',lead:'sawtooth',arp:true},
+  baas:         {bpm:150,toon:45,akk:[[0,'m'],[8,'M'],[10,'M'],[7,'M']], bas:'xxx.xxx.xxx.xx.x',kick:'x.x.x.x.x.x.x.x.',snare:'....x.......x.xx',hat:'xxxxxxxxxxxxxxxx',mel:'x.xxx.x.xx.xx.x.',lead:'sawtooth'}};
+const MUZIEK_VOLUME=1.1;
+let mz={stap:0,volgende:0,stijl:'',laag:1,gain:null,lp:null};
+function mzInit(){
+  if(mz.gain||!ac)return;
+  mz.gain=ac.createGain();mz.gain.gain.value=0;mz.lp=ac.createBiquadFilter();mz.lp.type='lowpass';mz.lp.frequency.value=5200;mz.lp.connect(mz.gain).connect(ac.destination);
+}
+// welke muziek, en hoe vol (laag 1 tot 4)
+function kiesMuziek(){
+  if(state!=='play'&&state!=='ready'&&state!=='paused')return{id:'menu',laag:state==='dead'?2:4};
+  if(boss&&boss.active&&!boss.dead)return{id:'baas',laag:4};
+  const m=Math.max(0,mAt(camY+H/2)),sg=segAt(m),dec=sg.def.decor;
+  const f=Math.max(0,Math.min(1,(m-sg.start)/Math.max(1,sg.end-sg.start)));
+  const laag=state==='ready'?1:f<.12?2:f<.4?3:4;
+  return{id:MUZIEK[dec]?dec:'weide',laag:laag+((sg.ronde||1)>1?1:0)};
+}
+let ruisBuf=null;
+function ruis(){if(ruisBuf)return ruisBuf;const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return ruisBuf=b}
+function mzToon(f,t,dur,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(mz.lp);o.start(t);o.stop(t+dur+.03)}
+function mzKick(t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(mz.lp);o.start(t);o.stop(t+.25)}
+function mzRuis(t,dur,v,freq,type){const s2=ac.createBufferSource();s2.buffer=ruis();const f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ac.createGain();
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s2.connect(f).connect(g).connect(mz.lp);s2.start(t,Math.random()*.3);s2.stop(t+dur+.02)}
+// vaste "toevallige" melodie, zodat hij elke 4 maten netjes terugkomt
+const mzKans=(a,b)=>{const x=Math.sin(a*91.7+b*37.3)*43758.5;return x-Math.floor(x)};
+function mzStap(S,laag,i,t,sd){
+  const st=i%16,maat=Math.floor(i/16),[gr,soort]=S.akk[maat%S.akk.length];
+  const drie=soort==='m'?3:4,akk=[0,drie,7];
+  const basis=S.toon+gr;
+  if(st===0)for(const n of akk)mzToon(mf(basis+n),t,sd*15,.010,'triangle');                     // akkoord
+  const b=S.bas[st];if(b!=='.')mzToon(mf(basis-24+(b==='o'?7:0)),t,sd*1.6,.055,'triangle');     // bas
+  if(laag>=2&&S.hat[st]==='x')mzRuis(t,.035,.018,7500,'highpass');                                // hi-hat
+  if(laag>=2&&S.arp&&st%2===0)mzToon(mf(basis+12+akk[(st/2)%3]+(st>=8?12:0)),t,sd*1.4,.011,'sine');  // arpeggio
+  if(laag>=3){if(S.kick[st]==='x')mzKick(t,.09);if(S.snare[st]==='x'){mzRuis(t,.12,.04,1900,'bandpass');mzToon(190,t,.06,.02,'triangle')}}
+  if(laag>=4&&S.mel[st]==='x'){                                                                  // melodie
+    const r=mzKans(maat%4,st),schaal=soort==='m'?[0,3,5,7,10,12,15]:[0,2,4,7,9,12,14];
+    const n=r<.55?akk[Math.floor(r*5.4)%3]+12:schaal[Math.floor(r*schaal.length)];
+    mzToon(mf(basis+12+n),t,sd*(mzKans(st,maat%4)<.3?2.6:1.3),S.lead==='sawtooth'?.016:S.lead==='square'?.018:.03,S.lead)}
+}
+function muziekTick(){
+  if(!ac||ac.state!=='running')return;mzInit();
+  const aan=!save.mute&&!save.sfeerUit,now=ac.currentTime;
+  const keus=kiesMuziek(),S=MUZIEK[keus.id];
+  const doel=aan?(state==='play'?1:state==='paused'?.35:state==='dead'?.45:.75)*MUZIEK_VOLUME:0;
+  mz.gain.gain.setTargetAtTime(doel,now,.4);
+  mz.lp.frequency.setTargetAtTime(state==='paused'||state==='dead'?1200:5200,now,.3);
+  if(!aan){mz.volgende=0;return}
+  if(keus.id!==mz.stijl){mz.stijl=keus.id;mz.stap=Math.ceil(mz.stap/16)*16}   // nieuwe muziek begint op een nieuwe maat
+  mz.laag=keus.laag;
+  const sd=60/S.bpm/4;
+  if(mz.volgende<now)mz.volgende=now+.06;
+  let n=0;while(mz.volgende<now+.18&&n<8){mzStap(S,mz.laag,mz.stap,mz.volgende,sd);mz.volgende+=sd;mz.stap++;n++}
+}
 function musicTick(){
+  muziekTick();
   if(!ac||ac.state!=='running')return;ambInit();if(!amb)return;
   const on=!save.mute&&!save.sfeerUit,now=ac.currentTime;
   const m=state==='play'||state==='ready'||state==='paused'?Math.max(0,mAt(camY+H/2)):0,dec=segAt(m).def.decor,S=SFEER[dec]||SFEER.weide;
@@ -1523,11 +1599,11 @@ function musicTick(){
   amb.humG.gain.setTargetAtTime(S.brom?.035:0,now,1.5);amb.hum.frequency.setTargetAtTime(S.donker?41:55,now,2);
   amb.lp.frequency.setTargetAtTime(S.donker?700:1100,now,1);
   if(!on)return;
-  if(now>amb.nextPad){const t=now+.05;S.akkoord.forEach((n,i)=>soft(mf(n),t+i*.12,1.6,4.2,.010,i%2?'triangle':'sine'));amb.nextPad=now+5.2}
+  // (de akkoorden komen nu uit de muziek per wereld)
   if(S.vogels&&now>amb.nextBird){const t=now+.05,f=rnd(2200,3400);for(let k=0;k<2+Math.floor(Math.random()*3);k++){const o=ac.createOscillator(),g=ac.createGain(),tt=t+k*.13;
       o.frequency.setValueAtTime(f,tt);o.frequency.exponentialRampToValueAtTime(f*1.25,tt+.08);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.006,tt+.01);g.gain.exponentialRampToValueAtTime(.0001,tt+.1);o.connect(g).connect(amb.master);o.start(tt);o.stop(tt+.12)}
     amb.nextBird=now+rnd(4,9)}
-  if(S.tinkel&&now>amb.nextTink){soft(mf(S.akkoord[Math.floor(Math.random()*S.akkoord.length)]+24),now+.05,.01,1.6,.005,'sine',amb.master);amb.nextTink=now+rnd(1.5,3.5)}
+  if(false&&S.tinkel&&now>amb.nextTink){soft(mf(S.akkoord[Math.floor(Math.random()*S.akkoord.length)]+24),now+.05,.01,1.6,.005,'sine',amb.master);amb.nextTink=now+rnd(1.5,3.5)}
 }
 function audioOn(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 
@@ -3698,7 +3774,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v16.5';
+const BOINK_VERSIE='v16.6';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
