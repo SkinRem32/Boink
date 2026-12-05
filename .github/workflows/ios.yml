@@ -67,6 +67,9 @@ jobs:
           $PB -c "Add :UIStatusBarHidden bool true" "$PLIST" 2>/dev/null || $PB -c "Set :UIStatusBarHidden true" "$PLIST"
           $PB -c "Add :UIViewControllerBasedStatusBarAppearance bool false" "$PLIST" 2>/dev/null || true
           $PB -c "Add :UIRequiresFullScreen bool true" "$PLIST" 2>/dev/null || true
+          # AdMob: zonder deze code start de app niet (testcode tot er een eigen code is)
+          GAD="${ADMOB_IOS_APP_ID:-ca-app-pub-3940256099942544~1458002511}"
+          $PB -c "Add :GADApplicationIdentifier string $GAD" "$PLIST" 2>/dev/null || $PB -c "Set :GADApplicationIdentifier $GAD" "$PLIST"
           echo "--- Info.plist ---"
           $PB -c "Print" "$PLIST" | head -40
 

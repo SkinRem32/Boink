@@ -62,6 +62,7 @@ jobs:
       - name: App afmaken (rechtop, schermvullend, versienummer)
         working-directory: app
         env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
           BOINK_VERSIE: ${{ steps.ver.outputs.versie }}
           BOINK_BUILD: ${{ steps.ver.outputs.build }}
         run: node patch-android.js

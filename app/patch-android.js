@@ -31,6 +31,14 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
    'android:launchMode="singleTask"\n            android:screenOrientation="portrait"'],
 ]);
 
+// 1b. AdMob: de app-code moet in het manifest staan, anders start de app niet.
+//     Zonder eigen code (geheim ADMOB_APP_ID) gebruiken we Googles testcode.
+const ADMOB_APP_ID = process.env.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713';
+bewerk('android/app/src/main/AndroidManifest.xml', [
+  ['admob app-code', /<application([^>]*)>/,
+   '<application$1>\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="' + ADMOB_APP_ID + '"/>'],
+]);
+
 // 2. Schermvullend
 bewerk('android/app/src/main/res/values/styles.xml', [
   ['schermvullend', /(<style name="AppTheme[^"]*"[^>]*>)/g,
