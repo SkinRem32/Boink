@@ -13,5 +13,11 @@
     "backgroundColor": "#1b1340",
     "contentInset": "never",
     "scrollEnabled": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_boink",
+      "iconColor": "#FF4D6D"
+    }
   }
 }

@@ -50,12 +50,32 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
    '<application$1>\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="' + ADMOB_APP_ID + '"/>'],
 ]);
 
+// 1b2. Meldingen: geen "exacte wekker" nodig. Google Play wil die toestemming
+//      alleen bij wekker- en agenda-apps, dus we halen hem weg.
+bewerk('android/app/src/main/AndroidManifest.xml', [
+  ['tools-naamruimte', /<manifest(?![^>]*xmlns:tools)/, '<manifest xmlns:tools="http://schemas.android.com/tools"'],
+  ['geen exacte wekker', /(<application)/, '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />\n    $1'],
+]);
+
 // 1c. Inloggen met Google: na het inloggen stuurt de browser je terug naar
 //     com.skinrem32.boink://login. Dit zorgt dat die link de app opent.
 bewerk('android/app/src/main/AndroidManifest.xml', [
   ['terugkom-link na inloggen', /(<category android:name="android\.intent\.category\.LAUNCHER"\s*\/>\s*<\/intent-filter>)/,
    '$1\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.skinrem32.boink" android:host="login" />\n            </intent-filter>'],
 ]);
+
+// 1d. Meldingen: een klein wit icoontje (een rondje met twee oogjes) voor in de balk bovenin
+{
+  const map = 'android/app/src/main/res/drawable';
+  fs.mkdirSync(map, { recursive: true });
+  fs.writeFileSync(map + '/ic_stat_boink.xml',
+`<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+    android:pathData="M12,2.5a9.5,9.5 0,1 1,0 19a9.5,9.5 0,1 1,0 -19z M8.6,8.2a2.2,2.6 0,1 0,0 5.2a2.2,2.6 0,1 0,0 -5.2z M15.4,8.2a2.2,2.6 0,1 0,0 5.2a2.2,2.6 0,1 0,0 -5.2z M8.2,15.6h7.6a3.8,2.6 0,0 1,-7.6 0z"/>
+</vector>
+`);
+  console.log('  ok  meldingen-icoontje');
+}
 
 // 2. Schermvullend
 bewerk('android/app/src/main/res/values/styles.xml', [

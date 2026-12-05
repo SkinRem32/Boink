@@ -144,6 +144,22 @@ alleen elkaars record, score van deze maand en toren van vandaag.
 Het spel stuurt de cijfers vanzelf. Vul onderaan de pagina je eigen
 spelerscode in, dan tel je zelf niet mee.
 
+## Vrienden uitnodigen met bonus
+
+Plak `supabase/uitnodigen.sql` in Supabase → SQL Editor → Run (na `cijfers.sql`).
+Daarna werkt het vanzelf:
+- Een nieuwe speler vult in zijn eerste week de code van een vriend in bij
+  Vrienden en krijgt 1.000 munten.
+- Haalt hij level 5, dan krijgt de vriend 1.500 munten.
+- Koopt hij iets, dan krijgt de vriend 20% van die munten (PRO: 2.000).
+
+## Evenementen en meldingen
+
+Die werken vanzelf, zonder instellen. Evenementen staan in het spel bij
+`EVENTEN` (Winterfeest, Valentijn, Pasen, Koningsdag, Zomerfeest, Halloween,
+Sinterklaas). Meldingen komen van de telefoon zelf: hooguit één per dag, en
+spelers kunnen ze uitzetten bij Instellingen.
+
 ## Inloggen met Google
 
 Spelers kunnen zonder account spelen. Met inloggen staat hun voortgang veilig
