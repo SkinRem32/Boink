@@ -31,6 +31,13 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
    'android:launchMode="singleTask"\n            android:screenOrientation="portrait"'],
 ]);
 
+// 1a. Nieuwere Android-versie (35). Nodig voor AdMob, en de Play Store
+//     vraagt dit sowieso voor nieuwe apps.
+bewerk('android/variables.gradle', [
+  ['compileSdk 35', /compileSdkVersion\s*=\s*\d+/, 'compileSdkVersion = 35'],
+  ['targetSdk 35',  /targetSdkVersion\s*=\s*\d+/,  'targetSdkVersion = 35'],
+]);
+
 // 1b. AdMob: de app-code moet in het manifest staan, anders start de app niet.
 //     Zonder eigen code (geheim ADMOB_APP_ID) gebruiken we Googles testcode.
 const ADMOB_APP_ID = process.env.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713';
