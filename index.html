@@ -1064,7 +1064,7 @@ const MISSIES=[
   {stat:'puur',      tekst:'Haal {n} m zonder power-ups',  doelen:[300,700,1200],max:true},
   {stat:'combo',     tekst:'Haal een combo van {n}',       doelen:[2,3,5],max:true}];
 const MIS_VERSIE=MISSIES.map(m=>m.stat).join(',');
-const MISSIE_BELONING=[60,120,220];
+const MISSIE_BELONING=[40,80,150];
 // Maandklassement: beloningen (worden echt uitgedeeld zodra het online klassement er is)
 const MAAND_PRIJZEN=[
   {plek:'#1',     prijs:'Kampioen-poppetje + 5000 munten + gouden naam'},
@@ -1080,8 +1080,8 @@ const SKINS=[
   {id:'duivel',naam:'Duiveltje',kleur:'#ff4d6d',kleur2:'#b01e3c',hoed:'hoorns',     prijs:1800},
   {id:'engel', naam:'Engel',    kleur:'#fff3c4',kleur2:'#e0c070',hoed:'halo',       prijs:3000},
   {id:'koning',naam:'Koning',   kleur:'#ffd34a',kleur2:'#c48a00',hoed:'kroon',      prijs:5000},
-  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:9000,fx:'rook'},
-  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:16000,fx:'glans'},
+  {id:'nacht', naam:'Ninja',    kleur:'#3a3550',kleur2:'#1b1340',hoed:'kuif',       prijs:12000,fx:'rook'},
+  {id:'goud',  naam:'Goudhaan', kleur:'#ffe27a',kleur2:'#d99a00',hoed:'kroon',      prijs:25000,fx:'glans'},
   {id:'zwartgat',naam:'Zwart Gat',kleur:'#1a0426',kleur2:'#000000',hoed:'',prijs:0,pro:true,fx:'zwartgat'},
   {id:'magma',  naam:'Magma',    kleur:'#6b2410',kleur2:'#140604',hoed:'',prijs:0,pro:true,fx:'magma'},
   {id:'prisma', naam:'Prisma',   kleur:'#ffffff',kleur2:'#8ad4ff',hoed:'',prijs:0,pro:true,fx:'prisma'},
@@ -1102,7 +1102,7 @@ const UPGRADES=[
   {id:'munt',   naam:'Muntenjager',uitleg:'Muntmagneet, en goudkoorts duurt langer',           basis:450,max:3},
   {id:'redding',naam:'Redding',    uitleg:'Schild bij de start, later nog een keer, en 1 vangnet',basis:700,max:3}];
 const UP_GROEI=2.2;
-const DAGBELONINGEN=[50,80,120,180,250,350,600];
+const DAGBELONINGEN=[30,50,75,100,150,200,400];
 // Weekuitdaging: elke week een andere twist. Iedereen speelt dezelfde wereld.
 const WEEK_TWISTS=[
   {id:'zwaar',   naam:'Superzwaar',       uitleg:'Alles is zwaarder: je springt minder hoog.',g:1.22},
@@ -1659,9 +1659,9 @@ const TITELS=[[1,'Beginner'],[5,'Springer'],[10,'Klimmer'],[15,'Hoogvlieger'],[2
 /* Beloning voor elk spelerslevel. Elk level munten, en bij elke nieuwe titel
    iets groots: veel munten, en soms een poppetje dat je nergens kunt kopen.
    Je haalt ze op in je profiel. Ook wie al hoger was, kan ze nog ophalen. */
-const LVL_EXTRA={5:{munten:500},10:{skin:'klimmer',munten:500},15:{munten:1500},20:{skin:'wolkloper',munten:1000},
-  30:{skin:'sterjager',munten:2000},40:{munten:5000},50:{skin:'mythe',munten:3000},75:{munten:10000}};
-const lvlBeloning=L=>{const e=LVL_EXTRA[L];return{L,munten:(e&&e.munten)||Math.min(400,50+10*L),skin:(e&&e.skin)||null,groot:!!e}};
+const LVL_EXTRA={5:{munten:300},10:{skin:'klimmer',munten:500},15:{munten:800},20:{skin:'wolkloper',munten:1000},
+  30:{skin:'sterjager',munten:1500},40:{munten:2000},50:{skin:'mythe',munten:3000},75:{munten:5000}};
+const lvlBeloning=L=>{const e=LVL_EXTRA[L];return{L,munten:(e&&e.munten)||Math.min(250,30+5*L),skin:(e&&e.skin)||null,groot:!!e}};
 function lvlOpTeHalen(){const L=spelerLevel().L,uit=[];for(let k=(save.lvlOp||1)+1;k<=L;k++)uit.push(k);return uit}
 function haalLvlBeloning(){
   const lijst=lvlOpTeHalen();if(!lijst.length)return null;
@@ -1850,8 +1850,8 @@ $('kistBack').onclick=showMenu;
 /* ================= RAD VAN FORTUIN =================
    Elke dag 1 keer gratis draaien, en 1 keer extra met een reclame.
    PRO draait 2 keer gratis. w = hoe groot het vak is (en dus de kans). */
-const RAD=[{m:50,w:20,kl:'#4fa3ff'},{m:300,w:10,kl:'#ff4d6d'},{m:100,w:20,kl:'#3ddc97'},{m:500,w:7,kl:'#ffc531'},
-           {m:150,w:15,kl:'#b07aff'},{m:1000,w:3,kl:'#fff3b0',groot:true},{m:200,w:15,kl:'#ff7a59'},{xp:100,w:10,kl:'#7fe3ff'}];
+const RAD=[{m:25,w:22,kl:'#4fa3ff'},{m:150,w:9,kl:'#ff4d6d'},{m:50,w:22,kl:'#3ddc97'},{m:250,w:6,kl:'#ffc531'},
+           {m:75,w:16,kl:'#b07aff'},{m:500,w:3,kl:'#fff3b0',groot:true},{m:100,w:12,kl:'#ff7a59'},{xp:100,w:10,kl:'#7fe3ff'}];
 const RAD_TOT=RAD.reduce((a,b)=>a+b.w,0);
 function rad(){if(!save.rad||save.rad.dag!==today())save.rad={dag:today(),n:0,ad:false};return save.rad}
 const radGratis=()=>pro()?2:1;
@@ -3817,7 +3817,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v16.7';
+const BOINK_VERSIE='v16.8';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
