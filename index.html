@@ -541,6 +541,36 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 #menu[data-stap="2"] #kistBtn{display:none!important}
 #menu.stapNieuw[data-nieuw="1"] .tabbar,#menu.stapNieuw[data-nieuw="1"] #vandaag,
 #menu.stapNieuw[data-nieuw="2"] #zij,#menu.stapNieuw[data-nieuw="2"] #uitdBtn{animation:belPop .5s cubic-bezier(.2,1.4,.4,1) both .25s}
+.muntChip{cursor:pointer;color:inherit;font:inherit;font-weight:900}
+.muntChip .plusje{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#ffc531;color:#1b1340;font-size:14px;line-height:1;margin-left:2px;font-weight:900}
+.muntChip:active{transform:scale(.95)}
+.muntPanel{gap:10px}
+.mpKop{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 2px;overflow:hidden;width:100%}
+.mpStraal{position:absolute;left:50%;top:38px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;
+  background:repeating-conic-gradient(#ffc53122 0 10deg,transparent 10deg 20deg);animation:mpDraai 14s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%);pointer-events:none}
+@keyframes mpDraai{to{transform:rotate(360deg)}}
+.coin.mpGroot{width:74px;height:74px;box-shadow:inset 0 0 0 6px #b07800,inset 0 -8px 0 #00000022,0 8px 24px #ffc53155;position:relative;animation:mpWip 2.4s ease-in-out infinite}
+.coin.mpGroot::after{content:'';position:absolute;inset:16px;border-radius:50%;border:4px solid #b0780066}
+@keyframes mpWip{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.mpKop small{position:relative;margin-top:10px;font:900 12px Nunito,sans-serif;letter-spacing:1.5px;opacity:.7}
+.mpKop b{position:relative;font:900 44px/1.05 'Luckiest Guy',Nunito,sans-serif;color:var(--yel);text-shadow:0 3px 0 #a86d00;font-variant-numeric:tabular-nums}
+.mpDoel{width:100%;display:flex;align-items:center;gap:11px;background:#ffffff0d;border:1.5px solid #ffffff1a;border-radius:14px;padding:10px 12px;text-align:left}
+.mpDoel canvas{flex:none;width:46px;height:46px}
+.mpDoel>div{flex:1;min-width:0}
+.mpDoel b{display:block;font:900 14px Nunito,sans-serif}
+.mpDoel small{display:block;font:800 12px Nunito,sans-serif;opacity:.75;margin-top:1px}
+.mpDoel .bar{margin-top:6px}
+.mpDoel.klaar{border-color:#3ddc9788;background:#3ddc9714}
+.mpKoop{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.mpKoop .coin{width:20px;height:20px}
+.mpKop2{margin:4px 0 0;font:900 12px Nunito,sans-serif;letter-spacing:.5px;opacity:.65;text-transform:uppercase}
+.mpTegels{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mpTegel{background:#ffffff0d;border:1.5px solid #ffffff1a;border-radius:13px;padding:9px 10px;text-align:left;color:#fffaf0;cursor:pointer}
+.mpTegel b{display:block;font:900 14px Nunito,sans-serif}
+.mpTegel span{display:block;font:800 11.5px Nunito,sans-serif;opacity:.7;margin-top:1px}
+.mpTegel:active{transform:scale(.97)}
+.mpTegel[hidden]{display:none}
 .dlvlBel{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;border-radius:12px;cursor:pointer;
   background:linear-gradient(90deg,#3ddc9733,#3ddc9711);border:1.5px solid #3ddc9788;color:#bfffe3;font:900 13px Nunito,sans-serif;animation:belPop .45s cubic-bezier(.2,1.4,.4,1) both .5s}
 .dlvlBel[hidden]{display:none}
@@ -717,7 +747,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
   <div class="ov shade menu2" id="menu">
     <div class="topbar">
       <button class="lvlknop" id="mLvl" aria-label="Jouw profiel"><canvas id="mLvlCv" width="88" height="88"></canvas><b id="mLvlNr">1</b><i class="dot" id="lvlDot" hidden></i></button>
-      <span class="chip big"><i class="coin"></i><b id="mCoins">0</b></span>
+      <button class="chip big muntChip" id="muntChip" type="button" aria-label="Jouw munten"><i class="coin"></i><b id="mCoins">0</b><i class="plusje">+</i></button>
       <div class="tools">
         <button class="rb" id="instBtn" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm7.4-3.2a7.4 7.4 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-2-1.2l-.4-2.6h-4l-.4 2.6a7.3 7.3 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7.3 7.3 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></button>
       </div>
@@ -978,6 +1008,27 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
       <button class="btn" id="radBack">TERUG</button>
     </div>
   </div>
+  <div class="ov dim" id="muntP" hidden>
+    <div class="panel muntPanel">
+      <div class="mpKop">
+        <div class="mpStraal"></div>
+        <i class="coin mpGroot"></i>
+        <small>JOUW MUNTEN</small>
+        <b id="mpAantal">0</b>
+      </div>
+      <div class="mpDoel" id="mpDoel"></div>
+      <button class="btn y mpKoop" id="mpKoop" type="button"><i class="coin"></i> MUNTEN KOPEN</button>
+      <p class="mpKop2">Of verdien ze in het spel</p>
+      <div class="mpTegels">
+        <button class="mpTegel" data-mp="mis" type="button"><b>Missies</b><span>Elke dag nieuwe</span></button>
+        <button class="mpTegel" data-mp="bek" type="button"><b>Bekers</b><span>Tot 1.500 per beker</span></button>
+        <button class="mpTegel" data-mp="rad" id="mpRad" type="button"><b>Rad</b><span>Elke dag gratis draaien</span></button>
+        <button class="mpTegel" data-mp="pas" type="button"><b>Seizoenspas</b><span>Munten op elke trede</span></button>
+      </div>
+      <button class="btn" id="mpBack" type="button">TERUG</button>
+    </div>
+  </div>
+
   <div class="ov dim" id="kistP" hidden>
     <div class="panel kistPanel"><h2>PRO-kist</h2>
       <div class="kistVak" id="kistVak"><div class="kistStraal"></div><svg viewBox="0 0 120 100" class="kistSvg"><g class="kRomp"><rect x="14" y="44" width="92" height="48" rx="8" fill="#a8622c" stroke="#1b1340" stroke-width="4"/><rect x="14" y="44" width="92" height="12" fill="#8a4c1e"/><rect x="50" y="44" width="20" height="48" fill="#ffc531" stroke="#1b1340" stroke-width="3"/><rect x="54" y="58" width="12" height="14" rx="3" fill="#1b1340"/></g><g class="kDeksel"><path d="M14 46 Q14 14 60 14 Q106 14 106 46 Z" fill="#c4783a" stroke="#1b1340" stroke-width="4" stroke-linejoin="round"/><path d="M50 15 L70 15 L70 46 L50 46 Z" fill="#ffc531" stroke="#1b1340" stroke-width="3"/><path d="M24 34 Q30 22 46 20" fill="none" stroke="#ffffff70" stroke-width="4" stroke-linecap="round"/></g></svg><div class="kistSlotGroot" id="kistSlotGroot">&#128274;</div><div class="kistPrijs" id="kistPrijs"></div></div>
@@ -1395,6 +1446,7 @@ const EN={
   'Paraplu':'Umbrella','Veerschoenen':'Spring shoes','Helm':'Helmet','Schatkist':'Treasure chest','Muntenkamer':'Coin room','Raket':'Rocket','Schild van je upgrade':'Shield from your upgrade',
   'Elke dag een extra missie met PRO':'An extra mission every day with PRO','Elke dag een PRO-missie':'A PRO mission every day','Een 4e, grotere missie per dag: 300 munten en extra XP':'A 4th, bigger mission every day: 300 coins and extra XP','Vier PRO-bekers':'Four PRO trophies','Extra bekers die alleen PRO-spelers kunnen halen':'Extra trophies that only PRO players can win','Haal 1500 m':'Reach 1500 m','Bazenjager':'Boss hunter','Versla 10 eindbazen':'Defeat 10 bosses','Versla 50 eindbazen':'Defeat 50 bosses','Onaantastbaar':'Untouchable','15 eindbazen verslaan zonder een klap te krijgen':'Defeat 15 bosses without getting hit','Op het randje':'On the edge','3 keer op rij op het randje landen':'Land on the edge 3 times in a row','Balanskoning':'Balance king','8 keer op rij op het randje landen':'Land on the edge 8 times in a row','Evenwichtskunstenaar':'Tightrope artist','1000 randje-landingen in totaal':'1000 edge landings in total','Pletter':'Squasher','25 monsters pletten':'Squash 25 monsters','Monsterschrik':'Monster scare','150 monsters pletten':'Squash 150 monsters','Monsterplaag':'Monster plague','500 monsters pletten':'Squash 500 monsters','Sluipschutter':'Sniper','250 monsters kapotschieten':'Shoot 250 monsters','Gelukje':'Lucky find','Open je eerste schatkist':'Open your first treasure chest','Piratenkoning':'Pirate king','40 schatkisten openen':'Open 40 treasure chests','Puur talent':'Pure talent','2500 m halen zonder één power-up':'Reach 2500 m without a single power-up','Bliksemschicht':'Lightning bolt','1800 m binnen één minuut':'1800 m within one minute','Speel 50 potjes':'Play 50 runs','Volhouder':'Stayer','Speel 250 potjes':'Play 250 runs','Onverwoestbaar':'Indestructible','Speel 1000 potjes':'Play 1000 runs','Kistenopener':'Chest opener','Open 10 PRO-kisten':'Open 10 PRO chests','Kistenkraker':'Chest cracker','Open 50 PRO-kisten':'Open 50 PRO chests','Gouden sprong':'Golden jump','Haal 2000 m met een PRO-poppetje':'Reach 2000 m with a PRO character','Ruimte in stijl':'Space in style','Haal de Ruimte met een PRO-poppetje':'Reach Space with a PRO character',
   'Gewonnen':'Won',
+  'Jouw munten':'Your coins','JOUW MUNTEN':'YOUR COINS','MUNTEN KOPEN':'BUY COINS','Of verdien ze in het spel':'Or earn them in the game','Elke dag nieuwe':'New every day','Tot 1.500 per beker':'Up to 1,500 per trophy','Elke dag gratis draaien':'Free spins every day','Munten op elke trede':'Coins on every tier','Je kunt nu kopen':'You can buy now','Sparen voor':'Saving for','Tik om naar de winkel te gaan':'Tap to go to the shop','Je hebt alle poppetjes!':'You have all the characters!','Spaar nu voor sterren op je poppetjes':'Now save up for stars on your characters',
   ' bereik':' range'};
 let lang='nl';
 const TT_CACHE=new Map();let FRAG=[];
@@ -1954,6 +2006,35 @@ function renderKist(open,prijs){
   else{$('kistUitleg').textContent='Jouw kist van vandaag staat klaar. Wat zit erin?';k.textContent='OPENEN';k.className='btn y'}
 }
 function openKist(){renderKist();show('kistP')}
+/* ---- Jouw munten: tik op je munten bovenin ----
+   Groot je saldo, waar je voor spaart, munten kopen, en waar je ze verdient. */
+let mpLus=0;
+function openMunten(){
+  audioOn();
+  const n=save.coins||0,el=$('mpAantal');
+  cancelAnimationFrame(mpLus);const t0=performance.now(),T=Math.min(900,300+String(n).length*90);
+  const stap=nu=>{const f=Math.min(1,(nu-t0)/T),e=1-Math.pow(1-f,3);el.textContent=getal(Math.round(n*e));if(f<1)mpLus=requestAnimationFrame(stap)};
+  el.textContent='0';mpLus=requestAnimationFrame(stap);
+  // waar spaar je voor? het goedkoopste poppetje dat je nog niet hebt, anders een ster
+  const doelSk=SKINS.filter(x=>!x.pro&&!x.seizoen&&!x.lvl&&x.prijs>0&&!save.owned.includes(x.id)).sort((a,b)=>a.prijs-b.prijs)[0];
+  let html='';
+  if(doelSk){const kan=n>=doelSk.prijs,pr=Math.min(100,Math.round(n/doelSk.prijs*100));
+    html=`<canvas width="92" height="92" data-sk="${doelSk.id}"></canvas><div><b>${kan?tt('Je kunt nu kopen')+': ':tt('Sparen voor')+' '}${esc(doelSk.naam)}</b><small>${kan?tt('Tik om naar de winkel te gaan'):(lang==='en'?getal(doelSk.prijs-n)+' more coins needed':'Nog '+getal(doelSk.prijs-n)+' munten nodig')}</small><div class="bar"><i style="width:${pr}%"></i></div></div>`;
+    $('mpDoel').className='mpDoel'+(kan?' klaar':'');$('mpDoel').dataset.ga='skins';}
+  else{html=`<canvas width="92" height="92" data-sk="${skin().id}"></canvas><div><b>${tt('Je hebt alle poppetjes!')}</b><small>${tt('Spaar nu voor sterren op je poppetjes')}</small></div>`;
+    $('mpDoel').className='mpDoel klaar';$('mpDoel').dataset.ga='skins';}
+  $('mpDoel').innerHTML=html;
+  $('mpDoel').querySelectorAll('canvas[data-sk]').forEach(c=>tekenMini(c,c.dataset.sk));
+  $('mpKoop').hidden=GRATIS_WEB;
+  $('mpRad').hidden=typeof menuStap==='function'&&menuStap()<2;
+  show('muntP');
+}
+$('muntChip').onclick=openMunten;
+$('mpBack').onclick=()=>showMenu();
+$('mpKoop').onclick=()=>openWinkel('pro');
+$('mpDoel').onclick=()=>openWinkel($('mpDoel').dataset.ga||'skins');
+document.querySelectorAll('.mpTegel').forEach(b=>b.onclick=()=>{const w=b.dataset.mp;
+  if(w==='mis'||w==='bek')openDoel(w);else if(w==='rad')openRad();else if(w==='pas')openPas()});
 $('kistBtn').onclick=openKist;
 $('kistOpen').onclick=()=>{
   if(!pro()){openWinkel('pro');return}
@@ -3880,7 +3961,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if((e.code==='ArrowLeft'||e.code==='KeyA')&&keyDir<0)keyDir=0;if((e.code==='ArrowRight'||e.code==='KeyD')&&keyDir>0)keyDir=0});
 
 /* ---- schermen ---- */
-const OVS=['hulpP','radP','kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP','accKeusP','accTipP'];
+const OVS=['hulpP','radP','kistP','vkP','bpP','boekP','menu','dead','shop','rank','paused','ad','torenP','instP','uitdP','kaartP','chalP','codeP','weekP','doelP','vriendP','profielP','accKeusP','accTipP','muntP'];
 function show(id){for(const o of OVS)$(o).hidden=o!==id}
 let startLvl=1,startH=0,laatsteRecord=false,xpRun=0,lvlBijStart=1;
 function start(L,opt){audioOn();run=Object.assign({mode:'normaal',seed:(Math.random()*1e6)|0,mod:null,doel:0},opt||{});reset();xpRun=0;lvlBijStart=spelerLevel().L;readyY=START_Y;startLvl=typeof L==='number'?L:1;startH=startLvl>1?FASEN[startLvl-2].tot:0;if(startLvl>1)warpTo(FASEN[startLvl-2].tot);show('');state='ready';fingers.clear();$('pauseBtn').hidden=true}
@@ -4057,7 +4138,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v17.2';
+const BOINK_VERSIE='v17.3';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -5028,7 +5109,7 @@ laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de w
    waar het hoort. */
 const TERUGKNOP={shop:'shopBack',rank:'rankBack',chalP:'chalBack',codeP:'codeBack',
                  weekP:'weekBack',doelP:'doelBack',torenP:'torenBack',instP:'instBack',uitdP:'uitdBack',kaartP:'kaartBack',
-                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack',radP:'radBack',hulpP:'hulpBack',accTipP:'accTipLater'};
+                 vriendP:'vriendBack',profielP:'profielBack',bpP:'bpBack',boekP:'boekBack',vkP:'vkBack',kistP:'kistBack',radP:'radBack',hulpP:'hulpBack',accTipP:'accTipLater',muntP:'mpBack'};
 const openScherm=()=>Object.keys(TERUGKNOP).find(o=>$(o)&&!$(o).hidden);
 function terugNu(){
   const o=openScherm(); if(!o)return false;
