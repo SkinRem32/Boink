@@ -26,6 +26,7 @@
 html,body{height:100%}
 body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--mayo);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .app{position:relative;width:min(100vw,480px);height:100dvh;margin:0 auto;overflow:hidden;background:#7fd0ff}
+@media(max-width:519px){.app{position:fixed;top:0;bottom:0;left:0;right:0;height:auto;width:auto;max-width:480px;margin:0 auto}}
 @media(min-width:520px){.app{height:min(calc(100dvh - 32px),900px);margin:16px auto;border-radius:32px;box-shadow:0 30px 60px #1b134055,0 0 0 8px #1b1340}}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:24px 20px calc(26px + env(safe-area-inset-bottom));text-align:center}
@@ -707,6 +708,7 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 .rk li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:#ffffff0d;font-weight:800}
 .rk li:nth-child(1) span:first-child{color:#ffd75e}.rk li:nth-child(2) span:first-child{color:#d6dde6}.rk li:nth-child(3) span:first-child{color:#f0a070}
 .rk li.me{background:linear-gradient(90deg,var(--yel),#ffd75e);color:var(--ink)}
+.rk li.me span:first-child{color:var(--ink)!important}
 .rk li.beat{opacity:.5}
 .rk li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 #pauseBtn{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:14px;background:#1b134055;border:1px solid #ffffff40;display:grid;place-items:center;cursor:pointer}
@@ -796,12 +798,54 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 @keyframes fresh{0%,100%{filter:none}50%{filter:brightness(1.7) drop-shadow(0 0 10px #ffe14f)}}
 @media(max-height:680px){.menu2 .logo{font-size:36px}.menu2 .logo small{display:none}.hero canvas{width:100px;height:100px}.heroSub{display:none}.heroName{font-size:17px}.bottom{gap:5px}.bottom .btn{min-height:54px}.vandaag{padding:7px 10px 8px;margin-top:3px}.vmis{gap:5px}}
 @media(max-height:600px){.vandaag .vrij:nth-child(3){display:none}}
+
+/* ===== Op elk scherm goed: kleine en korte schermen ===== */
+.panel>*{flex-shrink:0}
+.chipKnop{min-height:32px}
+.spidKop{min-height:38px}
+.proSlot{min-height:32px!important}
+.evPro{min-height:26px;padding:5px 9px}
+@media(max-height:700px){#menu #vandaag{display:none!important}}
+/* telefoon dwars: vraag om hem rechtop te houden */
+.draaiMij{display:none}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .draaiMij{display:flex;position:fixed;inset:0;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#1b1340;color:#fffaf0;text-align:center;font:900 18px Nunito,sans-serif;padding:20px}
+  .draaiMij i{font-style:normal;font-size:46px;animation:draaiTel 2s ease-in-out infinite}
+}
+@keyframes draaiTel{0%,30%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
+@media(max-width:380px){.panel .vrMijn .vrcode{font-size:18px;letter-spacing:.5px}}
+@media(max-width:340px){
+  .panel{padding:16px 12px;border-radius:22px}
+  .panel h2,.panel h2{font-size:26px}
+  .ov{padding-left:10px;padding-right:10px}
+  .tab,.panel .tab{font-size:11.5px;padding:0 2px}
+  .panel .btn{font-size:18px;letter-spacing:.5px}
+  .radVak,.radVak canvas{width:230px;height:230px}
+  .radMidden{width:70px;height:70px;margin:-35px 0 0 -35px}
+  .panel .vrMijn .vrcode{font-size:15px;letter-spacing:0}
+  .evKop h2{font-size:24px}
+  .evKolom,.evRij{grid-template-columns:36px 1fr 1fr}
+  .muntx{font-size:9px}
+  .panel h2{font-size:22px!important;overflow-wrap:anywhere}
+  .mijnrij small{font-size:8.5px;white-space:normal;letter-spacing:0}
+  .meldVb b,.meldVb small{white-space:normal}
+  .evKaart.slot>span{display:none}
+  .tab,.panel .tab{font-size:10px}
+  #bpAlles,#bpBoek{font-size:12px}
+  .tab,.panel .tab{font-size:10.5px}
+  #bpAlles,#bpBoek{font-size:13px;letter-spacing:0}
+  .radMidden{font-size:15px}
+  .meldVb small,.meldVb b{font-size:11px}
+  .uitRijen div{font-size:11.5px}
+  .mijnrij small{font-size:9px}
+}
 </style>
 </head>
 <body>
 <div id="satP" style="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);pointer-events:none;visibility:hidden"></div>
 <div id="sabP" style="position:fixed;bottom:0;left:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden"></div>
 <div class="app">
+<div class="draaiMij"><i>&#128241;</i><span>Draai je telefoon rechtop om te spelen</span></div>
   <canvas id="cv" aria-label="Speelveld"></canvas>
   <button id="pauseBtn" aria-label="Pauze" hidden><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fffaf0"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fffaf0"/></svg></button>
 
@@ -1553,6 +1597,7 @@ const EN={
   'Meldingen':'Notifications','Seintje als je beloning klaarstaat':'A heads-up when your reward is ready','Mag BOINK! je een seintje geven?':'Can BOINK! give you a heads-up?','Dan weet je wanneer je beloning klaarstaat. Hooguit één keer per dag, en je zet het zo weer uit bij Instellingen.':'Then you know when your reward is ready. At most once a day, and you can turn it off in Settings.','Je dagbeloning staat klaar!':'Your daily reward is ready!','Kom hem ophalen voor je reeks.':'Come and collect it for your streak.','Er is een feest begonnen!':'A party has started!','Verzamel iets bijzonders voor een speciaal poppetje.':'Collect something special for a unique character.','JA, GRAAG':'YES, PLEASE','Liever niet':'No thanks',
   'Nodig vrienden uit':'Invite friends',
   'Je vriend vult jouw code in en krijgt ':'Your friend enters your code and gets ','1.000 munten':'1,000 coins','Haalt hij level 5? Dan krijg jij ':'Reaches level 5? Then you get ','1.500 munten':'1,500 coins','Koopt hij iets? Dan krijg jij ':'Buys something? Then you get ',
+  'Draai je telefoon rechtop om te spelen':'Turn your phone upright to play',
   ' bereik':' range'};
 let lang='nl';
 const TT_CACHE=new Map();let FRAG=[];
@@ -2419,8 +2464,8 @@ const evKanOphalen=()=>{const x=evStand();if(!x)return false;const isPro=pro();
   return EV_TREDEN.some((need,i)=>x.s.n>=need&&(!x.s.g.includes(i)||(isPro&&!x.s.p.includes(i))))};
 
 /* ---- in het spel: verzamelen ---- */
-let evItems=[],evRun=0,evVolgM=40,evActief=null,evMeldNu=new Set();
-function evReset(){evItems=[];evRun=0;evMeldNu=new Set();evVolgM=35+Math.random()*30;const x=run&&run.mode==='normaal'?evStand():null;evActief=x?x.e.def:null}
+let evItems=[],evRun=0,evVolgM=40,evActief=null,evMeldNu=new Set(),evFlits=0,evFlitsT='';
+function evReset(){evItems=[];evRun=0;evMeldNu=new Set();evFlits=0;evVolgM=35+Math.random()*30;const x=run&&run.mode==='normaal'?evStand():null;evActief=x?x.e.def:null}
 // wordt aangeroepen voor elk nieuw platform. Eigen toeval, zodat torens en uitdagingen hetzelfde blijven.
 function evSpawn(m,x,w,topY){
   if(!evActief||m<evVolgM)return;
@@ -2429,13 +2474,14 @@ function evSpawn(m,x,w,topY){
 }
 function evUpdate(dt){
   if(!evActief)return;
+  if(evFlits>0)evFlits=Math.max(0,evFlits-dt);
   for(const c of evItems){if(c.got)continue;c.b+=dt*4;const d=Math.hypot(p.x-c.x,p.y-c.y);
     if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(p.x-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
     if(d<30){c.got=true;evRun++;buzz(15);tune([784,988,1318]);
       parts.push({ring:true,x:c.x,y:c.y,t:.4,t0:.4,c:evActief.item.k});
       txt.push(pop('+1 '+tt(evActief.item.n).toUpperCase(),c.x,c.y-24));
-      const st=evStand();if(st&&!st.s.u){st.s.u=1;melding('ster',tt(evActief.naam).toUpperCase(),lang==='en'?'Collect '+tt(evActief.item.mv)+' for rewards!':'Verzamel '+evActief.item.mv+' voor beloningen!',evActief.kleur)}
-      else{const st2=evStand();if(st2&&EV_TREDEN.some(n=>st2.s.n<n&&st2.s.n+evRun>=n)&&!evMeldNu.has(st2.s.n+evRun)){evMeldNu.add(st2.s.n+evRun);melding('ster',tt(evActief.naam).toUpperCase(),tt('Nieuwe beloning klaar!'),evActief.kleur)}}}}
+      const st=evStand();if(st&&!st.s.u){st.s.u=1;evFlits=3;evFlitsT=lang==='en'?'collect!':'verzamel!'}
+      else if(st&&EV_TREDEN.some(n=>st.s.n<n&&st.s.n+evRun>=n)&&!evMeldNu.has(st.s.n+evRun)){evMeldNu.add(st.s.n+evRun);evFlits=2.4;evFlitsT=lang==='en'?'reward!':'beloning!'}}}
 }
 function tekenEvIcoon(k,x,y,soort,r,t){
   k.save();k.translate(x,y);const s=r/10;k.scale(s,s);k.lineWidth=2.2;k.strokeStyle='#1b1340';
@@ -2464,12 +2510,16 @@ function evTeken(){
     tekenEvIcoon(ctx,c.x,yy,evActief.item.n,12.5)}
 }
 function evHud(){
+  /* klein teller-pilletje rechtsboven, onder de pauzeknop. Bij een nieuwe
+     beloning staat er even 'beloning!' achter, verder niets in beeld. */
   if(!evActief)return;
-  const t=String(evRun);ctx.font='13px "Lilita One",sans-serif';const tw=ctx.measureText(t).width;
-  const bw=tw+34,x=W-12-bw,y=96;
-  ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(x,y,bw,22,11);ctx.fill();
+  const fl=evFlits>0,t=String(evRun)+(fl?' · '+evFlitsT:'');
+  ctx.save();ctx.font='13px "Lilita One",sans-serif';const tw=ctx.measureText(t).width;
+  const bw=tw+34,x=W-12-bw,y=66;
+  ctx.fillStyle=fl?'#14533ccc':'#1b134075';ctx.beginPath();ctx.roundRect(x,y,bw,22,11);ctx.fill();
+  if(fl){ctx.globalAlpha=Math.min(1,evFlits*1.5);ctx.strokeStyle='#7dffc4';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1}
   tekenEvIcoon(ctx,x+12,y+11,evActief.item.n,8);
-  ctx.textAlign='left';ctx.fillStyle='#fffaf0';ctx.fillText(t,x+24,y+16);
+  ctx.textAlign='left';ctx.fillStyle=fl?'#bfffe3':'#fffaf0';ctx.fillText(t,x+24,y+16);ctx.restore();
 }
 /* na het potje: optellen bij je evenement-stand */
 function evNaPotje(){
@@ -2493,7 +2543,7 @@ function renderEvent(){
   $('evUitleg').textContent=lang==='en'?'Find '+tt(ev.item.mv)+' in your runs and collect rewards. At the end: '+ev.a.naam+'!':'Vind '+tt(ev.item.mv)+' in je potjes en haal beloningen. Op het eind: '+ev.a.naam+'!';
   $('evLijst').innerHTML=EV_TREDEN.map((need,i)=>{
     const bereikt=s.n>=need,g=EV_GRATIS[i],pr=EV_PRO[i],gOp=s.g.includes(i),pOp=s.p.includes(i);
-    const kaart=(b,op,rij,slot)=>`<div class="evKaart${b.skin?' sk':''}${op?' op':''}${slot?' slot':''}">`+
+    const kaart=(b,op,rij,slot)=>`<div class="evKaart${b.skin?' sk':''}${op?' op':''}${slot?' slot':''}"${slot?' data-evpro="1"':''}>`+
       (b.skin?`<canvas width="96" height="96" data-sk="${ev[b.skin].id}"></canvas>`:b.xp?'<i class="evXp">XP</i>':'<i class="coin"></i>')+
       `<span>${esc(evBeloningTekst(b,ev))}</span>`+
       (op?'<em>&#10003;</em>':slot?`<button class="evPro" data-evpro="1">PRO</button>`:bereikt?`<button class="btn y evHaal" data-ev="${i}" data-rij="${rij}">${tt('Pak')}</button>`:'')+`</div>`;
@@ -2826,7 +2876,7 @@ function tekenCoach(){
 }
 function melding(ico,kop,sub,kleur,munt){if(state!=='play')return;meldingen.push({ico,kop,sub,kleur:kleur||'#3ddc97',munt,t:0});if(meldingen.length>3)meldingen.splice(1,1);snd(1046,.12,'sine',.05,1318)}
 function tikGevoel(dt){
-  const m=meldingen[0];if(m){m.t+=dt;if(m.t>2.5)meldingen.shift()}
+  const m=meldingen[0];if(m&&!banner){m.t+=dt;if(m.t>2.2)meldingen.shift()}
   for(const v of vliegers)v.t+=dt/.55;
   const aan=vliegers.filter(v=>v.t>=1).length;if(aan){muntPuls=.22;}
   vliegers=vliegers.filter(v=>v.t<1);
@@ -2842,24 +2892,24 @@ function tekenIcoon(c,ico){
   else {c.fillStyle='#fffaf0';tekenVorm(c,'ster',9.5)}
 }
 function tekenMelding(){
-  const m=meldingen[0];if(!m||(state!=='play'&&state!=='dead'))return;
-  const inn=Math.min(1,m.t/.3),uit=Math.min(1,(2.5-m.t)/.3),e=1-Math.pow(1-inn,3);
-  const bw=Math.min(W-36,310),bh=48,x=W/2-bw/2,y0=(banner?H*.2+40:100)+safeT,y=-bh-12+(y0+bh+12)*e;
-  ctx.save();ctx.globalAlpha=Math.max(0,uit);
-  ctx.shadowColor='#0008';ctx.shadowBlur=14;ctx.shadowOffsetY=4;
-  ctx.fillStyle='rgba(27,19,64,.93)';ctx.beginPath();ctx.roundRect(x,y,bw,bh,16);ctx.fill();
-  ctx.shadowColor='transparent';ctx.strokeStyle=m.kleur;ctx.lineWidth=2.5;ctx.stroke();
-  ctx.fillStyle=m.kleur;ctx.beginPath();ctx.arc(x+25,y+24,16,0,7);ctx.fill();
-  ctx.save();ctx.translate(x+25,y+24);tekenIcoon(ctx,m.ico);ctx.restore();
-  ctx.textAlign='left';ctx.fillStyle=m.kleur;ctx.font='900 10px Nunito,sans-serif';ctx.fillText(tt(m.kop),x+50,y+19);
-  ctx.fillStyle='#fffaf0';ctx.font='16px "Lilita One",sans-serif';
-  let sub=tt(String(m.sub||''));const ruimte=bw-62-(m.munt?62:0);while(sub.length>3&&ctx.measureText(sub).width>ruimte)sub=sub.slice(0,-2);
-  if(sub!==tt(String(m.sub||'')))sub=sub.trim()+'…';ctx.fillText(sub,x+50,y+37);
-  if(m.munt){ctx.textAlign='right';ctx.fillStyle='#ffc531';ctx.font='15px "Lilita One",sans-serif';ctx.fillText('+'+m.munt,x+bw-12,y+30);
-    const tw=ctx.measureText('+'+m.munt).width;ctx.fillStyle='#ffc531';ctx.beginPath();ctx.arc(x+bw-20-tw,y+25,5.5,0,7);ctx.fill()}
-  // glansstreep bij binnenkomen
-  if(m.t<.7){const g=(m.t/.7)*(bw+80)-40;const gr=ctx.createLinearGradient(x+g-30,0,x+g+30,0);gr.addColorStop(0,'#ffffff00');gr.addColorStop(.5,'#ffffff40');gr.addColorStop(1,'#ffffff00');
-    ctx.save();ctx.beginPath();ctx.roundRect(x,y,bw,bh,16);ctx.clip();ctx.fillStyle=gr;ctx.fillRect(x,y,bw,bh);ctx.restore()}
+  /* klein pilletje bovenin, onder de hoogte: nooit midden in beeld */
+  const m=meldingen[0];if(!m||banner||(state!=='play'&&state!=='dead'))return;
+  const D=2.2,inn=Math.min(1,m.t/.25),uit=Math.min(1,(D-m.t)/.3),e=1-Math.pow(1-inn,3);
+  const kop=tt(m.kop),fullSub=tt(String(m.sub||''));
+  ctx.save();ctx.font='13px "Lilita One",sans-serif';
+  const muntW=m.munt?ctx.measureText('+'+m.munt).width+22:0;
+  let sub=fullSub;const max=Math.min(W-40,300)-46-muntW;
+  while(sub.length>3&&ctx.measureText(sub).width>max)sub=sub.slice(0,-2);if(sub!==fullSub)sub=sub.trim()+'…';
+  const bw=Math.max(150,Math.min(Math.min(W-40,300),ctx.measureText(sub).width+46+muntW)),bh=34,x=W/2-bw/2,y0=88+safeT,y=y0-10*(1-e);
+  ctx.globalAlpha=Math.max(0,Math.min(e,uit));
+  ctx.fillStyle='rgba(27,19,64,.9)';ctx.beginPath();ctx.roundRect(x,y,bw,bh,17);ctx.fill();
+  ctx.strokeStyle=m.kleur;ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=m.kleur;ctx.beginPath();ctx.arc(x+17,y+17,11,0,7);ctx.fill();
+  ctx.save();ctx.translate(x+17,y+17);ctx.scale(.7,.7);tekenIcoon(ctx,m.ico);ctx.restore();
+  ctx.textAlign='left';ctx.fillStyle=m.kleur;ctx.font='900 8.5px Nunito,sans-serif';ctx.fillText(kop,x+34,y+13);
+  ctx.fillStyle='#fffaf0';ctx.font='13px "Lilita One",sans-serif';ctx.fillText(sub,x+34,y+27);
+  if(m.munt){ctx.textAlign='right';ctx.fillStyle='#ffc531';ctx.fillText('+'+m.munt,x+bw-10,y+23);
+    const tw=ctx.measureText('+'+m.munt).width;ctx.beginPath();ctx.arc(x+bw-17-tw,y+18.5,4.5,0,7);ctx.fill()}
   ctx.restore();
 }
 // munten die naar je teller vliegen
@@ -4166,16 +4216,17 @@ function draw(){
     ctx.font='900 9.5px Nunito,sans-serif';ctx.globalAlpha=.85;
     omrand('WERELD '+lvl(sg)+' · '+sg.def.naam.toUpperCase()+(sg.ronde>1?' · DIEPTE '+sg.ronde:''),W/2,75,'#fffaf0',2.6);ctx.globalAlpha=1;
     // munten
-    ctx.textAlign='left';ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(12,15,74,26,13);ctx.fill();
+    ctx.font='15px "Lilita One",sans-serif';const pilR=Math.max(86,Math.ceil(37+ctx.measureText(String(save.coins)).width+10));
+    ctx.textAlign='left';ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(12,15,pilR-12,26,13);ctx.fill();
     const cg=ctx.createRadialGradient(22,25,1,25,28,8);cg.addColorStop(0,'#fff1a8');cg.addColorStop(1,'#e0a000');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(25,28,7.5,0,7);ctx.fill();
     outlined(save.coins,37,34,15,'#ffc531',2.6);
-    if(muntPuls>0){ctx.save();ctx.globalAlpha=Math.min(1,muntPuls*4);ctx.strokeStyle='#ffe27a';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(10,14,80,28,14);ctx.stroke();ctx.restore()}
-    if(isWeekend()){ctx.font='12px "Lilita One",sans-serif';const mw=ctx.measureText(String(save.coins)).width;const xx=Math.max(92,37+mw+8);ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(xx,20,26,16,8);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',xx+13,32);ctx.textAlign='left'}
+    if(muntPuls>0){ctx.save();ctx.globalAlpha=Math.min(1,muntPuls*4);ctx.strokeStyle='#ffe27a';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(10,14,pilR-8,28,14);ctx.stroke();ctx.restore()}
+    if(isWeekend()){ctx.font='12px "Lilita One",sans-serif';const xx=pilR+5;ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(xx,20,26,16,8);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',xx+13,32);ctx.textAlign='left'}
     if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.fillText('PRO',14,54)}
     if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.fillText('RANDJE x'+randReeks,14,pro()?68:56)}
     if(nets>0){ctx.strokeStyle='#ffc531';ctx.lineWidth=1.8;const nx=14,ny2=pro()?72:60;ctx.beginPath();for(let k=0;k<4;k++){ctx.moveTo(nx+k*6,ny2);ctx.lineTo(nx+k*6+3,ny2+6);ctx.lineTo(nx+k*6+6,ny2)}ctx.stroke();ctx.font='900 9px Nunito,sans-serif';ctx.fillStyle='#ffc531';ctx.textAlign='left';ctx.fillText('NET',nx+28,ny2+7)}
     evHud();
-    if(p.shield>0){ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(98,17);ctx.lineTo(108,21);ctx.lineTo(107,32);ctx.lineTo(98,38);ctx.lineTo(89,32);ctx.lineTo(88,21);ctx.closePath();ctx.fill();ctx.stroke()}
+    if(p.shield>0){ctx.save();ctx.translate(pilR+5+(isWeekend()?31:0)-88,0);ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(98,17);ctx.lineTo(108,21);ctx.lineTo(107,32);ctx.lineTo(98,38);ctx.lineTo(89,32);ctx.lineTo(88,21);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
     // power-up balkje
     const pw=bonusT>0?{t:bonusT/KAMER_TIJD,n:'MUNTENKAMER'}:p.jet>0?{t:p.jet/(p.jetMax||2.6),n:p.boost>1?'RAKET':'JETPACK'}:p.par>0?{t:p.par/PARAPLU_TIJD,n:'PARAPLU'}:p.schoen>0?{t:p.schoen/SCHOENEN_TIJD,n:'VEERSCHOENEN'}:p.helm>0?{t:p.helm/HELM_TIJD,n:'HELM'}:p.prop>0?{t:p.prop/(p.propMax||1.9),n:'PROPELLER'}:p.gun>0?{t:p.gun/GUN_TIJD(),n:'BLASTER'}:fever>0?{t:fever/KOORTS_TIJD(),n:'GOUDKOORTS x2'}:null;
     if(pw){ctx.textAlign='center';ctx.fillStyle='#1b134050';ctx.beginPath();ctx.roundRect(W/2-45,84,90,5,2.5);ctx.fill();
@@ -4445,7 +4496,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v18.0';
+const BOINK_VERSIE='v18.1';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
