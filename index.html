@@ -30,6 +30,10 @@ body{background:var(--bg);font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--
 @media(min-width:520px){.app{height:min(calc(100dvh - 32px),900px);margin:16px auto;border-radius:32px;box-shadow:0 30px 60px #1b134055,0 0 0 8px #1b1340}}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:24px 20px calc(26px + env(safe-area-inset-bottom));text-align:center}
+.instRij[hidden]{display:none!important}
+.ov.dim{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+/* iPhone: de schermen in de pop-ups iets kleiner, het beginscherm blijft zo */
+html.iosToestel .ov .panel{zoom:.9}
 .ov[hidden]{display:none}
 .shade{background:linear-gradient(#1b134000 35%,#1b1340b0 72%,#1b1340ee)}
 .dim{background:#1b134099;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -997,7 +1001,7 @@ html.iosApp .app{position:fixed;top:0;left:0;right:0;bottom:auto;height:100vh!im
         <div class="instRij"><span>Besturing<small>Tikken, of je telefoon kantelen</small></span><button class="instKnop" id="kantelBtn">Tikken</button></div>
         <div class="instRij"><span>Vrienden in het spel</span><button class="instKnop" id="ghostBtn">Aan</button></div>
         <div class="instRij" id="meldRij" hidden><span>Meldingen<small>Seintje als je beloning klaarstaat</small></span><button class="instKnop" id="meldBtn">Uit</button></div>
-        <div class="instRij"><span>Spoor achter je aan<small>De sliert die achter je poppetje aan komt</small></span><button class="instKnop" id="spoorBtn">Aan</button></div>
+        <div class="instRij" id="spoorRij"><span>Spoor achter je aan<small>De sliert die achter je poppetje aan komt</small></span><button class="instKnop" id="spoorBtn">Aan</button></div>
         <div class="instRij"><span>Rustig scherm<small>Minder schudden en effecten, zuiniger</small></span><button class="instKnop" id="spaarBtn">Uit</button></div>
         <div class="instRij"><span>Taal</span><button class="instKnop" id="langBtn" data-notr>Nederlands</button></div>
       </div>
@@ -1313,7 +1317,7 @@ html.iosApp .app{position:fixed;top:0;left:0;right:0;bottom:auto;height:100vh!im
 </div>
 <script>
 {
-try{if(window.navigator.standalone===true||(/iPhone|iPad|iPod/.test(navigator.userAgent)&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("iosApp")}catch(e){}
+try{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),hc=document.documentElement.classList;if(ios)hc.add("iosToestel");if(window.navigator.standalone===true||(ios&&matchMedia("(display-mode: standalone)").matches))hc.add("iosApp")}catch(e){}
 /* ================================================================
    INSTELLINGEN — hier pas je het spel aan.
    Zeg in gewone woorden wat je wilt, dan past Claude dit aan.
@@ -2520,8 +2524,8 @@ function evSpawn(m,x,w,topY){
 function evUpdate(dt){
   if(!evActief)return;
   if(evFlits>0)evFlits=Math.max(0,evFlits-dt);
-  for(const c of evItems){if(c.got)continue;c.b+=dt*4;const d=Math.hypot(p.x-c.x,p.y-c.y);
-    if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(p.x-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
+  for(const c of evItems){if(c.got)continue;c.b+=dt*4;const px=pxBij(c.x),d=Math.hypot(px-c.x,p.y-c.y);
+    if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(px-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
     if(d<30){c.got=true;evRun++;buzz(15);tune([784,988,1318]);
       parts.push({ring:true,x:c.x,y:c.y,t:.4,t0:.4,c:evActief.item.k});
       txt.push(pop('+1 '+tt(evActief.item.n).toUpperCase(),c.x,c.y-24));
@@ -2850,6 +2854,8 @@ function genLoop(){
 }
 
 const LAND_MARGE=8;   // hoeveel je mag overhangen en toch nog landt
+/* waar staat de speler het dichtst bij x, ook als hij half over de rand zit */
+const pxBij=x=>{let b=p.x,bd=Math.abs(p.x-x);for(const o of[-W,W]){const d=Math.abs(p.x+o-x);if(d<bd){b=p.x+o;bd=d}}return b};
 const onPlat=(x,pl,m)=>{const q=(m==null?HW:m);for(const o of[0,-W,W]){if(x+o+q>pl.x&&x+o-q<pl.x+pl.w)return true}return false};
 /* ---- acties ---- */
 const pop=(s,x,y,big,col)=>({s,x,y,t:1,t0:1,big,col});
@@ -2861,7 +2867,7 @@ function land(pl){
   /* randje-landen: land je op het uiterste randje, dan krijg je munten
      en loopt je reeks op. Mis je het randje, dan begint de reeks opnieuw. */
   if(pl.type!=='grond'){
-    const d=Math.min(p.x-pl.x,pl.x+pl.w-p.x),grens=Math.min(16,pl.w*.22);
+    const px=pxBij(pl.x+pl.w/2),d=Math.min(px-pl.x,pl.x+pl.w-px),grens=Math.min(16,pl.w*.22);
     if(d<grens){randReeks++;randRun++;const bon=Math.min(6,1+randReeks)*muntKeer();
       save.coins+=bon;coinsRun+=bon;
       txt.push(pop('RANDJE!'+(randReeks>1?' x'+randReeks:'')+'  +'+bon,p.x,p.y-44,true,'#7fe3ff'));
@@ -2870,7 +2876,7 @@ function land(pl){
       track('rand',1);track('randreeks',randReeks);
     }else randReeks=0;
   }
-  if(pl.spring!=null&&Math.abs(p.x-(pl.x+pl.spring+9))<22){jump(SPEL.veer);pl.sp=1;track('veer',1);snd(300,.3,'triangle',.09,1200);buzz(20);txt.push(pop('BOINGGG!',p.x,p.y-40,true))}
+  if(pl.spring!=null&&Math.abs(pxBij(pl.x+pl.spring+9)-(pl.x+pl.spring+9))<22){jump(SPEL.veer);pl.sp=1;track('veer',1);snd(300,.3,'triangle',.09,1200);buzz(20);txt.push(pop('BOINGGG!',p.x,p.y-40,true))}
   else{jump();snd(420,.09,'sine',.07,620)}
   if(pl.type==='verdwijn'){pl.gone=true;for(let k=0;k<10;k++)parts.push({x:pl.x+rnd(0,pl.w),y:pl.y+6,vx:rnd(-60,60),vy:rnd(-40,80),t:.5,t0:.5,c:'#fffaf0',s:rnd(4,8),round:true})}
   for(let k=0;k<9;k++)parts.push({x:p.x+rnd(-14,14),y:pl.y+1,vx:rnd(-150,150),vy:rnd(-110,-15),t:.42,t0:.42,c:k%3?'#ffffffdd':'#ffe9b0',s:rnd(3,7),round:true});
@@ -3191,7 +3197,7 @@ function update(dt){
     p.vx=dir*Math.min(SPEL.stuurMax,Math.abs(p.vx)+SPEL.stuurVersnelling*dt);
   }else p.vx*=Math.exp(-SPEL.remmen*dt);
   {const zg=segAt(Math.max(0,mAt(p.y))).def.zuig;if(zg)p.x+=Math.sign(W/2-p.x)*Math.min(zg,Math.abs(W/2-p.x)*3)*dt}
-  p.x+=p.vx*dt;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+  p.x+=p.vx*dt;if(p.x<0)p.x+=W;else if(p.x>=W)p.x-=W;
   p.look+=(clamp(p.vx/300,-1,1)-p.look)*Math.min(1,dt*10);
   // verticaal
   p.inv=Math.max(0,p.inv-dt);
@@ -3201,7 +3207,7 @@ function update(dt){
   else p.vy=Math.min(p.par>0?150:1500,p.vy+g*dt);
   p.par=Math.max(0,p.par-dt);p.schoen=Math.max(0,p.schoen-dt);p.helm=Math.max(0,p.helm-dt);netT=Math.max(0,netT-dt);bonusT=Math.max(0,bonusT-dt);
   runT+=dt;if(sprintH===0&&runT>60)sprintH=height;ghostT-=dt;if(ghostT<=0&&ghostRec.length<7000){ghostRec.push([Math.round(p.x),Math.round(p.y)]);ghostT+=.1}
-  if((starsOf(skin().id)>=1||pro())&&Math.random()<.5)starTrail.push({x:p.x+rnd(-8,8),y:p.y+rnd(6,18),t:.6,k:Math.random()});for(const q of starTrail)q.t-=dt;starTrail=starTrail.filter(q=>q.t>0);
+  if((starsOf(skin().id)>=1||pro())&&!save.spoorUit&&Math.random()<.5)starTrail.push({x:p.x+rnd(-8,8),y:p.y+rnd(6,18),t:.6,k:Math.random()});for(const q of starTrail)q.t-=dt;starTrail=starTrail.filter(q=>q.t>0);
   p.y+=p.vy*dt;
   // platforms bewegen
   for(const pl of plats){
@@ -3246,7 +3252,7 @@ function update(dt){
   if(save.best>0&&height>=save.best&&!passedR.includes('__rec')){passedR.push('__rec');banner={t:2,k:'NIEUW RECORD',s:'Ga zo door!'};tune([784,988,1175]);juich()}
   // items
   for(const it of items){if(it.got)continue;const ix=it.pl.x+it.dx,iy=it.pl.y-18;
-    if(Math.abs(p.x-ix)<26&&Math.abs(p.y-iy)<34){it.got=true;buzz(30);puurRun=false;pwLog(it.k);
+    if(Math.abs(pxBij(ix)-ix)<26&&Math.abs(p.y-iy)<34){it.got=true;buzz(30);puurRun=false;pwLog(it.k);
       if(it.k==='paraplu'){p.par=PARAPLU_TIJD;txt.push(pop('PARAPLU!',p.x,p.y-40,true));snd(700,.3,'sine',.06,900)}
       if(it.k==='schoenen'){p.schoen=SCHOENEN_TIJD;txt.push(pop('VEERSCHOENEN!',p.x,p.y-40,true));snd(300,.3,'triangle',.07,900)}
       if(it.k==='helm'){p.helm=HELM_TIJD;txt.push(pop('HELM!',p.x,p.y-40,true));snd(220,.3,'square',.06,440)}
@@ -3259,8 +3265,8 @@ function update(dt){
       if(it.k==='blaster'){p.gun=GUN_TIJD();gunT=0;txt.push(pop('BLASTER!',p.x,p.y-40,true));snd(400,.4,'square',.06,1200)}
       if(it.k==='schild'){p.shield=1;txt.push(pop('SCHILD!',p.x,p.y-40,true));snd(600,.3,'triangle',.07,1100)}}}
   // munten
-  for(const c of coins){if(c.got)continue;c.b+=dt*5;const d=Math.hypot(p.x-c.x,p.y-c.y);
-    if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(p.x-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
+  for(const c of coins){if(c.got)continue;c.b+=dt*5;const px=pxBij(c.x),d=Math.hypot(px-c.x,p.y-c.y);
+    if(d<MAGNEET()||(fever>0&&d<Math.max(220,MAGNEET()))){c.x+=(px-c.x)*dt*7;c.y+=(p.y-c.y)*dt*7}
     if(d<26){c.got=true;addCoins(1);if(vliegers.length<16)vliegers.push({x:c.x,y:c.y-camY,t:0});track('munt',1);parts.push({ring:true,x:c.x,y:c.y,t:.3,t0:.3,c:'#ffe88a'});coinStreak=time-lastCoin<.7?coinStreak+1:0;lastCoin=time;
       if(coinStreak>=FEVER_REEKS-1&&fever<=0){fever=KOORTS_TIJD();pwLog('koorts');banner={t:2.2,k:'DUBBELE MUNTEN + MAGNEET',s:'GOUDKOORTS!'};tune([523,659,784,1046,1318,1568]);buzz([40,30,40,30,80])}const f=988*Math.pow(1.06,Math.min(coinStreak,12));snd(f,.07,'square',.04,f*1.33);for(let k=0;k<5;k++)parts.push({x:c.x,y:c.y,vx:rnd(-90,90),vy:rnd(-120,0),t:.4,t0:.4,c:'#ffd75e',s:rnd(3,5),round:true})}}
   evUpdate(dt);
@@ -3270,7 +3276,7 @@ function update(dt){
     if(mo.k==='blob')mo.x=mo.bx+Math.sin(time*1.6+mo.ph)*mo.amp;
     if(mo.k==='vleer'){mo.x+=mo.vx*dt;if(mo.x<-30)mo.x=W+30;if(mo.x>W+30)mo.x=-30;mo.y=mo.by+Math.sin(time*3+mo.ph)*18}
     if(mo.k==='spook'){mo.a=(Math.sin(time*1.4+mo.ph)+1)/2;if(Math.abs(p.y-mo.y)<320)mo.x+=Math.sign(p.x-mo.x)*45*dt;if(mo.a<.5)continue}
-    const dx=p.x-mo.x,dy=p.y-mo.y;
+    const dx=pxBij(mo.x)-mo.x,dy=p.y-mo.y;
     if(Math.abs(dx)<32&&Math.abs(dy)<36){
       if((p.vy>0&&p.y+PH/2<=mo.y+10)||p.jet>0||p.prop>0){mo.dead=true;mo.vy=-200;if(p.jet<=0&&p.prop<=0)jump(1.15);p.combo++;pletRun++;track('plet',1);track('combo',p.combo);
         const v=addCoins(3+(p.combo>1?p.combo-1:0));hitStop=.05;
@@ -4227,7 +4233,7 @@ function draw(){
   }
   drawGhost();if(state==='play')drawExtras(true);
   if(showP&&!(p.inv>0&&Math.sin(time*30)>0)){
-    const y=p.y-camY,dx=[0];if(p.x<20)dx.push(W);if(p.x>W-20)dx.push(-W);
+    const y=p.y-camY,dx=[0];if(p.x<36)dx.push(W);if(p.x>W-36)dx.push(-W);
     // schaduw op het platform eronder
     let sh=null;for(const pl of plats){if(pl.gone||pl.broken)continue;if(pl.y>p.y+10&&pl.y<p.y+230&&onPlat(p.x,pl)&&(!sh||pl.y<sh.y))sh=pl}
     if(sh&&state==='play'){const d=clamp(1-(sh.y-p.y)/230,0,1);ctx.globalAlpha=.3*d;ctx.fillStyle='#1b1340';
@@ -4235,7 +4241,7 @@ function draw(){
     const gz=state==='dead'?karakter(skin()).val:juichT>0?'juich':null;
     for(const o of dx)drawBoink(ctx,p.x+o,y,skin(),p.look,p.sq,p.blink,{jet:p.jet>0,prop:p.prop>0,shield:p.shield>0,scared:(p.vy>900||state==='dead')&&!gz,gezicht:gz});
   }
-  if(showP&&state==='play')drawExtras(false);
+  if(showP&&state==='play'){const zo=[0];if(p.x<40)zo.push(W);if(p.x>W-40)zo.push(-W);for(const o of zo){ctx.save();ctx.translate(o,0);drawExtras(false);ctx.restore()}}
   drawGun();
   drawNetAndBonus();
   if(state==='play'){
@@ -4487,7 +4493,7 @@ function koopPro(){
 }
 function renderShop(){
   if(tab==='sterren')tab='skins';
-  $('sCoins').textContent=save.coins;const g=$('grid');g.classList.toggle('two',tab==='upgs');
+  $('sCoins').textContent=getal(save.coins);const g=$('grid');g.classList.toggle('two',tab==='upgs');
   if(tab==='skins'){
     const sz=seizoen(),evx=evenementNu(),nu=[sz.a.id,sz.b.id,...(evx?[evx.def.a.id,evx.def.b.id]:[])];
     g.innerHTML=SKINS.filter(s=>!s.seizoen||nu.includes(s.id)||save.owned.includes(s.id)).map(s=>{const own=s.pro?pro():save.owned.includes(s.id),sel=skin().id===s.id,st=starsOf(s.id);
@@ -4546,7 +4552,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v18.2';
+const BOINK_VERSIE='v18.3';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -4736,6 +4742,7 @@ function renderInst(){renderAcc();
   $('trilBtn').textContent=save.trilUit?'Uit':'Aan';
   $('trilBtn').classList.toggle('uit',!!save.trilUit);
   $('spaarBtn').textContent=save.spaar?'Aan':'Uit';$('spaarBtn').classList.toggle('uit',!save.spaar);
+  $('spoorRij').hidden=!(pro()||SKINS.some(k=>starsOf(k.id)>=1));
   $('spoorBtn').textContent=save.spoorUit?'Uit':'Aan';$('spoorBtn').classList.toggle('uit',!!save.spoorUit);
   $('meldRij').hidden=!meldPlugin();{const aan=!!save.meldOk&&!save.meldUit;$('meldBtn').textContent=aan?'Aan':'Uit';$('meldBtn').classList.toggle('uit',!aan)}
   $('kantelBtn').textContent=save.kantel?'Kantelen':'Tikken';
