@@ -122,6 +122,13 @@ Staan die erin, dan gebruikt de bouwer automatisch jouw sleutel in plaats van de
 
 ⚠️ Bewaar die sleutel daarna héél goed. Zonder die sleutel kun je geen updates meer uitbrengen.
 
+## Snelste weg: alle Supabase-stukken in één keer
+
+Open `supabase/alles.sql`, verander `ZET-HIER-JE-CODE` in je eigen geheime code
+(minstens 12 tekens) en plak het hele bestand in Supabase → SQL Editor → Run.
+Dan staan ranking, toren, vriendprofielen, cijfers, uitnodigen en inloggen er
+in één keer in. Vaker draaien kan geen kwaad.
+
 ## Optioneel: dagklassement voor de Dagelijkse Toren
 
 De Toren werkt gewoon zonder dit. Wil je ook een lijstje met de beste spelers
