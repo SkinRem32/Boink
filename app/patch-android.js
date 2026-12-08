@@ -83,6 +83,98 @@ bewerk('android/app/src/main/res/values/styles.xml', [
    '$1\n        <item name="android:windowFullscreen">true</item>'],
 ]);
 
+// 2b. Kantelen: een eigen koppeling met de zwaartekracht-sensor van de telefoon.
+//     Sommige Android-telefoons geven de sensor niet door aan de webweergave,
+//     dus lezen we hem hier zelf uit en sturen we hem naar het spel.
+{
+  const map = 'android/app/src/main/java/com/skinrem32/boink';
+  if (!fs.existsSync(map)) { console.log('WAARSCHUWING: map niet gevonden: ' + map); fouten++; }
+  else {
+    fs.writeFileSync(map + '/KantelPlugin.java',
+`package com.skinrem32.boink;
+
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+
+@CapacitorPlugin(name = "Kantel")
+public class KantelPlugin extends Plugin implements SensorEventListener {
+    private SensorManager sm;
+    private Sensor acc;
+    private boolean aan = false;
+    private long laatst = 0;
+
+    @PluginMethod
+    public void start(PluginCall call) {
+        if (sm == null) sm = (SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
+        if (acc == null && sm != null) acc = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        JSObject r = new JSObject();
+        r.put("ok", acc != null);
+        if (acc != null && !aan) {
+            sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_GAME);
+            aan = true;
+        }
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void stop(PluginCall call) {
+        if (sm != null) sm.unregisterListener(this);
+        aan = false;
+        call.resolve();
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent e) {
+        long nu = System.currentTimeMillis();
+        if (nu - laatst < 25) return;
+        laatst = nu;
+        JSObject d = new JSObject();
+        d.put("x", (double) e.values[0]);
+        d.put("y", (double) e.values[1]);
+        d.put("z", (double) e.values[2]);
+        notifyListeners("kantel", d);
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor s, int a) { }
+
+    @Override
+    protected void handleOnPause() {
+        if (sm != null && aan) sm.unregisterListener(this);
+    }
+
+    @Override
+    protected void handleOnResume() {
+        if (sm != null && acc != null && aan) sm.registerListener(this, acc, SensorManager.SENSOR_DELAY_GAME);
+    }
+}
+`);
+    fs.writeFileSync(map + '/MainActivity.java',
+`package com.skinrem32.boink;
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(KantelPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}
+`);
+    console.log('  ok  kantel-sensor (KantelPlugin)');
+  }
+}
+
 // 3. Versienummer
 bewerk('android/app/build.gradle', [
   ['versiecode', /versionCode\s+\d+/, 'versionCode ' + VERSIECODE],
