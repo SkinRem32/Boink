@@ -11,7 +11,8 @@
     "@capacitor/core": "^6.2.0",
     "@capacitor/ios": "^6.2.0",
     "@capacitor/local-notifications": "^6.0.0",
-    "cordova-plugin-purchase": "^13.10.0"
+    "cordova-plugin-purchase": "^13.10.0",
+    "@capacitor/haptics": "^6.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
