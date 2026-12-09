@@ -104,23 +104,28 @@ gaat het naar TestFlight en de App Store:
 | `APPLE_PROFILE_B64` | het provisioning profile, als base64 |
 | `APPSTORE_KEY_ID` / `APPSTORE_ISSUER_ID` / `APPSTORE_KEY_B64` | de App Store Connect-sleutel om te uploaden |
 
-## Over de ondertekensleutel
+## Over de ondertekensleutels
 
-Een Android-app moet ondertekend zijn. Nu wordt `app/boink-test.keystore` gebruikt,
-een **testsleutel** die open in deze repository staat. Prima om te testen en rond te sturen.
+De app heet in de Play Store **com.polderplay.boink** (uitgever: Polder Play).
 
-Voor de Play Store maken we een eigen, geheime sleutel. Die zet je dan als
-*secret* in GitHub onder **Settings** → **Secrets and variables** → **Actions**:
+Er zijn twee sleutels:
 
-| Secret | Wat erin komt |
+| Sleutel | Waarvoor |
 |---|---|
-| `ANDROID_KEYSTORE_B64` | je sleutelbestand, omgezet naar base64 |
-| `ANDROID_KEYSTORE_PASS` | het wachtwoord van die sleutel |
-| `ANDROID_KEYSTORE_ALIAS` | de naam van de sleutel (bijv. `boink`) |
+| `app/boink-test.keystore` | De **testversie** (BOINK.apk) om zelf rond te sturen. Open, geen geheim. |
+| `app/polderplay-upload.keystore` | De **Play Store-versie** (BOINK-playstore.aab). Beveiligd met een geheim wachtwoord. |
 
-Staan die erin, dan gebruikt de bouwer automatisch jouw sleutel in plaats van de testsleutel.
+Het wachtwoord van de uploadsleutel staat als geheim in GitHub:
+**Settings** → **Secrets and variables** → **Actions** → `ANDROID_UPLOAD_PASS`.
+Staat dat geheim er niet, dan maakt de bouwer géén AAB. Zo komt er nooit per
+ongeluk een AAB met de testsleutel bij Google.
 
-⚠️ Bewaar die sleutel daarna héél goed. Zonder die sleutel kun je geen updates meer uitbrengen.
+De Play Store-versie is anders dan de testversie:
+- geen knop om tussen gratis en betaald te wisselen (`TESTMODUS` uit)
+- geen reclame en geen AdMob erin (de eerste versie is gratis)
+
+Kwijt? Geen paniek: Google beheert de echte app-sleutel (Play App Signing).
+Een kwijtgeraakte uploadsleutel kun je in de Play Console laten vervangen.
 
 ## Snelste weg: alle Supabase-stukken in één keer
 
@@ -181,7 +186,8 @@ op de server. Zonder deze stappen zegt de knop "komt binnenkort".
 3. **Supabase → Authentication → Sign In / Providers → Google:** aanzetten en de
    Client ID en Client Secret uit stap 2 plakken.
 4. **Supabase → Authentication → URL Configuration → Redirect URLs:** voeg toe:
-   - `com.skinrem32.boink://login` (de app)
+   - `com.polderplay.boink://login` (de app, vanaf de Play Store-versie)
+   - `com.skinrem32.boink://login` (oude test-apps, mag blijven staan)
    - `https://skinrem32.github.io/Boink/**` (de website)
 
 Klaar. Spelers vinden de knop bij Instellingen → Account.

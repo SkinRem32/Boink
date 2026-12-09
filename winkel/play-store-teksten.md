@@ -71,7 +71,7 @@ VERDER ZIT ERIN
 - Power-ups: jetpack, raket, propeller, blaster, paraplu, helm, veerschoenen en
   een geheime muntenkamer
 - Werkt ook zonder internet
-- Nederlands en Engels
+- In 7 talen: Nederlands, Engels, Spaans, Frans, Duits, Portugees en Chinees
 
 Gratis te spelen. Geen account nodig.
 ```
@@ -155,7 +155,7 @@ ALSO INSIDE
 - Power-ups: jetpack, rocket, propeller, blaster, umbrella, helmet, spring shoes
   and a secret coin room
 - Works offline too
-- English and Dutch
+- In 7 languages: English, Dutch, Spanish, French, German, Portuguese and Chinese
 
 Free to play. No account needed.
 ```

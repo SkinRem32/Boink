@@ -1,0 +1,125 @@
+# Play Console: alle antwoorden op een rij
+
+Dit is voor de **eerste versie van BOINK!**: gratis, zonder echte reclame en
+zonder echte aankopen. Account: Polder Play, persoonlijk, geen handelaar.
+
+Komen er later reclame of aankopen bij? Dan moeten een paar antwoorden
+hieronder mee veranderen. Die staan gemarkeerd met **(LATER)**.
+
+---
+
+## 1. App maken
+
+Play Console → **Alle apps** → **App maken**
+
+| Vraag | Antwoord |
+|---|---|
+| App-naam | `BOINK!` |
+| Standaardtaal | Nederlands (nl-NL) |
+| App of game | **Game** |
+| Gratis of betaald | **Gratis** (dit kan later nooit meer naar betaald, PRO gaat via aankopen in de app) |
+| Verklaringen | Alle vinkjes aan |
+
+---
+
+## 2. App-inhoud (menu: Beleid → App-inhoud)
+
+### Privacybeleid
+```
+https://skinrem32.github.io/Boink/privacy.html
+```
+
+### App-toegang
+**Alle functionaliteit is beschikbaar zonder speciale toegang.**
+(Inloggen is niet verplicht, je kunt meteen spelen.)
+
+### Advertenties
+**Nee, mijn app bevat geen advertenties.** **(LATER)**
+
+### Advertentie-ID
+**Nee**, de app gebruikt geen advertentie-ID. **(LATER)**
+
+### Leeftijdsclassificatie (vragenlijst)
+| Vraag | Antwoord |
+|---|---|
+| E-mailadres | desk.general@outlook.com |
+| Categorie | **Game** |
+| Geweld | **Ja**, alleen tekenfilm/fantasie: je springt op monsters en schiet ze weg. Geen bloed, geen echte mensen. |
+| Angst / eng | Nee |
+| Seks, naakt | Nee |
+| Grof taalgebruik | Nee |
+| Drugs, alcohol, tabak | Nee |
+| Gokken (met echt geld of casinospel) | Nee |
+| Kunnen gebruikers met elkaar chatten of praten? | Nee |
+| Deelt de app de locatie? | Nee |
+| Kunnen gebruikers digitale spullen kopen? | **Nee** **(LATER: ja)** |
+
+### Doelgroep en content
+| Vraag | Antwoord |
+|---|---|
+| Leeftijdsgroepen | **13-15**, **16-17** en **18+** (NIET jonger dan 13) |
+| Spreekt de app ook kinderen aan? | Nee |
+
+### Nieuws-app / Overheid / Financieel / Gezondheid / COVID
+Overal **Nee**.
+
+### Gegevensveiligheid (Data safety)
+
+**Algemeen**
+| Vraag | Antwoord |
+|---|---|
+| Verzamelt of deelt je app gegevens? | **Ja** |
+| Zijn alle gegevens versleuteld onderweg? | **Ja** |
+| Kunnen gebruikers vragen om hun gegevens te wissen? | **Ja** |
+| Link om account en gegevens te verwijderen | `https://skinrem32.github.io/Boink/privacy.html` |
+
+**Welke gegevens** (bij alles: *Verzameld = ja*, *Gedeeld = nee*, *Tijdelijk = nee*)
+
+| Gegevenstype | Verplicht of optioneel | Waarvoor |
+|---|---|---|
+| Persoonsgegevens → **Naam** (de zelfverzonnen spelersnaam) | Optioneel | App-functionaliteit |
+| Persoonsgegevens → **E-mailadres** (alleen bij inloggen met Google) | Optioneel | Accountbeheer |
+| Persoonsgegevens → **Gebruikers-ID's** (Google-id bij inloggen) | Optioneel | Accountbeheer |
+| App-activiteit → **App-interacties** (scores, potjes, voortgang) | Verplicht | App-functionaliteit, Analyse |
+| Apparaat of andere ID's (de willekeurige spelerscode) | Verplicht | App-functionaliteit, Analyse |
+
+**(LATER)** Bij aankopen komt erbij: *Financiële gegevens → Aankoopgeschiedenis*.
+Bij reclame komt erbij: *Apparaat-ID's* gedeeld met Google AdMob voor advertenties.
+
+---
+
+## 3. Winkelvermelding (menu: Groeien → Winkelvermelding)
+
+Teksten: zie `play-store-teksten.md`.
+
+| Onderdeel | Bestand |
+|---|---|
+| App-icoon (512 x 512) | `../icon-512.png` |
+| Uitgelichte afbeelding (1024 x 500) | `uitgelichte-afbeelding-1024x500.png` |
+| Telefoonschermafdrukken | `schermafdruk-1` t/m `schermafdruk-8` |
+
+**Winkelinstellingen**
+| Vraag | Antwoord |
+|---|---|
+| Categorie | Game → **Arcade** |
+| E-mailadres | desk.general@outlook.com |
+| Website | leeg laten |
+
+---
+
+## 4. Gesloten test (verplicht: 12 testers, 14 dagen)
+
+1. Menu **Testen → Gesloten testen** → **Track maken** (of de standaard track "Closed testing").
+2. **Testers** → **E-maillijst maken** → zet de Gmail-adressen van minstens 12 mensen erin.
+   Tip: neem er 15, voor als iemand afhaakt.
+3. **Release maken** → upload `BOINK-playstore.aab` (staat bij de nieuwste release op GitHub).
+4. **Play App Signing**: kies **"Door Google gegenereerde sleutel gebruiken"** (standaard). Prima zo.
+5. Release-notities: `Eerste testversie van BOINK!`
+6. **Opslaan → Beoordelen → Uitrol naar gesloten test starten.**
+7. Bij **Testers** staat een **deelnamelink**. Stuur die naar je testers.
+   Ze moeten op de link tikken, "Tester worden" kiezen en de app via de Play Store installeren.
+8. Testers moeten de app **14 dagen lang geïnstalleerd houden** (en af en toe spelen).
+9. Na 14 dagen: **Dashboard → Productietoegang aanvragen**.
+
+Let op: testers moeten een Gmail-adres (Google-account) gebruiken dat op hun
+Android-telefoon in de Play Store staat. iPhone-testers tellen niet mee.

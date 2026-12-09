@@ -24,7 +24,7 @@ jobs:
       - name: Node installeren
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Versienummer bepalen
         id: ver
@@ -70,13 +70,13 @@ jobs:
           # AdMob: zonder deze code start de app niet (testcode tot er een eigen code is)
           GAD="${ADMOB_IOS_APP_ID:-ca-app-pub-3940256099942544~1458002511}"
           $PB -c "Add :GADApplicationIdentifier string $GAD" "$PLIST" 2>/dev/null || $PB -c "Set :GADApplicationIdentifier $GAD" "$PLIST"
-          # Inloggen met Google: de terugkom-link com.skinrem32.boink://login opent de app
+          # Inloggen met Google: de terugkom-link com.polderplay.boink://login opent de app
           $PB -c "Delete :CFBundleURLTypes" "$PLIST" 2>/dev/null || true
           $PB -c "Add :CFBundleURLTypes array" "$PLIST"
           $PB -c "Add :CFBundleURLTypes:0 dict" "$PLIST"
-          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLName string com.skinrem32.boink" "$PLIST"
+          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLName string com.polderplay.boink" "$PLIST"
           $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" "$PLIST"
-          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string com.skinrem32.boink" "$PLIST"
+          $PB -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string com.polderplay.boink" "$PLIST"
           echo "--- Info.plist ---"
           $PB -c "Print" "$PLIST" | head -40
 

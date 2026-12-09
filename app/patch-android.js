@@ -31,15 +31,13 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
    'android:launchMode="singleTask"\n            android:screenOrientation="portrait"'],
 ]);
 
-// 1a. Nieuwere Android-versie (35). Nodig voor AdMob, en de Play Store
-//     vraagt dit sowieso voor nieuwe apps.
+// 1a. Android 16 (API 36). De Play Store eist dit voor nieuwe apps
+//     sinds 31 augustus 2026. Capacitor 8 zet dit zelf al goed; dit is
+//     alleen een controle.
 bewerk('android/variables.gradle', [
-  ['compileSdk 35', /compileSdkVersion\s*=\s*\d+/, 'compileSdkVersion = 35'],
-  ['targetSdk 35',  /targetSdkVersion\s*=\s*\d+/,  'targetSdkVersion = 35'],
-  ['minSdk 23 (Android 6, nodig voor Google Play-aankopen)', /minSdkVersion\s*=\s*\d+/, 'minSdkVersion = 23'],
-]);
-bewerk('android/gradle.properties', [
-  ['stil over sdk 35', /$/, '\nandroid.suppressUnsupportedCompileSdk=35\n'],
+  ['compileSdk 36', /compileSdkVersion\s*=\s*\d+/, 'compileSdkVersion = 36'],
+  ['targetSdk 36',  /targetSdkVersion\s*=\s*\d+/,  'targetSdkVersion = 36'],
+  ['minSdk 24 (Android 7, het minimum van Capacitor 8)', /minSdkVersion\s*=\s*\d+/, 'minSdkVersion = 24'],
 ]);
 
 // 1b. AdMob: de app-code moet in het manifest staan, anders start de app niet.
@@ -58,10 +56,10 @@ bewerk('android/app/src/main/AndroidManifest.xml', [
 ]);
 
 // 1c. Inloggen met Google: na het inloggen stuurt de browser je terug naar
-//     com.skinrem32.boink://login. Dit zorgt dat die link de app opent.
+//     com.polderplay.boink://login. Dit zorgt dat die link de app opent.
 bewerk('android/app/src/main/AndroidManifest.xml', [
   ['terugkom-link na inloggen', /(<category android:name="android\.intent\.category\.LAUNCHER"\s*\/>\s*<\/intent-filter>)/,
-   '$1\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.skinrem32.boink" android:host="login" />\n            </intent-filter>'],
+   '$1\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.polderplay.boink" android:host="login" />\n            </intent-filter>'],
 ]);
 
 // 1d. Meldingen: een klein wit icoontje (een rondje met twee oogjes) voor in de balk bovenin
@@ -87,11 +85,11 @@ bewerk('android/app/src/main/res/values/styles.xml', [
 //     Sommige Android-telefoons geven de sensor niet door aan de webweergave,
 //     dus lezen we hem hier zelf uit en sturen we hem naar het spel.
 {
-  const map = 'android/app/src/main/java/com/skinrem32/boink';
+  const map = 'android/app/src/main/java/com/polderplay/boink';
   if (!fs.existsSync(map)) { console.log('WAARSCHUWING: map niet gevonden: ' + map); fouten++; }
   else {
     fs.writeFileSync(map + '/KantelPlugin.java',
-`package com.skinrem32.boink;
+`package com.polderplay.boink;
 
 import android.content.Context;
 import android.hardware.Sensor;
@@ -158,7 +156,7 @@ public class KantelPlugin extends Plugin implements SensorEventListener {
 }
 `);
     fs.writeFileSync(map + '/MainActivity.java',
-`package com.skinrem32.boink;
+`package com.polderplay.boink;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

@@ -14,17 +14,16 @@ De schermafdrukken zijn 1080 bij 1920, precies wat Google wil.
 
 ## Voordat je indient
 
-1. **Vul je e-mailadres in** in `../privacy.html`. Zoek op `[E-MAILADRES]`.
-2. **Vul de regio in** waar je Supabase-project draait. Zoek op `[REGIO]`.
-3. **Zet `TESTMODUS` op `false`** bovenin het `<script>`-gedeelte van `../index.html`.
-   Dan verdwijnt de knop om tussen gratis en betaald te wisselen.
-4. Bouw daarna opnieuw, zodat de AAB die je uploadt die wijziging bevat.
+Alles staat klaar. Kijk in `play-console-antwoorden.md` voor alle antwoorden
+op de vragen in de Play Console, stap voor stap.
+
+- Het e-mailadres in `../privacy.html` is ingevuld.
+- De Play Store-versie (`BOINK-playstore.aab`) zet `TESTMODUS` zelf uit en
+  haalt de reclame eruit. Daar hoef je niks voor te doen.
 
 ## Wat er nog niet in zit
 
-- Echte advertenties. Nu staat er alleen een scherm dat doet alsof.
-- Echte aankopen. De betaalde versie is nu een schakelaar, geen betaling.
-
-Zolang die er niet in zitten, vink je bij Play Console **"Bevat advertenties: nee"**
-en **"Aankopen in app: nee"** aan. Komen ze er later bij, dan moet je dat aanpassen
-én de privacyverklaring bijwerken.
+- Echte reclame en echte aankopen. De eerste versie is gratis.
+  Komen ze erbij, dan moet je in de Play Console een paar antwoorden aanpassen
+  (staan gemarkeerd met LATER in `play-console-antwoorden.md`), je
+  handelaarsstatus aanpassen en de privacyverklaring bijwerken.

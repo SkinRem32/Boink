@@ -24,7 +24,7 @@ jobs:
       - name: Node installeren
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Java installeren
         uses: actions/setup-java@v4
@@ -101,15 +101,69 @@ jobs:
             -Pandroid.injected.signing.key.alias="$SLEUTEL_ALIAS" \
             -Pandroid.injected.signing.key.password="$SLEUTEL_WW"
 
+      # ---------- Play Store-versie (AAB) ----------
+      # De APK hierboven is de testversie om zelf rond te sturen (met de
+      # testknop gratis/betaald en Googles testreclame).
+      # De AAB voor de Play Store is de nette versie:
+      #   - geen testknop (TESTMODUS uit)
+      #   - geen reclame en geen AdMob erin (eerste versie is gratis)
+      #   - ondertekend met de geheime uploadsleutel van Polder Play
+      # Zonder het geheim ANDROID_UPLOAD_PASS wordt er GEEN AAB gemaakt,
+      # zodat er nooit per ongeluk een AAB met de testsleutel bij Google komt.
+      - name: Play Store-versie klaarzetten
+        id: play
+        env:
+          UPLOAD_WW: ${{ secrets.ANDROID_UPLOAD_PASS }}
+        run: |
+          if [ -z "$UPLOAD_WW" ]; then
+            echo "Geen ANDROID_UPLOAD_PASS ingesteld: geen Play Store-versie gemaakt."
+            echo "maken=nee" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          F=app/www/index.html
+          grep -q "const TESTMODUS=!GRATIS_WEB;" $F || { echo "FOUT: TESTMODUS-regel niet gevonden"; exit 1; }
+          grep -q "  echteReclame:true," $F || { echo "FOUT: echteReclame-regel niet gevonden"; exit 1; }
+          sed -i 's/const TESTMODUS=!GRATIS_WEB;/const TESTMODUS=false;/' $F
+          sed -i 's/  echteReclame:true,/  echteReclame:false,/' $F
+          grep -n "const TESTMODUS=false;" $F
+          grep -n "  echteReclame:false," $F
+          echo "maken=ja" >> $GITHUB_OUTPUT
+
+      - name: AdMob eruit voor de Play Store-versie
+        if: steps.play.outputs.maken == 'ja'
+        working-directory: app
+        run: |
+          npm uninstall @capacitor-community/admob
+          sed -i '/com.google.android.gms.ads.APPLICATION_ID/d' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+
       - name: AAB bouwen (voor de Play Store)
+        if: steps.play.outputs.maken == 'ja'
         working-directory: app/android
-        continue-on-error: true
+        env:
+          UPLOAD_WW: ${{ secrets.ANDROID_UPLOAD_PASS }}
         run: |
           ./gradlew bundleRelease --no-daemon \
-            -Pandroid.injected.signing.store.file="$SLEUTEL_PAD" \
-            -Pandroid.injected.signing.store.password="$SLEUTEL_WW" \
-            -Pandroid.injected.signing.key.alias="$SLEUTEL_ALIAS" \
-            -Pandroid.injected.signing.key.password="$SLEUTEL_WW"
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/app/polderplay-upload.keystore" \
+            -Pandroid.injected.signing.store.password="$UPLOAD_WW" \
+            -Pandroid.injected.signing.key.alias="polderplay" \
+            -Pandroid.injected.signing.key.password="$UPLOAD_WW"
+
+      - name: Play Store-versie controleren
+        if: steps.play.outputs.maken == 'ja'
+        run: |
+          AAB=$(find app/android/app/build/outputs/bundle/release -name '*.aab' | head -1)
+          [ -n "$AAB" ] || { echo "FOUT: geen AAB gemaakt"; exit 1; }
+          echo "--- ondertekend met de uploadsleutel van Polder Play? ---"
+          "$JAVA_HOME/bin/keytool" -printcert -jarfile "$AAB" | grep -i 'Owner\|SHA256' | head -3
+          "$JAVA_HOME/bin/keytool" -printcert -jarfile "$AAB" | grep -q "CN=Polder Play" || { echo "FOUT: verkeerde sleutel"; exit 1; }
+          echo "--- pakketnaam, versie en Android-niveau ---"
+          unzip -p "$AAB" base/manifest/AndroidManifest.xml > /dev/null && echo "manifest aanwezig"
+          grep -E "applicationId|targetSdk|versionCode|versionName" app/android/app/build.gradle app/android/variables.gradle || true
+          echo "--- staat de testknop uit en zit er geen reclame in? ---"
+          unzip -p "$AAB" base/assets/public/index.html | grep -c "const TESTMODUS=false;"
+          unzip -p "$AAB" base/assets/public/index.html | grep -c "echteReclame:false,"
+          if unzip -l "$AAB" | grep -qi "gms/ads\|play-services-ads"; then echo "LET OP: er zit nog AdMob in"; else echo "Geen AdMob erin. Goed."; fi
 
       - name: Controleren en netjes benoemen
         run: |
