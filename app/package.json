@@ -12,7 +12,9 @@
     "@capacitor/ios": "^8.0.0",
     "@capacitor/local-notifications": "^8.0.0",
     "cordova-plugin-purchase": "^13.10.0",
-    "@capacitor/haptics": "^8.0.0"
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

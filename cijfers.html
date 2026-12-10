@@ -33,6 +33,13 @@ button.aan{background:#ffffff;color:#1b1340}
 .tegel small{display:block;color:var(--ink2);font-size:12px;font-weight:700}
 .tegel b{display:block;font-size:26px;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
 .tegel em{display:block;font-style:normal;color:var(--ink2);font-size:11.5px}
+.trechter{display:flex;flex-direction:column;gap:6px}
+.tst{display:grid;grid-template-columns:112px 1fr 104px;align-items:center;gap:8px;font-size:13px}
+.tst .tb{height:18px;border-radius:6px;background:#ffffff10;overflow:hidden}
+.tst .tb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3ddc97,#7fe3ff)}
+.tst .tb i.val{background:linear-gradient(90deg,#ff4d6d,#ff8a9a)}
+.tst em{font-style:normal;text-align:right;color:var(--ink2);font-size:12px}
+.tst b{font-weight:800}
 .terug{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tr{border-radius:12px;background:#0000002a;padding:10px;border:1px solid var(--rand)}
 .tr small{display:block;color:var(--ink2);font-weight:700;font-size:12px}
@@ -94,6 +101,12 @@ th{color:var(--ink2);font-weight:700;font-size:12px}
     <p class="uitleg">Van de spelers die begonnen, hoeveel procent kwam precies 1, 7 of 30 dagen later weer spelen. Dit is het belangrijkste getal van je game.</p>
     <div class="terug" id="terug"></div>
     <p class="klein">Goed = net zo goed als de beste games (1 dag: 35%, 7 dagen: 15%, 30 dagen: 5%). Gemiddeld = zoals de meeste games (22% / 4% / 0,7%).</p>
+  </div>
+
+  <div class="kaart">
+    <h2>Waar haken nieuwe spelers af?</h2>
+    <p class="uitleg">Van de nieuwe spelers in deze periode: hoeveel procent haalde elke stap, en na hoeveel tijd (de helft was sneller). Een grote val tussen twee stappen = daar haken mensen af.</p>
+    <div class="trechter" id="trechter"><p class="klein">Nog geen gegevens. Die komen vanaf versie 20.8.</p></div>
   </div>
 
   <div class="kaart">
@@ -180,6 +193,9 @@ async function haal(){
       return;
     }
     data=await r.json();
+    try{const t=await fetch(SUPA.url+'/rest/v1/rpc/boink_trechter',{method:'POST',
+      headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'},
+      body:JSON.stringify({p_code:code,p_dagen:dagen,p_negeer:negeer})});data.trechter=t.ok?await t.json():null}catch(e){data.trechter=null}
     zet('boinkCijferCode',code);
     $('melding').textContent='';$('inlog').classList.add('verborgen');$('alles').classList.remove('verborgen');
     toon();
@@ -194,6 +210,20 @@ function oordeel(n,p){
   return ['laag','! Laag'];
 }
 
+const STAPNAAM=[['open','App geopend'],['uitleg','Uitleg uitgekeken'],['uitleg_over','Uitleg overgeslagen'],['potje1','Eerste potje gestart'],['klaar1','Eerste potje klaar'],
+  ['m100','100 meter gehaald'],['potje3','3 potjes'],['potje10','10 potjes'],['wereld2','Wereld 2 gehaald'],['wereld4','Wereld 4 gehaald'],
+  ['naam','Naam gekozen'],['vriend','Vriend toegevoegd'],['koop','Iets gekocht'],['dag2','Dag later terug'],['dag7','Week later terug']];
+function tijdNaam(s){if(s==null)return '';if(s<90)return s+' sec';if(s<5400)return Math.round(s/60)+' min';if(s<172800)return Math.round(s/3600)+' uur';return Math.round(s/86400)+' dagen'}
+function trechter(t){
+  const el=$('trechter');
+  if(!t||!t.open||!t.open.n){el.innerHTML='<p class="klein">Nog geen gegevens. Die komen vanaf versie 20.8.</p>';return}
+  const basis=t.open.n;let vorig=100;
+  const HOOFD=['potje1','klaar1','potje3','potje10','dag2','dag7'];
+  el.innerHTML=STAPNAAM.map(([k,naam])=>{const x=t[k]||{n:0,sec:null},p=pct(x.n,basis);let val=false;if(HOOFD.includes(k)){val=vorig-p>=25;vorig=p}
+    return `<div class="tst"><b>${naam}</b><div class="tb"><i class="${val?'val':''}" style="width:${Math.max(1,p)}%"></i></div><em>${String(p).replace('.',',')}% · ${k==='open'?getal(basis):tijdNaam(x.sec)}</em></div>`}).join('')
+    +(basis<20?'<p class="klein">Nog maar '+getal(basis)+' nieuwe spelers. Pas vanaf zo\'n 20 zeggen de cijfers echt iets.</p>':'')
+    +'<p class="klein">Rood = vergeleken met de stap ervoor haakt hier minstens een kwart van alle spelers af.</p>';
+}
 function toon(){
   const d=data, reeks=d.reeks||[], vandaag=reeks[reeks.length-1]||{};
   $('sub').textContent='Bijgewerkt '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+' · laatste '+d.dagen+' dagen';
@@ -213,6 +243,7 @@ function toon(){
     return `<div class="tr"><small>${titel}</small><b>${String(p).replace('.',',')}%</b><span class="oordeel ${k}">${l}</span><span class="n">${getal(x.terug)} van ${getal(x.spelers)}</span></div>`;
   }).join('');
 
+  trechter(d.trechter);
   grafiek(reeks);
 
   // geld
