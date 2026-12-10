@@ -36,16 +36,18 @@ Elke dag krijgt iedereen op de wereld precies dezelfde toren. Je hebt drie
 pogingen, je beste telt, en je score deel je met één tik. Wie van je vrienden
 komt het hoogst vandaag?
 
-TWAALF WERELDEN, ELF EINDBAZEN
+VIJFTIEN WERELDEN EN EEN HELE RIJ EINDBAZEN
 Van de weide via snoepland en onweer tot de ruimte en het zwarte gat. En dan ga
 je dwars door dat zwarte gat heen, naar De Andere Kant, waar alles omgekeerd en
-spierwit is. Daarachter ligt Het Weefsel, waar de wereld uit elkaar valt en je
-de draden ziet waar alles van gemaakt is. Elke wereld speelt anders en aan het
-eind wacht een eindbaas.
+spierwit is. Daarachter liggen Het Weefsel, het gloeiende Lavaland en de
+glimmende Kristalgrot. Elke wereld speelt anders en aan het eind wacht een
+eindbaas.
 
-EN DAARNA HOUDT HET NIET OP
-Voorbij de laatste wereld begint Diepte 2: alle twaalf werelden opnieuw, maar
-zwaarder. Daarna Diepte 3. Hoe diep kom jij?
+WERELD 15+ HOUDT NOOIT OP
+De laatste wereld gaat oneindig door. Elke 1000 meter krijgt hij een nieuw,
+gek thema, zoals Snoepstorm, Gatenkaas en Ruimtebos, met een eigen eindbaas.
+Hoe verder je komt, hoe gekker je titel: van Grensganger tot Oneindige Legende.
+Er zijn zelfs poppetjes die je alleen daar kunt halen.
 
 LAND OP HET RANDJE
 Landen op het uiterste randje van een platform levert extra munten op en bouwt
@@ -67,7 +69,7 @@ VERDER ZIT ERIN
 - Een weekuitdaging met elke week een andere draai
 - Zeventien poppetjes om te verdienen, waaronder een zwart gat met een ring
   eromheen, een poppetje van gloeiend magma en eentje van regenboogglas
-- Upgrades die je sterker maken
+- Zes upgrades met elk vijf stappen die je sterker maken
 - Power-ups: jetpack, raket, propeller, blaster, paraplu, helm, veerschoenen en
   een geheime muntenkamer
 - Werkt ook zonder internet
@@ -78,14 +80,15 @@ Gratis te spelen. Geen account nodig.
 
 ### Wat is er nieuw (max 500 tekens)
 ```
-Twee nieuwe werelden: De Andere Kant en Het Weefsel. En voorbij de laatste
-wereld begint Diepte 2, alle werelden opnieuw maar zwaarder.
+Nu 15 werelden! Nieuw: Lavaland en Kristalgrot.
+Wereld 15+ gaat oneindig door, met elke 1000 m een nieuw gek thema en een
+eigen eindbaas.
 
 Ook nieuw:
-- Drie bijzondere poppetjes: Zwart Gat, Magma en Prisma
-- Hoog komen levert nu zelf munten op
-- Overal een terugknop bovenin, en naar rechts vegen gaat ook terug
-- De blaster mikt vanzelf op de eindbaas
+- Gekke titels en 3 poppetjes die je alleen in wereld 15+ haalt
+- Een badge in de ranking als je in 15+ bent geweest
+- Upgrades hebben nu 5 stappen, plus Veerkracht en Randje-meester
+- Kies zelf welke titel onder je naam staat
 ```
 
 ---
@@ -120,16 +123,18 @@ Every day, everyone in the world gets the exact same tower. You get three tries,
 your best one counts, and you share your score with a single tap. Which of your
 friends gets the highest today?
 
-TWELVE WORLDS, ELEVEN BOSSES
+FIFTEEN WORLDS AND A WHOLE LINE OF BOSSES
 From the meadow through candy land and thunderstorms to space and the black
 hole. Then you go straight through that black hole to The Other Side, where
-everything is inverted and blinding white. Behind it lies The Weave, where the
-world falls apart and you can see the threads it is all made of. Every world
-plays differently and a boss waits at the end.
+everything is inverted and blinding white. Behind it lie The Weave, the glowing
+Lava Land and the glittering Crystal Cave. Every world plays differently and a
+boss waits at the end.
 
-AND THEN IT KEEPS GOING
-Past the last world, Depth 2 begins: all twelve worlds again, but harder. Then
-Depth 3. How deep can you get?
+WORLD 15+ NEVER ENDS
+The last world goes on forever. Every 1000 meters it gets a new, crazy theme,
+like Candy Storm, Swiss Cheese and Space Forest, each with its own boss. The
+further you get, the crazier your title: from Border Crosser to Endless Legend.
+Some characters can only be earned there.
 
 LAND ON THE EDGE
 Landing on the very edge of a platform earns extra coins and builds a streak.
@@ -151,7 +156,7 @@ ALSO INSIDE
 - A weekly challenge with a different twist each week
 - Seventeen characters to earn, among them a black hole with a ring around it,
   one made of glowing magma and one of rainbow glass
-- Upgrades that make you stronger
+- Six upgrades with five steps each that make you stronger
 - Power-ups: jetpack, rocket, propeller, blaster, umbrella, helmet, spring shoes
   and a secret coin room
 - Works offline too
@@ -162,14 +167,15 @@ Free to play. No account needed.
 
 ### What's new (max 500 characters)
 ```
-Two new worlds: The Other Side and The Weave. And past the last world, Depth 2
-begins, all the worlds again but harder.
+Now 15 worlds! New: Lava Land and Crystal Cave.
+World 15+ goes on forever, with a new crazy theme and its own boss every
+1000 m.
 
 Also new:
-- Three special characters: Black Hole, Magma and Prism
-- Climbing high now earns coins by itself
-- A back button at the top of every screen, and swiping right goes back too
-- The blaster aims at the boss by itself
+- Crazy titles and 3 characters you can only get in world 15+
+- A badge in the ranking once you have been in 15+
+- Upgrades now have 5 steps, plus Bounce Power and Edge Master
+- Choose which title is shown under your name
 ```
 
 ---
