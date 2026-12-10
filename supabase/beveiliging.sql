@@ -69,3 +69,13 @@ revoke insert, update, delete on public.scores, public.profielen from anon, auth
 
 -- 4. De ranglijst leest met de rechten van de lezer (niet van de maker)
 alter view public.ranglijst set (security_invoker = true);
+
+-- 5. Wie heeft mijn code ingevuld? (zodat je elkaar allebei in je vriendenlijst ziet)
+create or replace function public.mijn_uitgenodigden(p_van text, p_sleutel text)
+returns text[] language plpgsql security definer set search_path = public as $$
+begin
+  if not public.sleutel_ok(p_van, p_sleutel) then return array[]::text[]; end if;
+  return coalesce((select array_agg(nieuw order by dag desc) from public.uitnodigingen where van = p_van), array[]::text[]);
+end $$;
+revoke execute on function public.mijn_uitgenodigden(text, text) from public;
+grant execute on function public.mijn_uitgenodigden(text, text) to anon, authenticated;
