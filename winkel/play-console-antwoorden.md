@@ -127,3 +127,19 @@ Teksten: zie `play-store-teksten.md`.
 
 Let op: testers moeten een Gmail-adres (Google-account) gebruiken dat op hun
 Android-telefoon in de Play Store staat. iPhone-testers tellen niet mee.
+
+## Na de lancering: AdMob koppelen aan de Play Store
+
+AdMob laat nu "Beperkte advertentieweergave" zien. Dat is normaal.
+AdMob keurt een app pas als hij openbaar in een winkel staat en gekoppeld is.
+Een gesloten test telt niet mee (AdMob kan geen privé-apps koppelen).
+
+Doe dit pas als BOINK! **voor iedereen** in de Play Store staat:
+
+1. AdMob → **Apps** → BOINK! → **Store toevoegen**.
+2. Kies **Google Play** en zoek op `com.polderplay.boink`. Kies BOINK!.
+3. De andere winkels (Amazon, Samsung, OPPO, VIVO, Xiaomi) leeg laten.
+4. Lukt zoeken nog niet? Dat kan tot een week na publiceren duren. Probeer het later opnieuw.
+5. Daarna keurt AdMob de app, meestal binnen 24 tot 48 uur. Dan verdwijnt de beperking.
+
+In de app hoeft niks te veranderen: de echte reclamecodes zitten al in de Play-versie.
