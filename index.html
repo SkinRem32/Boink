@@ -1433,10 +1433,10 @@ const FASEN=[
   {naam:'Onweer',       tot:3300,decor:'onweer',       lucht:['#2e3850','#6a7a96'],gat:[68,150], breed:63, beweeg:.25,verdwijn:.18,breek:.25,lift:0,  veer:.07,monster:.06,vleer:.06,spook:0,  bliksem:true, meteoor:false,zw:1,  snel:1.2, gevaar:1,  zuig:0, baas:{naam:'Donderbol',    kleur:['#9aa7c8','#3a4660']}},
   {naam:'Noorderlicht', tot:4200,decor:'noorderlicht', lucht:['#0b2a3a','#1f5a5a'],gat:[74,158], breed:59, beweeg:.24,verdwijn:.2, breek:.29,lift:.14,veer:.07,monster:.06,vleer:.04,spook:.07,bliksem:false,meteoor:false,zw:1,  snel:1.25,gevaar:1,  zuig:0, baas:{naam:'IJskoning',    kleur:['#e8fbff','#5ab0d8']}},
   {naam:'Ruimte',       tot:5200,decor:'ruimte',       lucht:['#04041a','#1c1250'],gat:[80,175], breed:55, beweeg:.27,verdwijn:.21,breek:.32,lift:.15,veer:.06,monster:.06,vleer:0,  spook:.06,bliksem:false,meteoor:true, zw:.8, snel:1.35,gevaar:1.1,zuig:0, baas:{naam:'Ruimte-Mopper',kleur:['#7fffb0','#1f7a5a']}},
-  {naam:'Melkweg',      tot:6300,decor:'melkweg',      lucht:['#1a0630','#4a1460'],gat:[88,180], breed:51, beweeg:.3, verdwijn:.24,breek:.36,lift:.16,veer:.05,monster:.07,vleer:.04,spook:.07,bliksem:false,meteoor:true, zw:.82,snel:1.45,gevaar:1.3,zuig:0, baas:{naam:'Sterrenvreter',kleur:['#ff9ae8','#6a2a9c']}},
-  {naam:'Zwart Gat',    tot:7800,decor:'zwartgat',     lucht:['#000000','#16002a'],gat:[110,185],breed:44, beweeg:.34,verdwijn:.32,breek:.5, lift:.2, veer:.03,monster:.1, vleer:.06,spook:.09,bliksem:true, meteoor:true, zw:.85,snel:1.75,gevaar:1.9,zuig:38,baas:{naam:'De Leegte',    kleur:['#9a6aff','#1a0030']}},
-  {naam:'De Andere Kant',tot:9100, decor:'anderekant',  lucht:['#fff4e2','#ffcdeb'],gat:[100,168],breed:46, beweeg:.30,verdwijn:.26,breek:.40,lift:.26,veer:.17,monster:.08,vleer:.05,spook:.12,bliksem:false,meteoor:false,zw:.70,snel:1.55,gevaar:1.6,zuig:0, baas:{naam:'Spiegelwachter',kleur:['#ffffff','#ff8ad0']}},
-  {naam:'Het Weefsel',  tot:10600,decor:'weefsel',     lucht:['#04101a','#0a3442'],gat:[108,170],breed:42, beweeg:.36,verdwijn:.34,breek:.52,lift:.22,veer:.05,monster:.11,vleer:.07,spook:.14,bliksem:true, meteoor:true, zw:.90,snel:1.85,gevaar:2.0,zuig:26,baas:{naam:'De Wever',      kleur:['#46f5d0','#0b3a4a']}}];
+  {naam:'Melkweg',      tot:6300,decor:'melkweg',      lucht:['#1a0630','#4a1460'],gat:[86,170], breed:52, beweeg:.3, verdwijn:.24,breek:.36,lift:.16,veer:.05,monster:.07,vleer:.04,spook:.07,bliksem:false,meteoor:true, zw:.82,snel:1.45,gevaar:1.15,zuig:0, baas:{naam:'Sterrenvreter',kleur:['#ff9ae8','#6a2a9c']}},
+  {naam:'Zwart Gat',    tot:7800,decor:'zwartgat',     lucht:['#000000','#16002a'],gat:[92,152], breed:48, beweeg:.26,verdwijn:.22,breek:.36,lift:.16,veer:.05,monster:.07,vleer:.05,spook:.06,bliksem:true, meteoor:true, zw:.85,snel:1.6, gevaar:1.9,zuig:26,baas:{naam:'De Leegte',    kleur:['#9a6aff','#1a0030']}},
+  {naam:'De Andere Kant',tot:9100, decor:'anderekant',  lucht:['#fff4e2','#ffcdeb'],gat:[100,168],breed:46, beweeg:.30,verdwijn:.26,breek:.40,lift:.26,veer:.17,monster:.08,vleer:.05,spook:.09,bliksem:false,meteoor:false,zw:.70,snel:1.55,gevaar:1.6,zuig:0, baas:{naam:'Spiegelwachter',kleur:['#ffffff','#ff8ad0']}},
+  {naam:'Het Weefsel',  tot:10600,decor:'weefsel',     lucht:['#04101a','#0a3442'],gat:[92,150], breed:46, beweeg:.26,verdwijn:.22,breek:.38,lift:.18,veer:.06,monster:.08,vleer:.06,spook:.08,bliksem:true, meteoor:true, zw:.90,snel:1.7, gevaar:2.0,zuig:18,baas:{naam:'De Wever',      kleur:['#46f5d0','#0b3a4a']}}];
 const LEVEL10_STUK=1500;
 // Eindbazen per level: hp = hoeveel klappen, snel = hoe snel hij beweegt,
 // schiet = om de hoeveel seconden hij bommen gooit (0 = nooit), bommen = hoeveel tegelijk.
@@ -1869,7 +1869,7 @@ function segAt(m){
 const reach=def=>{const z=def.zw*(modNow().g||1);return .86*(SPEL.sprong*(z<1?.92:1))**2/(2*SPEL.zwaartekracht*z)};
 function diff(seg){
   const d=seg.def,r=Math.min(4,seg.ronde-1),k=v=>Math.min(v*(1+.05*r),v+.08);
-  return{gat:[Math.min(d.gat[0]+r*3,reach(d)-20),Math.min(reach(d),d.gat[1]+r*3)],breed:Math.max(40,d.breed-r),beweeg:k(d.beweeg),verdwijn:k(d.verdwijn),breek:k(d.breek),lift:k(d.lift),
+  return{gat:[Math.min(d.gat[0]+r*3,reach(d)-20),Math.min(reach(d)-6,d.gat[1]+r*3)],breed:Math.max(40,d.breed-r),beweeg:k(d.beweeg),verdwijn:k(d.verdwijn),breek:k(d.breek),lift:k(d.lift),
     veer:d.veer,monster:k(d.monster),vleer:k(d.vleer),spook:k(d.spook)};
 }
 
@@ -2319,7 +2319,7 @@ function renderKist(open,prijs){
   $('kistSlotGroot').hidden=heeft;
   $('kistPrijs').innerHTML=prijs?('+'+getal(prijs.m)+'<small>'+(prijs.groot?'JACKPOT!':'MUNTEN')+'</small>'):'';
   $('kistKansen').innerHTML=KIST_PRIJZEN.map(pz=>`<span class="${pz.groot?'groot':''}"><i class="coin"></i> ${getal(pz.m)}</span>`).join('');
-  const k=$('kistOpen');k.hidden=false;
+  const k=$('kistOpen');k.hidden=false;k.dataset.stand=!heeft?'pro':prijs?'klaar':al?'al':'open';
   if(!heeft){$('kistUitleg').textContent='Met PRO staat hier elke dag een kist met munten klaar, soms zelfs een jackpot.';k.textContent='BEKIJK PRO';k.className='btn y'}
   else if(prijs){$('kistUitleg').textContent='Morgen staat er weer een nieuwe kist klaar.';k.textContent='LEUK!';k.className='btn m'}
   else if(al){const u=24-new Date().getHours();$('kistUitleg').textContent='Vandaag al geopend. Over '+u+(u===1?' uur':' uur')+' staat er een nieuwe klaar.';k.hidden=true}
@@ -2358,7 +2358,7 @@ document.querySelectorAll('.mpTegel').forEach(b=>b.onclick=()=>{const w=b.datase
 $('kistBtn').onclick=openKist;
 $('kistOpen').onclick=()=>{
   if(!pro()){openWinkel('pro');return}
-  if($('kistOpen').textContent==='LEUK!'){showMenu();return}
+  if($('kistOpen').dataset.stand==='klaar'){showMenu();return}
   if(kistVandaag())return;
   const pz=trekKist();save.kist=today();save.coins+=pz.m;track('prokist',1);store();
   const v=$('kistVak');v.classList.add('schud');buzz([20,30,20,30,20]);tune([392,440,494]);
@@ -3003,7 +3003,7 @@ function land(pl){
   }
   if(pl.spring!=null&&Math.abs(pxBij(pl.x+pl.spring+9)-(pl.x+pl.spring+9))<22){jump(SPEL.veer);pl.sp=1;track('veer',1);snd(300,.3,'triangle',.09,1200);buzz(20);txt.push(pop('BOINGGG!',p.x,p.y-40,true))}
   else{jump();snd(420,.09,'sine',.07,620)}
-  if(pl.type==='verdwijn'){pl.gone=true;for(let k=0;k<10;k++)parts.push({x:pl.x+rnd(0,pl.w),y:pl.y+6,vx:rnd(-60,60),vy:rnd(-40,80),t:.5,t0:.5,c:'#fffaf0',s:rnd(4,8),round:true})}
+  if(pl.type==='verdwijn'){pl.gone=true;pl.terug=1.6;for(let k=0;k<10;k++)parts.push({x:pl.x+rnd(0,pl.w),y:pl.y+6,vx:rnd(-60,60),vy:rnd(-40,80),t:.5,t0:.5,c:'#fffaf0',s:rnd(4,8),round:true})}
   for(let k=0;k<9;k++)parts.push({x:p.x+rnd(-14,14),y:pl.y+1,vx:rnd(-150,150),vy:rnd(-110,-15),t:.42,t0:.42,c:k%3?'#ffffffdd':'#ffe9b0',s:rnd(3,7),round:true});
   return true;
 }
@@ -3345,7 +3345,7 @@ function update(dt){
   if(banner){banner.t-=dt;if(banner.t<=0)banner=null}
   if(state==='dead'&&p.y-camY<H+60){p.vy+=SPEL.zwaartekracht*dt;p.y+=p.vy*dt}
   p.blink-=dt;if(p.blink<-.12)p.blink=rnd(1.5,4);p.sq=Math.max(0,p.sq-dt*4);
-  for(const pl of plats){if(pl.sp)pl.sp=Math.max(0,pl.sp-dt*4);if(pl.hit)pl.hit=Math.max(0,pl.hit-dt*5);if(pl.broken){pl.fvy+=900*dt;pl.y+=pl.fvy*dt}}
+  for(const pl of plats){if(pl.sp)pl.sp=Math.max(0,pl.sp-dt*4);if(pl.gone&&pl.terug>0){pl.terug-=dt;if(pl.terug<=0){pl.gone=false;pl.fade=1}}if(pl.fade)pl.fade=Math.max(0,pl.fade-dt*2.5);if(pl.hit)pl.hit=Math.max(0,pl.hit-dt*5);if(pl.broken){pl.fvy+=900*dt;pl.y+=pl.fvy*dt}}
   weather(dt,segAt(Math.max(0,mAt(camY+H/2))).def.decor);
   if(state==='menu'||state==='ready'){
     p.vy+=SPEL.zwaartekracht*dt;p.y+=p.vy*dt;
@@ -3412,7 +3412,7 @@ function update(dt){
     for(let f=0;f<3;f++){const fx=rnd(60,W-60),fy=camY+rnd(80,H*.45),col=pickOne(['#ff4d6d','#ffc531','#3ddc97','#7fd3ff','#c48aff']);
       for(let k=0;k<26;k++){const an=k/26*6.283,v=rnd(140,260);parts.push({x:fx,y:fy,vx:Math.cos(an)*v,vy:Math.sin(an)*v,t:1,t0:1,c:k%3?col:'#fffaf0',s:rnd(3,6),round:true})}}}
   const sg=segAt(height);
-  if(sg.nr>segNr){segNr=sg.nr;
+  if(sg.nr>segNr){segNr=sg.nr;boltT=Math.max(boltT,3);meteorT=Math.max(meteorT,2.5);
     if(sg.nr<=FASEN.length&&sg.nr>save.werelden){save.werelden=sg.nr;store();banner={t:3,k:'WERELD '+sg.nr+' ONTDEKT!',s:sg.def.naam};tune([523,659,784,1046,1318]);buzz([40,40,80])}
     else{banner={t:2.6,k:'WERELD '+lvl(sg)+(sg.ronde>1?' · DIEPTE '+sg.ronde:''),s:sg.def.naam};tune([523,659,784,1046])}}
   for(const v of vlaggen){if(height>=v.m&&!passedR.includes(v.n)){passedR.push(v.n);if(save.best<v.m&&!banner){banner={t:2,k:'JE VERSLOEG',s:v.n};tune([659,784,988]);buzz(40)}}}
@@ -3464,12 +3464,12 @@ function update(dt){
   if(state!=='play')return;
   // bliksem (Onweer)
   const here=segAt(Math.max(0,mAt(camY+H/2))).def;
-  if(here.bliksem&&!boss){boltT-=dt;if(boltT<=0){bolts.push({x:clamp(p.x+rnd(-50,50),30,W-30),t:0});boltT=rnd(2.2,4.2)/here.gevaar}}
+  if(here.bliksem&&!boss){boltT-=dt;if(boltT<=0&&!bolts.some(b=>b.t<1.3)&&p.jet<=0&&p.prop<=0){bolts.push({x:clamp(p.x+rnd(-70,70),30,W-30),t:0});boltT=rnd(2.6,4.6)/Math.min(here.gevaar,1.35)}}
   for(const b of bolts){b.t+=dt;if(b.t>=1.1&&!b.hit){b.hit=true;skyFlash=.25;shake=.25;thunder(false);buzz(60)}
-    if(b.t>=1.1&&b.t<1.35&&Math.abs(p.x-b.x)<24)hurt('bliksem')}
+    if(b.t>=1.1&&b.t<1.3&&Math.abs(p.x-b.x)<20)hurt('bliksem')}
   bolts=bolts.filter(b=>b.t<1.5);
   // meteoren (Ruimte)
-  if(here.meteoor&&!boss){meteorT-=dt;if(meteorT<=0){meteors.push({x:rnd(30,W-30),y:-40,t:0,vx:rnd(-60,60)});meteorT=rnd(1.6,3.2)/here.gevaar}}
+  if(here.meteoor&&!boss){meteorT-=dt;if(meteorT<=0){meteors.push({x:rnd(30,W-30),y:-40,t:0,vx:rnd(-60,60)});meteorT=rnd(1.8,3.4)/Math.min(here.gevaar,1.3)}}
   for(const me of meteors){me.t+=dt;if(me.t>.9){me.y+=520*dt;me.x+=me.vx*dt;if(Math.hypot(p.x-me.x,(p.y-camY)-me.y)<24)hurt('meteoor')}}
   meteors=meteors.filter(me=>me.y<H+40);
   if(state!=='play')return;
@@ -4386,7 +4386,7 @@ function draw(){
   background();if(state==='menu'&&!save.spaar)tekenSeizoen();flags();
   // in het menu bovenin niets tekenen: daar staan het logo en de knopjes
   const vrijBoven=state==='menu'?camY+H*.26:-1e9;
-  for(const pl of plats)if(pl.y>vrijBoven)drawPlat(pl);
+  for(const pl of plats)if(pl.y>vrijBoven){if(pl.fade){ctx.globalAlpha=1-pl.fade;drawPlat(pl);ctx.globalAlpha=1}else drawPlat(pl)}
   for(const it of items)if(!it.got&&it.pl.y>vrijBoven)drawItem(it);
   for(const c of coins)if(!c.got&&c.y>vrijBoven)drawCoin(c);
   if(state!=='menu')evTeken();
@@ -4721,7 +4721,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v20.3';
+const BOINK_VERSIE='v20.4';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
