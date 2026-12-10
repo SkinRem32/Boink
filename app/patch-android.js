@@ -41,8 +41,8 @@ bewerk('android/variables.gradle', [
 ]);
 
 // 1b. AdMob: de app-code moet in het manifest staan, anders start de app niet.
-//     Zonder eigen code (geheim ADMOB_APP_ID) gebruiken we Googles testcode.
-const ADMOB_APP_ID = process.env.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713';
+//     Zonder geheim ADMOB_APP_ID gebruiken we de App ID van Polder Play hieronder.
+const ADMOB_APP_ID = process.env.ADMOB_APP_ID || 'ca-app-pub-8184728635142755~1875184710';   // App ID van Polder Play (niet geheim)
 bewerk('android/app/src/main/AndroidManifest.xml', [
   ['admob app-code', /<application([^>]*)>/,
    '<application$1>\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="' + ADMOB_APP_ID + '"/>'],

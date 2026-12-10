@@ -3268,10 +3268,16 @@ function revive(){
                    munten_32000, boink_pro).
    - reclameCodes: nu Googles testcodes. Later vervangen door jouw AdMob-codes. */
 const WINKEL={
+  live:false,          // de Play Store-versie zet dit op true
   echteReclame:true,
   echtKopen:false,
   admobTest:true,
-  reclameCodes:{beloond:'ca-app-pub-3940256099942544/5224354917',tussen:'ca-app-pub-3940256099942544/1033173712'}};
+  reclameCodes:{beloond:'ca-app-pub-3940256099942544/5224354917',tussen:'ca-app-pub-3940256099942544/1033173712'},
+  /* de echte AdMob-blokken van Polder Play. Alleen de Play Store-versie gebruikt deze
+     (de bouwer zet ze om). De test-app houdt Googles testreclame, zodat jij nooit
+     per ongeluk op je eigen echte reclame tikt. */
+  echteCodes:{beloond:'ca-app-pub-8184728635142755/5622858031',tussen:'ca-app-pub-8184728635142755/9097526620'}};
+if(WINKEL.live){WINKEL.admobTest=false;WINKEL.echtKopen=true;WINKEL.reclameCodes=WINKEL.echteCodes}
 const isApp=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const admobPlugin=()=>isApp()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob;
 let admobKlaar=false;
@@ -4714,7 +4720,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v20.1';
+const BOINK_VERSIE='v20.2';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();

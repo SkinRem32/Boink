@@ -1,10 +1,8 @@
 # Play Console: alle antwoorden op een rij
 
-Dit is voor de **eerste versie van BOINK!**: gratis, zonder echte reclame en
-zonder echte aankopen. Account: Polder Play, persoonlijk, geen handelaar.
-
-Komen er later reclame of aankopen bij? Dan moeten een paar antwoorden
-hieronder mee veranderen. Die staan gemarkeerd met **(LATER)**.
+Dit is voor **BOINK!** zoals hij live gaat: gratis te downloaden, **met reclame**
+(AdMob) en **met aankopen in de app** (munten en PRO).
+Account: Polder Play, persoonlijk.
 
 ---
 
@@ -34,10 +32,11 @@ https://skinrem32.github.io/Boink/privacy.html
 (Inloggen is niet verplicht, je kunt meteen spelen.)
 
 ### Advertenties
-**Nee, mijn app bevat geen advertenties.** **(LATER)**
+**Ja, mijn app bevat advertenties.**
 
 ### Advertentie-ID
-**Nee**, de app gebruikt geen advertentie-ID. **(LATER)**
+**Ja**, de app gebruikt een advertentie-ID.
+Waarvoor: **Advertenties of marketing**.
 
 ### Leeftijdsclassificatie (vragenlijst)
 | Vraag | Antwoord |
@@ -52,7 +51,7 @@ https://skinrem32.github.io/Boink/privacy.html
 | Gokken (met echt geld of casinospel) | Nee |
 | Kunnen gebruikers met elkaar chatten of praten? | Nee |
 | Deelt de app de locatie? | Nee |
-| Kunnen gebruikers digitale spullen kopen? | **Nee** **(LATER: ja)** |
+| Kunnen gebruikers digitale spullen kopen? | **Ja** |
 
 ### Doelgroep en content
 | Vraag | Antwoord |
@@ -83,8 +82,13 @@ Overal **Nee**.
 | App-activiteit → **App-interacties** (scores, potjes, voortgang) | Verplicht | App-functionaliteit, Analyse |
 | Apparaat of andere ID's (de willekeurige spelerscode) | Verplicht | App-functionaliteit, Analyse |
 
-**(LATER)** Bij aankopen komt erbij: *Financiële gegevens → Aankoopgeschiedenis*.
-Bij reclame komt erbij: *Apparaat-ID's* gedeeld met Google AdMob voor advertenties.
+| Financiële gegevens → **Aankoopgeschiedenis** (welk pakket, voor de cijfers) | Optioneel | Analyse |
+
+**Gedeeld (alleen voor reclame):**
+| Gegevenstype | Met wie | Waarvoor |
+|---|---|---|
+| Apparaat of andere ID's → **Advertentie-ID** | Google AdMob | Advertenties of marketing |
+| App-activiteit → **App-interacties** | Google AdMob | Advertenties of marketing |
 
 ---
 

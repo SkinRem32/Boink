@@ -106,7 +106,7 @@ jobs:
       # testknop gratis/betaald en Googles testreclame).
       # De AAB voor de Play Store is de nette versie:
       #   - geen testknop (TESTMODUS uit)
-      #   - geen reclame en geen AdMob erin (eerste versie is gratis)
+      #   - echte reclame (AdMob-blokken van Polder Play) en echt kopen via Google Play
       #   - ondertekend met de geheime uploadsleutel van Polder Play
       # Zonder het geheim ANDROID_UPLOAD_PASS wordt er GEEN AAB gemaakt,
       # zodat er nooit per ongeluk een AAB met de testsleutel bij Google komt.
@@ -122,20 +122,17 @@ jobs:
           fi
           F=app/www/index.html
           grep -q "const TESTMODUS=!GRATIS_WEB;" $F || { echo "FOUT: TESTMODUS-regel niet gevonden"; exit 1; }
-          grep -q "  echteReclame:true," $F || { echo "FOUT: echteReclame-regel niet gevonden"; exit 1; }
+          grep -q "  live:false," $F || { echo "FOUT: live-regel niet gevonden"; exit 1; }
           sed -i 's/const TESTMODUS=!GRATIS_WEB;/const TESTMODUS=false;/' $F
-          sed -i 's/  echteReclame:true,/  echteReclame:false,/' $F
+          sed -i 's/  live:false,/  live:true,/' $F
           grep -n "const TESTMODUS=false;" $F
-          grep -n "  echteReclame:false," $F
+          grep -n "  live:true," $F
           echo "maken=ja" >> $GITHUB_OUTPUT
 
-      - name: AdMob eruit voor de Play Store-versie
+      - name: Play-versie in het project zetten
         if: steps.play.outputs.maken == 'ja'
         working-directory: app
-        run: |
-          npm uninstall @capacitor-community/admob
-          sed -i '/com.google.android.gms.ads.APPLICATION_ID/d' android/app/src/main/AndroidManifest.xml
-          npx cap sync android
+        run: npx cap copy android
 
       - name: AAB bouwen (voor de Play Store)
         if: steps.play.outputs.maken == 'ja'
@@ -162,8 +159,9 @@ jobs:
           grep -E "applicationId|targetSdk|versionCode|versionName" app/android/app/build.gradle app/android/variables.gradle || true
           echo "--- staat de testknop uit en zit er geen reclame in? ---"
           unzip -p "$AAB" base/assets/public/index.html | grep -c "const TESTMODUS=false;"
-          unzip -p "$AAB" base/assets/public/index.html | grep -c "echteReclame:false,"
-          if unzip -l "$AAB" | grep -qi "gms/ads\|play-services-ads"; then echo "LET OP: er zit nog AdMob in"; else echo "Geen AdMob erin. Goed."; fi
+          unzip -p "$AAB" base/assets/public/index.html | grep -c "  live:true," || { echo "FOUT: live staat niet aan"; exit 1; }
+          echo "--- AdMob App ID in de app ---"
+          unzip -p "$AAB" base/manifest/AndroidManifest.xml | strings | grep -o "ca-app-pub-[0-9~]*" | head -2
 
       - name: Controleren en netjes benoemen
         run: |

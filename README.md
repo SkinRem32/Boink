@@ -122,7 +122,7 @@ ongeluk een AAB met de testsleutel bij Google.
 
 De Play Store-versie is anders dan de testversie:
 - geen knop om tussen gratis en betaald te wisselen (`TESTMODUS` uit)
-- geen reclame en geen AdMob erin (de eerste versie is gratis)
+- echte reclame (AdMob-blokken van Polder Play) en echt kopen via Google Play
 
 Kwijt? Geen paniek: Google beheert de echte app-sleutel (Play App Signing).
 Een kwijtgeraakte uploadsleutel kun je in de Play Console laten vervangen.
