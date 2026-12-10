@@ -107,7 +107,7 @@ Teksten: zie `play-store-teksten.md`.
 |---|---|
 | Categorie | Game → **Arcade** |
 | E-mailadres | desk.general@outlook.com |
-| Website | leeg laten |
+| Website | `https://skinrem32.github.io` (nodig voor app-ads.txt van AdMob) |
 
 ---
 
