@@ -1942,7 +1942,7 @@ function torenKlaar(h){
 let torenBoard=null;
 async function stuurToren(h){
   if(!liveAan()||!save.naam||h<1)return;
-  try{await supaRPC('submit_tower',{p_device:deviceId(),p_naam:save.naam,p_score:Math.floor(h),p_dag:today()});torenBoard=null}catch(e){}
+  try{await supaRPC('submit_tower',{p_device:deviceId(),p_naam:save.naam,p_score:Math.floor(h),p_dag:today(),p_sleutel:mijnSleutel()});torenBoard=null}catch(e){}
 }
 async function laadToren(){
   if(!liveAan())return;
@@ -4714,7 +4714,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v19.4';
+const BOINK_VERSIE='v20.1';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -4787,8 +4787,8 @@ $('wisData').onclick=async()=>{
   if(wisStap===0){wisStap=1;$('wisData').textContent='Zeker weten? Tik nog een keer. Dit kan niet terug.';$('wisData').style.opacity='1';$('wisData').style.color='#ff8a9a';
     setTimeout(()=>{if(wisStap===1){wisStap=0;$('wisData').textContent='Mijn gegevens wissen';$('wisData').style.color=''}},6000);return}
   $('wisData').textContent='Bezig...';
-  try{if(liveAan())await supaRPC('delete_score',{p_device:deviceId()})}catch(e){}
-  try{if(liveAan())await supaRPC('delete_profiel',{p_device:deviceId()})}catch(e){}
+  try{if(liveAan())await supaRPC('delete_score',{p_device:deviceId(),p_sleutel:mijnSleutel()})}catch(e){}
+  try{if(liveAan())await supaRPC('delete_profiel',{p_device:deviceId(),p_sleutel:mijnSleutel()})}catch(e){}
   try{if(liveAan())await supaRPC('wis_cijfers',{p_speler:deviceId()})}catch(e){}
   try{if(liveAan()&&save.sleutel)await supaRPC('wis_uitnodigen',{p_speler:deviceId(),p_sleutel:save.sleutel})}catch(e){}
   try{if(ingelogd())await accRPC('verwijder_account')}catch(e){}
@@ -4932,7 +4932,7 @@ function renderInst(){renderAcc();
   $('verBtn').textContent=GRATIS_WEB?'BOINK! '+BOINK_VERSIE+' · Gratis webversie':TESTMODUS?'BOINK! '+BOINK_VERSIE+' · Testversie: '+(pro()?'Betaald':'Gratis')+' (tik om te wisselen)':'BOINK! '+BOINK_VERSIE;
   $('verBtn').style.pointerEvents=TESTMODUS?'':'none';
 }
-$('instBtn').onclick=()=>{audioOn();$('spoorLijst').hidden=true;$('spoorBtn').setAttribute('aria-expanded','false');renderInst();$('spidBox').hidden=!save.naam;if(save.naam)$('spidCode').textContent=codeToon(deviceId());show('instP')};
+$('instBtn').onclick=()=>{audioOn();$('spoorLijst').hidden=true;$('spoorBtn').setAttribute('aria-expanded','false');renderInst();$('spidBox').hidden=true;if(save.naam)$('spidCode').textContent=codeToon(deviceId());show('instP')};
 $('instBack').onclick=showMenu;
 $('trilBtn').onclick=()=>{save.trilUit=!save.trilUit;store();renderInst();if(!save.trilUit)buzz(40)};
 $('spaarBtn').onclick=()=>{save.spaar=!save.spaar;store();renderInst()};
@@ -5206,7 +5206,7 @@ let profielT=0;
 function deelProfiel(nu){
   if(!liveAan()||!save.naam)return;
   if(!nu&&Date.now()-profielT<45000)return;profielT=Date.now();
-  supaRPC('submit_profiel',{p_device:deviceId(),p_naam:save.naam,p_data:mijnProfiel()}).catch(()=>{});
+  supaRPC('submit_profiel',{p_device:deviceId(),p_naam:save.naam,p_data:mijnProfiel(),p_sleutel:mijnSleutel()}).catch(()=>{});
 }
 function mijnStats(){const st=save.st||{},t=toren();return{score:save.best||0,maand:monthBest(),toren:t.best||0,lvl:spelerLevel().L,w:Math.min(save.werelden||1,FASEN.length),baas:st.baas||0,pot:st.potjes||0,bek:(save.bek||[]).length,pop:save.owned.length}}
 function tekenMini(c,skinId){const k=c.getContext('2d');k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);k.scale(c.width/44,c.width/44);
@@ -5376,7 +5376,7 @@ function deviceId(){
     const oud=save.dev;
     save.spid=nieuweCode();store();
     /* oude regel onder de apparaatcode opruimen, anders sta je er twee keer in */
-    if(oud&&liveAan())supaRPC('delete_score',{p_device:oud}).catch(()=>{});
+    if(oud&&liveAan())supaRPC('delete_score',{p_device:oud,p_sleutel:mijnSleutel()}).catch(()=>{});
   }
   return save.spid;
 }
@@ -5453,7 +5453,7 @@ async function laadBoards(force){
 }
 async function stuurScore(h){
   if(!liveAan()||!save.naam||h<1)return;
-  try{await supaRPC('submit_score',{p_device:deviceId(),p_naam:save.naam,p_score:Math.floor(h)});boardT=0;laadBoards(true)}catch(e){}
+  try{await supaRPC('submit_score',{p_device:deviceId(),p_naam:save.naam,p_score:Math.floor(h),p_sleutel:mijnSleutel()});boardT=0;laadBoards(true)}catch(e){}
   deelProfiel(true);
 }
 function rkRegels(lijst,mijn){
@@ -5486,7 +5486,7 @@ function renderLive(){
   $('mMaand').textContent=monthBest()||0;
   $('mToren').textContent=toren().best||0;
   const pl2=wereldPlek();$('mPlek').textContent=pl2?'#'+pl2:'-';
-  $('spidBox').hidden=!save.naam;
+  $('spidBox').hidden=true;
   if(save.naam)$('spidCode').textContent=codeToon(deviceId());
 }
 async function openRank(){
