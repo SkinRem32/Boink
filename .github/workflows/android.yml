@@ -44,6 +44,8 @@ jobs:
         run: |
           mkdir -p app/www
           cp index.html manifest.webmanifest sw.js app/www/
+          grep -q "const IN_APK=false;" app/www/index.html || { echo "FOUT: IN_APK niet gevonden"; exit 1; }
+          sed -i 's/const IN_APK=false;/const IN_APK=true;/' app/www/index.html
           cp icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png app/www/
 
       - name: Capacitor installeren
