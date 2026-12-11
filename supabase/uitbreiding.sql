@@ -181,10 +181,30 @@ begin
   return 'ok';
 end $$;
 
--- de geest van een vriend ophalen
+-- PRO: de kleur van je geest (wat je vrienden zien)
+create table if not exists public.geest_kleuren (
+  speler text primary key,
+  kleur  text not null check (kleur ~ '^#[0-9a-f]{6}$')
+);
+alter table public.geest_kleuren enable row level security;
+revoke all on public.geest_kleuren from anon, authenticated;
+
+create or replace function public.geest_kleur(p_ik text, p_sleutel text, p_kleur text)
+returns text language plpgsql security definer set search_path = public as $$
+begin
+  if not public.sleutel_ok(p_ik, p_sleutel) then return 'sleutel'; end if;
+  if p_kleur is null or p_kleur = '' then delete from public.geest_kleuren where speler = p_ik; return 'ok'; end if;
+  if lower(p_kleur) !~ '^#[0-9a-f]{6}$' then return 'fout'; end if;
+  insert into public.geest_kleuren (speler, kleur) values (p_ik, lower(p_kleur))
+  on conflict (speler) do update set kleur = excluded.kleur;
+  return 'ok';
+end $$;
+
+-- de geest van een vriend ophalen (met zijn gekozen kleur)
 create or replace function public.haal_geest(p_code text)
 returns jsonb language sql stable security definer set search_path = public as $$
-  select jsonb_build_object('h', h, 'seed', seed, 'data', data) from public.geesten where speler = p_code
+  select jsonb_build_object('h', g.h, 'seed', g.seed, 'data', g.data, 'kleur', k.kleur)
+  from public.geesten g left join public.geest_kleuren k on k.speler = g.speler where g.speler = p_code
 $$;
 
 -- ---------- 3. MAANDPRIJZEN ----------
@@ -250,6 +270,7 @@ revoke all on function public.club_aanvragen(text, text) from public;
 revoke all on function public.club_antwoord(text, text, text, boolean) from public;
 revoke all on function public.bewaar_geest(text, text, int, bigint, text) from public;
 revoke all on function public.haal_geest(text) from public;
+revoke all on function public.geest_kleur(text, text, text) from public;
 revoke all on function public.maand_uitslag(text, text) from public;
 revoke all on function public.maand_prijs_halen(text, text) from public;
 revoke all on function public.maand_kronen() from public;
@@ -260,6 +281,7 @@ grant execute on function public.club_aanvragen(text, text) to anon, authenticat
 grant execute on function public.club_antwoord(text, text, text, boolean) to anon, authenticated;
 grant execute on function public.bewaar_geest(text, text, int, bigint, text) to anon, authenticated;
 grant execute on function public.haal_geest(text) to anon, authenticated;
+grant execute on function public.geest_kleur(text, text, text) to anon, authenticated;
 grant execute on function public.maand_uitslag(text, text) to anon, authenticated;
 grant execute on function public.maand_prijs_halen(text, text) to anon, authenticated;
 grant execute on function public.maand_kronen() to anon, authenticated;
@@ -286,6 +308,7 @@ begin
   delete from public.club_beloningen where speler = p_speler;
   delete from public.club_verzoeken  where speler = p_speler;
   delete from public.geesten         where speler = p_speler;
+  delete from public.geest_kleuren   where speler = p_speler;
   delete from public.maand_prijzen   where speler = p_speler;
   delete from public.club_leden      where speler = p_speler returning club into v_club;
   if v_club is not null then

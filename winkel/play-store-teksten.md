@@ -87,9 +87,10 @@ eigen eindbaas.
 Ook nieuw:
 - Gekke titels en 3 poppetjes voor wereld 15+
 - Upgrades hebben nu 5 stappen, plus Veerkracht en Randje-meester
-- Speel tegen de echte geest van je vriend, in dezelfde toren
+- Speel tegen de echte geest van je vriend
 - Tik op een club, kijk wie erin zit en vraag of je erbij mag
 - Maandprijzen: munten, kronen en het Kampioen-poppetje
+- 3 superdure poppetjes: Discobal, Zonnegod en Miljonair
 ```
 
 ---
@@ -178,6 +179,7 @@ Also new:
 - Race your friend's real ghost in the same tower
 - Tap a club, see who is in it and ask to join
 - Monthly prizes: coins, crowns and the Champion character
+- 3 super rare characters: Disco Ball, Sun God and Millionaire
 ```
 
 ---
