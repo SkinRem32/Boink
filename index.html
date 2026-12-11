@@ -39,6 +39,8 @@ html.iosToestel .ov .panel{zoom:.9}
 #shop>.panel{height:var(--panelMax,100%)}
 html.iosToestel #shop>.panel{height:calc(var(--panelMax,100vh) / .9)}   /* winkel even hoog bij elk tabblad, dan springt hij niet */
 html.iosToestel .ov.dim>.panel{max-height:calc(var(--panelMax,100vh) / .9)}
+/* hidden betekent altijd: niet tonen, ook als een stijl anders zegt */
+[hidden]{display:none!important}
 .ov[hidden]{display:none}
 .shade{background:linear-gradient(#1b134000 35%,#1b1340b0 72%,#1b1340ee)}
 .dim{background:#1b134099;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -5198,7 +5200,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v21.4';
+const BOINK_VERSIE='v21.5';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
