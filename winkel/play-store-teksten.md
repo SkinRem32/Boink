@@ -85,10 +85,11 @@ Wereld 15+ gaat oneindig door, met elke 1000 m een nieuw gek thema en een
 eigen eindbaas.
 
 Ook nieuw:
-- Gekke titels en 3 poppetjes die je alleen in wereld 15+ haalt
-- Een badge in de ranking als je in 15+ bent geweest
+- Gekke titels en 3 poppetjes voor wereld 15+
 - Upgrades hebben nu 5 stappen, plus Veerkracht en Randje-meester
-- Kies zelf welke titel onder je naam staat
+- Speel tegen de echte geest van je vriend, in dezelfde toren
+- Tik op een club, kijk wie erin zit en vraag of je erbij mag
+- Maandprijzen: munten, kronen en het Kampioen-poppetje
 ```
 
 ---
@@ -172,10 +173,11 @@ World 15+ goes on forever, with a new crazy theme and its own boss every
 1000 m.
 
 Also new:
-- Crazy titles and 3 characters you can only get in world 15+
-- A badge in the ranking once you have been in 15+
+- Crazy titles and 3 characters for world 15+
 - Upgrades now have 5 steps, plus Bounce Power and Edge Master
-- Choose which title is shown under your name
+- Race your friend's real ghost in the same tower
+- Tap a club, see who is in it and ask to join
+- Monthly prizes: coins, crowns and the Champion character
 ```
 
 ---

@@ -80,7 +80,7 @@ Overal **Nee**.
 | Persoonsgegevens → **Naam** (de zelfverzonnen spelersnaam) | Optioneel | App-functionaliteit |
 | Persoonsgegevens → **E-mailadres** (alleen bij inloggen met Google) | Optioneel | Accountbeheer |
 | Persoonsgegevens → **Gebruikers-ID's** (Google-id bij inloggen) | Optioneel | Accountbeheer |
-| App-activiteit → **App-interacties** (scores, potjes, voortgang) | Verplicht | App-functionaliteit, Analyse |
+| App-activiteit → **App-interacties** (scores, potjes, voortgang, je "geest" van je beste potje, clubverzoeken, maandprijzen) | Verplicht | App-functionaliteit, Analyse |
 | Apparaat of andere ID's (de willekeurige spelerscode) | Verplicht | App-functionaliteit, Analyse |
 
 | Financiële gegevens → **Aankoopgeschiedenis** (welk pakket, voor de cijfers) | Optioneel | Analyse |
