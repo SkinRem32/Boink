@@ -67,8 +67,12 @@ VERDER ZIT ERIN
   klap te krijgen, zonder één monster te pletten
 - Een wereldranglijst en een maandklassement
 - Een weekuitdaging met elke week een andere draai
-- Zeventien poppetjes om te verdienen, waaronder een zwart gat met een ring
-  eromheen, een poppetje van gloeiend magma en eentje van regenboogglas
+- Tientallen poppetjes om te verdienen, waaronder een zwart gat met een ring
+  eromheen, een poppetje van gloeiend magma, een gouden haan en drie superdure
+  pronkpoppetjes: Discobal, Zonnegod en Miljonair
+- Clubs: maak je eigen club of vraag of je bij een club mag, en klim samen
+- Speel tegen de echte geest van je vrienden, in precies dezelfde toren
+- Maandprijzen voor de beste klimmers, met kronen in de ranglijst
 - Zes upgrades met elk vijf stappen die je sterker maken
 - Power-ups: jetpack, raket, propeller, blaster, paraplu, helm, veerschoenen en
   een geheime muntenkamer
@@ -156,8 +160,12 @@ ALSO INSIDE
   hit, without stomping a single monster
 - A world leaderboard and a monthly ranking
 - A weekly challenge with a different twist each week
-- Seventeen characters to earn, among them a black hole with a ring around it,
-  one made of glowing magma and one of rainbow glass
+- Dozens of characters to earn, among them a black hole with a ring around it,
+  one made of glowing magma, a golden rooster and three super pricey show-offs:
+  Disco Ball, Sun God and Millionaire
+- Clubs: start your own or ask to join one, and climb together
+- Race the real ghost of your friends, in exactly the same tower
+- Monthly prizes for the best climbers, with crowns in the ranking
 - Six upgrades with five steps each that make you stronger
 - Power-ups: jetpack, rocket, propeller, blaster, umbrella, helmet, spring shoes
   and a secret coin room
