@@ -49,7 +49,8 @@ Waarvoor: **Advertenties of marketing**.
 | Grof taalgebruik | Nee |
 | Drugs, alcohol, tabak | Nee |
 | Gokken (met echt geld of casinospel) | Nee |
-| Kunnen gebruikers met elkaar chatten of praten? | Nee |
+| Kunnen gebruikers met elkaar chatten of praten? | Nee (geen chat) |
+| Kunnen gebruikers iets met elkaar delen of elkaar zien? | **Ja**: zelfverzonnen spelersnamen en clubnamen zijn voor anderen zichtbaar. Er is geen chat. Je kunt iemand blokkeren. |
 | Deelt de app de locatie? | Nee |
 | Kunnen gebruikers digitale spullen kopen? | **Ja** |
 
@@ -70,7 +71,7 @@ Overal **Nee**.
 | Verzamelt of deelt je app gegevens? | **Ja** |
 | Zijn alle gegevens versleuteld onderweg? | **Ja** |
 | Kunnen gebruikers vragen om hun gegevens te wissen? | **Ja** |
-| Link om account en gegevens te verwijderen | `https://skinrem32.github.io/Boink/privacy.html` |
+| Link om account en gegevens te verwijderen | `https://skinrem32.github.io/Boink/privacy.html#verwijderen` |
 
 **Welke gegevens** (bij alles: *Verzameld = ja*, *Gedeeld = nee*, *Tijdelijk = nee*)
 
@@ -83,12 +84,24 @@ Overal **Nee**.
 | Apparaat of andere ID's (de willekeurige spelerscode) | Verplicht | App-functionaliteit, Analyse |
 
 | Financiële gegevens → **Aankoopgeschiedenis** (welk pakket, voor de cijfers) | Optioneel | Analyse |
+| App-activiteit → **Andere door gebruikers gemaakte content** (de clubnaam) | Optioneel | App-functionaliteit |
 
 **Gedeeld (alleen voor reclame):**
 | Gegevenstype | Met wie | Waarvoor |
 |---|---|---|
 | Apparaat of andere ID's → **Advertentie-ID** | Google AdMob | Advertenties of marketing |
 | App-activiteit → **App-interacties** | Google AdMob | Advertenties of marketing |
+| Locatie → **Geschatte locatie** (AdMob kijkt naar het IP-adres) | Google AdMob | Advertenties of marketing |
+| App-info en prestaties → **Diagnostiek** (AdMob) | Google AdMob | Advertenties of marketing, Analyse |
+
+---
+
+## 2b. AdMob: toestemmingsvenster aanzetten (verplicht in Europa)
+
+In AdMob: **Privacy en berichten** → **Europese regelgeving** (GDPR) → **Bericht maken**.
+Kies de app BOINK!, de talen (Nederlands en Engels zijn genoeg), en tik op **Publiceren**.
+Zonder dit bericht krijgen spelers in Europa geen toestemmingsvraag, en laat Google daar
+bijna geen reclames zien. Het spel vraagt het zelf al op het juiste moment.
 
 ---
 
@@ -100,7 +113,7 @@ Teksten: zie `play-store-teksten.md`.
 |---|---|
 | App-icoon (512 x 512) | `../icon-512.png` |
 | Uitgelichte afbeelding (1024 x 500) | `uitgelichte-afbeelding-1024x500.png` |
-| Telefoonschermafdrukken | `schermafdruk-1` t/m `schermafdruk-8` |
+| Telefoonschermafdrukken | map `schermen-nl` (Nederlands) en `schermen-en` (Engels), 8 stuks elk |
 
 **Winkelinstellingen**
 | Vraag | Antwoord |
