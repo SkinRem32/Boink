@@ -3676,6 +3676,7 @@ function feest(){
   requestAnimationFrame(f);
 }
 function die(cause){
+  if(state==='dead')return; // nooit twee keer doodgaan in hetzelfde potje (anders tel je alles dubbel)
   state='dead';deadT=0;shake=.6;flash=cause==='val'?0:.3;buzz([100,50,150]);snd(cause==='val'?400:160,.6,'sawtooth',.09,60);
   $('pauseBtn').hidden=true;p.jet=0;p.prop=0;
   if(cause!=='val')for(let k=0;k<26;k++)parts.push({x:p.x,y:p.y,vx:rnd(-280,280),vy:rnd(-360,80),t:1,t0:1,c:pickOne([skin().kleur,'#fffaf0','#ffc531']),s:rnd(4,9),round:Math.random()<.5});
@@ -5472,7 +5473,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v21.7';
+const BOINK_VERSIE='v21.8';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();

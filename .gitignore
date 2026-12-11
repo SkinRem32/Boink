@@ -4,3 +4,4 @@ app/android/
 app/ios/
 .DS_Store
 *.log
+__pycache__/
