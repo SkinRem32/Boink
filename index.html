@@ -5258,15 +5258,22 @@ function draw(){
     const cg=ctx.createRadialGradient(22,25,1,25,28,8);cg.addColorStop(0,'#fff1a8');cg.addColorStop(1,'#e0a000');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(25,28,7.5,0,7);ctx.fill();
     outlined(mTxt,37,34,15,'#ffc531',2.6);
     if(muntPuls>0){ctx.save();ctx.globalAlpha=Math.min(1,muntPuls*4);ctx.strokeStyle='#ffe27a';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(10,14,pilR-8,28,14);ctx.stroke();ctx.restore()}
-    // rij 2, onder de munten: PRO, x2 en het schild netjes naast elkaar (nooit meer over de meters)
-    let rx=14;const ry=46,rij2=pro()||isWeekend()||p.shield>0;
-    if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.textAlign='left';ctx.fillText('PRO',rx,ry+11);rx+=ctx.measureText('PRO').width+7}
-    if(isWeekend()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(rx,ry,24,15,7.5);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',rx+12,ry+11.5);ctx.textAlign='left';rx+=29}
-    if(p.shield>0){const k=.72,sx=rx+8*k;ctx.save();ctx.translate(sx,ry-1);ctx.scale(k,k);ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2.4;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(10,4);ctx.lineTo(9,15);ctx.lineTo(0,21);ctx.lineTo(-9,15);ctx.lineTo(-10,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();rx+=20}
-    const ry3=rij2?68:52;
-    if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.textAlign='left';ctx.fillText('RANDJE x'+randReeks,14,ry3)}
-    if(nets>0){ctx.strokeStyle='#ffc531';ctx.lineWidth=1.8;const nx=14,ny2=ry3+(randReeks>=2?6:-6);ctx.beginPath();for(let k=0;k<4;k++){ctx.moveTo(nx+k*6,ny2);ctx.lineTo(nx+k*6+3,ny2+6);ctx.lineTo(nx+k*6+6,ny2)}ctx.stroke();ctx.font='900 9px Nunito,sans-serif';ctx.fillStyle='#ffc531';ctx.textAlign='left';ctx.fillText('NET',nx+28,ny2+7)}
+    // rij 2 en 3 onder de munten: kleine labeltjes, elk met een eigen donker vakje,
+    // zodat ze altijd leesbaar zijn en nooit over elkaar of over de meters vallen
+    const lab=(x,y,txt,kl,icoon)=>{ctx.font='11px "Lilita One",sans-serif';const tw=txt?ctx.measureText(txt).width:0,bw=Math.ceil((icoon?14:0)+(txt&&icoon?3:0)+tw+12);
+      ctx.fillStyle='#1b1340a8';ctx.beginPath();ctx.roundRect(x,y,bw,17,8.5);ctx.fill();
+      let tx=x+6;if(icoon){icoon(tx+6,y+8.5);tx+=17}
+      if(txt){ctx.fillStyle=kl;ctx.textAlign='left';ctx.fillText(txt,tx,y+12.6)}return bw};
+    const schildIc=(cx,cy)=>{ctx.save();ctx.translate(cx,cy-6);ctx.scale(.58,.58);ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2.6;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(10,4);ctx.lineTo(9,15);ctx.lineTo(0,21);ctx.lineTo(-9,15);ctx.lineTo(-10,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()};
+    const netIc=(cx,cy)=>{ctx.strokeStyle='#ffc531';ctx.lineWidth=1.6;ctx.beginPath();for(let k=0;k<2;k++){const x0=cx-6+k*6;ctx.moveTo(x0,cy-2);ctx.lineTo(x0+3,cy+3);ctx.lineTo(x0+6,cy-2)}ctx.stroke()};
+    let rx=12,ry=46;const rij2=pro()||isWeekend()||p.shield>0;
+    if(pro())rx+=lab(rx,ry,'PRO','#3ddc97')+4;
+    if(isWeekend())rx+=lab(rx,ry,'x2','#ff8aa0')+4;
+    if(p.shield>0)rx+=lab(rx,ry,'',null,schildIc)+4;
+    rx=12;ry=rij2?67:46;
+    if(randReeks>=2)rx+=lab(rx,ry,'RANDJE x'+randReeks,'#7fe3ff')+4;
+    if(nets>0){if(rx>12&&rx+56>W/2-72){rx=12;ry+=21}rx+=lab(rx,ry,'NET','#ffc531',netIc)+4}
     evHud();
     // power-up balkje
     const pw=bonusT>0?{t:bonusT/KAMER_TIJD,n:'MUNTENKAMER'}:p.jet>0?{t:p.jet/(p.jetMax||2.6),n:p.boost>1?'RAKET':'JETPACK'}:p.par>0?{t:p.par/PARAPLU_TIJD,n:'PARAPLU'}:p.schoen>0?{t:p.schoen/SCHOENEN_TIJD,n:'VEERSCHOENEN'}:p.helm>0?{t:p.helm/HELM_TIJD,n:'HELM'}:p.prop>0?{t:p.prop/(p.propMax||1.9),n:'PROPELLER'}:p.gun>0?{t:p.gun/GUN_TIJD(),n:'BLASTER'}:fever>0?{t:fever/KOORTS_TIJD(),n:'GOUDKOORTS x2'}:null;
@@ -5626,7 +5633,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.3';
+const BOINK_VERSIE='v22.4';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
