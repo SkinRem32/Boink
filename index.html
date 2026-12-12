@@ -3398,6 +3398,7 @@ const SEIZOEN_MENU=[
 const seizoenMenu=()=>SEIZOEN_MENU[(datumDelen().maand-1)%SEIZOEN_MENU.length];
 // vaste toevalsgetallen per deeltje, zodat ze niet springen tussen beelden
 const vast=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const hudMunten=n=>n>=1e6?(Math.floor(n/1e5)/10).toLocaleString('nl-NL')+'M':n>=1e5?Math.floor(n/1e3)+'k':String(n);
 const hex2=v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0');
 function tekenSeizoen(){
   const m=seizoenMenu(), t=time;
@@ -5250,18 +5251,23 @@ function draw(){
     ctx.fillStyle=sg.def.baas?'#ff4d6d':'#3ddc97';ctx.beginPath();ctx.roundRect(bx,58,Math.max(5,bw*pr),5,2.5);ctx.fill();
     ctx.font='900 9.5px Nunito,sans-serif';ctx.globalAlpha=.85;
     omrand('WERELD '+wTxt(sg)+' · '+(sg.plus?'STAP '+sg.plus+' · ':'')+segNaam(sg).toUpperCase(),W/2,75,'#fffaf0',2.6);ctx.globalAlpha=1;
-    // munten
-    ctx.font='15px "Lilita One",sans-serif';const pilR=Math.max(86,Math.ceil(37+ctx.measureText(String(save.coins)).width+10));
+    // munten (bij heel veel munten kort: 125k, 10,7M, zodat er niks over de meters schuift)
+    const mTxt=hudMunten(save.coins);
+    ctx.font='15px "Lilita One",sans-serif';const pilR=Math.max(86,Math.ceil(37+ctx.measureText(mTxt).width+10));
     ctx.textAlign='left';ctx.fillStyle='#1b134075';ctx.beginPath();ctx.roundRect(12,15,pilR-12,26,13);ctx.fill();
     const cg=ctx.createRadialGradient(22,25,1,25,28,8);cg.addColorStop(0,'#fff1a8');cg.addColorStop(1,'#e0a000');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(25,28,7.5,0,7);ctx.fill();
-    outlined(save.coins,37,34,15,'#ffc531',2.6);
+    outlined(mTxt,37,34,15,'#ffc531',2.6);
     if(muntPuls>0){ctx.save();ctx.globalAlpha=Math.min(1,muntPuls*4);ctx.strokeStyle='#ffe27a';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(10,14,pilR-8,28,14);ctx.stroke();ctx.restore()}
-    if(isWeekend()){ctx.font='12px "Lilita One",sans-serif';const xx=pilR+5;ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(xx,20,26,16,8);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',xx+13,32);ctx.textAlign='left'}
-    if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.fillText('PRO',14,54)}
-    if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.fillText('RANDJE x'+randReeks,14,pro()?68:56)}
-    if(nets>0){ctx.strokeStyle='#ffc531';ctx.lineWidth=1.8;const nx=14,ny2=pro()?72:60;ctx.beginPath();for(let k=0;k<4;k++){ctx.moveTo(nx+k*6,ny2);ctx.lineTo(nx+k*6+3,ny2+6);ctx.lineTo(nx+k*6+6,ny2)}ctx.stroke();ctx.font='900 9px Nunito,sans-serif';ctx.fillStyle='#ffc531';ctx.textAlign='left';ctx.fillText('NET',nx+28,ny2+7)}
+    // rij 2, onder de munten: PRO, x2 en het schild netjes naast elkaar (nooit meer over de meters)
+    let rx=14;const ry=46,rij2=pro()||isWeekend()||p.shield>0;
+    if(pro()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#3ddc97';ctx.textAlign='left';ctx.fillText('PRO',rx,ry+11);rx+=ctx.measureText('PRO').width+7}
+    if(isWeekend()){ctx.font='11px "Lilita One",sans-serif';ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.roundRect(rx,ry,24,15,7.5);ctx.fill();ctx.fillStyle='#fffaf0';ctx.textAlign='center';ctx.fillText('x2',rx+12,ry+11.5);ctx.textAlign='left';rx+=29}
+    if(p.shield>0){const k=.72,sx=rx+8*k;ctx.save();ctx.translate(sx,ry-1);ctx.scale(k,k);ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(10,4);ctx.lineTo(9,15);ctx.lineTo(0,21);ctx.lineTo(-9,15);ctx.lineTo(-10,4);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();rx+=20}
+    const ry3=rij2?68:52;
+    if(randReeks>=2){ctx.font='13px "Lilita One",sans-serif';ctx.fillStyle='#7fe3ff';ctx.textAlign='left';ctx.fillText('RANDJE x'+randReeks,14,ry3)}
+    if(nets>0){ctx.strokeStyle='#ffc531';ctx.lineWidth=1.8;const nx=14,ny2=ry3+(randReeks>=2?6:-6);ctx.beginPath();for(let k=0;k<4;k++){ctx.moveTo(nx+k*6,ny2);ctx.lineTo(nx+k*6+3,ny2+6);ctx.lineTo(nx+k*6+6,ny2)}ctx.stroke();ctx.font='900 9px Nunito,sans-serif';ctx.fillStyle='#ffc531';ctx.textAlign='left';ctx.fillText('NET',nx+28,ny2+7)}
     evHud();
-    if(p.shield>0){ctx.save();ctx.translate(pilR+5+(isWeekend()?31:0)-88,0);ctx.fillStyle='#7fe3ff';ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(98,17);ctx.lineTo(108,21);ctx.lineTo(107,32);ctx.lineTo(98,38);ctx.lineTo(89,32);ctx.lineTo(88,21);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
     // power-up balkje
     const pw=bonusT>0?{t:bonusT/KAMER_TIJD,n:'MUNTENKAMER'}:p.jet>0?{t:p.jet/(p.jetMax||2.6),n:p.boost>1?'RAKET':'JETPACK'}:p.par>0?{t:p.par/PARAPLU_TIJD,n:'PARAPLU'}:p.schoen>0?{t:p.schoen/SCHOENEN_TIJD,n:'VEERSCHOENEN'}:p.helm>0?{t:p.helm/HELM_TIJD,n:'HELM'}:p.prop>0?{t:p.prop/(p.propMax||1.9),n:'PROPELLER'}:p.gun>0?{t:p.gun/GUN_TIJD(),n:'BLASTER'}:fever>0?{t:fever/KOORTS_TIJD(),n:'GOUDKOORTS x2'}:null;
     if(pw){ctx.textAlign='center';ctx.fillStyle='#1b134050';ctx.beginPath();ctx.roundRect(W/2-45,84,90,5,2.5);ctx.fill();
@@ -5620,7 +5626,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.2';
+const BOINK_VERSIE='v22.3';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
