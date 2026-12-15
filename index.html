@@ -3478,7 +3478,7 @@ const TESTMODUS=!GRATIS_WEB;
 /* gevoel: meldingen bovenin, munten die naar je teller vliegen, slow motion,
    en het juichmoment van je poppetje */
 let oefen=null,rond=false;
-let meldingen=[],vliegers=[],muntPuls=0,traag=0,juichT=0,coachRij=[],eersteNet=false;
+let meldingen=[],vliegers=[],muntPuls=0,traag=0,traagF=.38,juichT=0,coachRij=[],eersteNet=false;
 let state='menu',p,plats,coins,mons,items,parts,txt,camY,topY,height,coinsRun=0,shake=0,flash=0,time=0,banner=null,deadT=0,revived=false,passedR,segNr,keyDir=0;
 let safeT=0,safeB=0;
 let randReeks=0,randRun=0;  // randje-landen
@@ -3626,7 +3626,7 @@ function checkCoach(){
   const U=save.uitleg||{};if(coachRij.length>1)return;
   const opScherm=y=>y>camY+50&&y<camY+H*.75;
   if(!U.munt){const c=coins.find(c=>!c.got&&opScherm(c.y)&&c.y<p.y-60&&c.y>p.y-300);if(c)coach('munt','Pak de munten! Daarmee koop je poppetjes.',c)}
-  if(!U.monster){const m=mons.find(m=>!m.dead&&opScherm(m.y)&&m.y<p.y);if(m){coach('monster','Monster! Spring er bovenop. Van opzij ben je af.',m);traag=1.1}}
+  if(!U.monster){const m=mons.find(m=>!m.dead&&opScherm(m.y)&&m.y<p.y);if(m){coach('monster','Monster! Spring er bovenop. Van opzij ben je af.',m);traag=1.1;traagF=.38}}
   if(!U.powerup){const it=items.find(i=>!i.got&&opScherm(i.pl.y));if(it)coach('powerup','Power-up! Pak hem voor een superkracht.',{get x(){return it.pl.x+it.pl.w/2},get y(){return it.pl.y-20}})}
   if(!U.zijkant&&height>35&&!oefenBezig())coach('zijkant','Tip: ga je links het scherm uit? Dan kom je rechts weer binnen.',null);
   if(!U.randje&&height>60)coach('randje','Tip: land op het randje voor extra munten.',null);
@@ -4080,7 +4080,7 @@ function update(dt){
        Even slow motion en een klein feestje. */
     else if(!mo.rak&&state==='play'&&p.inv<=0&&p.jet<=0&&p.prop<=0&&Math.abs(dx)<56&&Math.abs(dy)<52)mo.bijna=true;
     if(mo.bijna&&!mo.rak&&(Math.abs(dx)>=72||Math.abs(dy)>=70)){mo.rak=true;
-      if(state==='play'&&p.inv<=0){traag=.32;txt.push(pop('RAKELINGS!',p.x,p.y-48,true,'#ff9ecb'));snd(620,.2,'sine',.05,300);buzz(15);track('rakelings',1)}}
+      if(state==='play'&&p.inv<=0){/* korter en minder traag, zodat het niet als haperen voelt */traag=.2;traagF=.6;txt.push(pop('RAKELINGS!',p.x,p.y-48,true,'#ff9ecb'));snd(620,.2,'sine',.05,300);buzz(15);track('rakelings',1)}}
   }
   if(state!=='play')return;
   checkCoach();
@@ -5639,7 +5639,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.6';
+const BOINK_VERSIE='v22.7';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -6636,7 +6636,7 @@ function resize(){
 }
 const ro=new ResizeObserver(resize);ro.observe(cv);
 let last=performance.now(),acc=0;const STEP=1/120;
-function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;musicTick();tikGevoel(dt);if(!$('menu').hidden)drawMenuChar();if(hitStop>0){hitStop-=dt;draw();requestAnimationFrame(loop);return}if(state==='dead')deadT+=dt;if(state!=='paused'&&state!=='ad'){acc=Math.min(acc+dt*(traag>0?.38:1),.1);while(acc>=STEP){update(STEP);acc-=STEP}}draw();requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;musicTick();tikGevoel(dt);if(!$('menu').hidden)drawMenuChar();if(hitStop>0){hitStop-=dt;draw();requestAnimationFrame(loop);return}if(state==='dead')deadT+=dt;if(state!=='paused'&&state!=='ad'){acc=Math.min(acc+dt*(traag>0?traagF:1),.1);while(acc>=STEP){update(STEP);acc-=STEP}}draw();requestAnimationFrame(loop)}
 setLang(save.taal||(()=>{const n=(navigator.language||'nl').toLowerCase().slice(0,2);return TALEN.some(t=>t[0]===n)?n:'en'})());
 if(isApp()){document.addEventListener('deviceready',kassaStart,{once:true});setTimeout(()=>{admobStart();if(!kassa)kassaStart()},1500)}
 new MutationObserver(ms=>{if(i18nBusy||lang==='nl')return;for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(a.nodeValue.trim())trNode(a)}else if(a.nodeType===1)trAll(a)}}).observe(document.querySelector('.app'),{childList:true,subtree:true});
