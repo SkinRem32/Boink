@@ -5,3 +5,5 @@ app/ios/
 .DS_Store
 *.log
 __pycache__/
+app/*.keystore
+!app/boink-test.keystore

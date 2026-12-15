@@ -113,7 +113,7 @@ Er zijn twee sleutels:
 | Sleutel | Waarvoor |
 |---|---|
 | `app/boink-test.keystore` | De **testversie** (BOINK.apk) om zelf rond te sturen. Open, geen geheim. |
-| `app/polderplay-upload.keystore` | De **Play Store-versie** (BOINK-playstore.aab). Beveiligd met een geheim wachtwoord. |
+| (geheim `ANDROID_UPLOAD_KEYSTORE_B64`) | De uploadsleutel voor de **Play Store-versie** (BOINK-playstore.aab). Staat NIET in de repo, alleen als GitHub-geheim. Reservekopie: Documenten\Polder Play sleutel op de pc. |
 
 Het wachtwoord van de uploadsleutel staat als geheim in GitHub:
 **Settings** → **Secrets and variables** → **Actions** → `ANDROID_UPLOAD_PASS`.

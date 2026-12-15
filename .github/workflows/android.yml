@@ -110,15 +110,19 @@ jobs:
       #   - geen testknop (TESTMODUS uit)
       #   - echte reclame (AdMob-blokken van Polder Play) en echt kopen via Google Play
       #   - ondertekend met de geheime uploadsleutel van Polder Play
-      # Zonder het geheim ANDROID_UPLOAD_PASS wordt er GEEN AAB gemaakt,
+      # De uploadsleutel staat NIET in de repo, maar als geheim:
+      #   ANDROID_UPLOAD_KEYSTORE_B64 = de sleutel als base64-tekst
+      #   ANDROID_UPLOAD_PASS         = het wachtwoord (alias: upload)
+      # Zonder die twee geheimen wordt er GEEN AAB gemaakt,
       # zodat er nooit per ongeluk een AAB met de testsleutel bij Google komt.
       - name: Play Store-versie klaarzetten
         id: play
         env:
           UPLOAD_WW: ${{ secrets.ANDROID_UPLOAD_PASS }}
+          UPLOAD_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
         run: |
-          if [ -z "$UPLOAD_WW" ]; then
-            echo "Geen ANDROID_UPLOAD_PASS ingesteld: geen Play Store-versie gemaakt."
+          if [ -z "$UPLOAD_WW" ] || [ -z "$UPLOAD_B64" ]; then
+            echo "Geen ANDROID_UPLOAD_PASS of ANDROID_UPLOAD_KEYSTORE_B64 ingesteld: geen Play Store-versie gemaakt."
             echo "maken=nee" >> $GITHUB_OUTPUT
             exit 0
           fi
@@ -141,12 +145,15 @@ jobs:
         working-directory: app/android
         env:
           UPLOAD_WW: ${{ secrets.ANDROID_UPLOAD_PASS }}
+          UPLOAD_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
         run: |
+          printf '%s' "$UPLOAD_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/upload.keystore"
           ./gradlew bundleRelease --no-daemon \
-            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/app/polderplay-upload.keystore" \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore" \
             -Pandroid.injected.signing.store.password="$UPLOAD_WW" \
-            -Pandroid.injected.signing.key.alias="polderplay" \
+            -Pandroid.injected.signing.key.alias="upload" \
             -Pandroid.injected.signing.key.password="$UPLOAD_WW"
+          rm -f "$RUNNER_TEMP/upload.keystore"
 
       - name: Play Store-versie controleren
         if: steps.play.outputs.maken == 'ja'
