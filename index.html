@@ -3498,7 +3498,7 @@ function pwTekst(){
   const tel={};for(const k of runPw)tel[k]=(tel[k]||0)+1;
   return Object.keys(tel).map(k=>tt(PW_NAMEN[k]||k)+(tel[k]>1?' x'+tel[k]:'')).join(', ');
 }
-let boss=null,hold=null,bossDone,bombs,bolts,meteors,boltT,meteorT,rain,skyFlash=0,games=0;
+let boss=null,hold=null,naBaas=false,bossDone,bombs,bolts,meteors,boltT,meteorT,rain,skyFlash=0,games=0;
 const clouds=Array.from({length:9},(_,i)=>({x:rnd(-40,W),y:i*130+rnd(0,60),s:rnd(.6,1.3),z:rnd(.12,.3)}));
 const stars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random(),s:rnd(.8,2.2),tw:Math.random()*6}));
 function reset(){runPw=[];
@@ -3507,7 +3507,7 @@ function reset(){runPw=[];
   camY=START_Y-H*.72;topY=START_Y;height=0;coinsRun=0;banner=null;revived=false;passedR=[];segNr=1;meldingen=[];vliegers=[];muntPuls=0;traag=0;juichT=0;coachRij=[];eersteNet=false;
   randReeks=0;randRun=0;puurRun=true;pletRun=0;sprintH=0;baasRaak=false;leegte=0;stil=0;stilWarn=0;grondWeg=false;nets=VANGNETTEN();netT=0;schildVolgende=SCHILD_TERUG_M;
   if(!save.tries&&run.mode==='normaal'){nets++;eersteNet=true}bonusT=0;starTrail=[];friendBeat=false;runT=0;ghostRec=[];ghostT=0;grand=mulberry(run.seed);
-  boss=null;hold=null;bossDone={};boltT=3;meteorT=2;skyFlash=0;fever=0;lastMile=0;trail=[];
+  boss=null;hold=null;naBaas=false;bossDone={};boltT=3;meteorT=2;skyFlash=0;fever=0;lastMile=0;trail=[];
   rain=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*900,v:rnd(700,1000)}));
   gen();
 }
@@ -3528,13 +3528,17 @@ function genLoop(){
       if(topY-d.gat[1]<by+140){
         const ay=by+135,a1={x:rndg(20,110),y:ay,by:ay,w:80,type:'normaal'},a2={x:rndg(W-190,W-100),y:ay+40,by:ay+40,w:80,type:'normaal'};plats=plats.filter(q=>![a1,a2].some(a=>Math.abs(q.y-a.y)<28&&q.x<a.x+a.w+10&&q.x+q.w>a.x-10));plats.push(a1,a2);
         items.push({k:'blaster',pl:grand()<.5?a1:a2,dx:40});
-        topY=Math.min(topY,ay);hold=seg.nr;
+        topY=Math.min(topY,ay);hold=seg.nr;naBaas=true;
         const st=bossStats(seg);
         boss={nr:seg.nr,wereld:seg.wereld,plus:seg.plus||0,aanval:seg.def.aanval||null,def:seg.def.baas,x:W/2,y:by,hp:st.hp,max:st.hp,vx:st.snel*(grand()<.5?-1:1),schiet:st.schiet,bommen:st.bommen,inv:0,shootT:2.5,active:false,dead:false,dy:0,ronde:seg.ronde,enter:0,flashT:0};
         break;
       }
     }
-    const gap=rndg(d.gat[0],Math.min(d.gat[1],d.gat[0]+20+m*.12));topY-=gap;
+    let gap=rndg(d.gat[0],Math.min(d.gat[1],d.gat[0]+20+m*.12));
+    /* Na een eindbaas: het rechter baasplatform ligt 40 lager dan het linker.
+       Het eerste platform erna moet je ook vanaf dat rechter platform halen. */
+    if(naBaas){gap=Math.min(gap,reach(seg.def)-46);naBaas=false}
+    topY-=gap;
     const w=Math.max(40,Math.round(d.breed*(MOD.smal?.7:1))),x=rndg(4,W-w-4),r=grand();
     let type='normaal';
     if(r<d.beweeg)type='beweeg';else if(r<d.beweeg+d.lift)type='lift';else if(r<d.beweeg+d.lift+d.verdwijn)type='verdwijn';
@@ -5633,7 +5637,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.4';
+const BOINK_VERSIE='v22.5';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
