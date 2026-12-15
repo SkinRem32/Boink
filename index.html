@@ -1955,7 +1955,7 @@ const WEEK_TWISTS=[
   {id:'smal',    naam:'Smalle platforms', uitleg:'Alle platforms zijn een stuk smaller.',smal:true}];
 const WEEK_DOEL=800, WEEK_BELONING=500;
 // Nieuwe power-ups (seconden)
-const PARAPLU_TIJD=5, SCHOENEN_TIJD=6, HELM_TIJD=10, KAMER_TIJD=4;
+const PARAPLU_TIJD=5, SCHOENEN_TIJD=6, HELM_TIJD=10, KAMER_TIJD=3;
 // Bekers (prestaties): stat = wat er geteld wordt, doel = hoeveel, beloning = munten
 // Bekers. Niet "doe hetzelfde maar vaker", maar "speel eens anders".
 // stat = wat er geteld wordt, doel = hoeveel, beloning = munten
@@ -3515,7 +3515,7 @@ function reset(){runPw=[];
 /* ---- wereld maken ---- */
 function gen(){
   genLoop();
-  coins=coins.filter(c=>c.got||!plats.some(pl=>pl.type!=='grond'&&Math.abs(c.y-pl.y)<20&&c.x>pl.x-12&&c.x<pl.x+pl.w+12));
+  coins=coins.filter(c=>c.got||c.kamer||!plats.some(pl=>pl.type!=='grond'&&Math.abs(c.y-pl.y)<20&&c.x>pl.x-12&&c.x<pl.x+pl.w+12));
   mons=mons.filter(m=>m.dead||m.k!=='blob'||!plats.some(pl=>pl.type!=='grond'&&Math.abs(m.y-pl.y)<34&&m.bx+m.amp>pl.x-20&&m.bx-m.amp<pl.x+pl.w+20));
 }
 function genLoop(){
@@ -3988,7 +3988,7 @@ function update(dt){
   // verticaal
   p.inv=Math.max(0,p.inv-dt);
   const prevBottom=p.y+PH/2,g=SPEL.zwaartekracht*zw();
-  if(p.jet>0){p.jet-=dt;p.vy=-1250*p.boost;if(p.jet<=0)p.boost=1;for(let k=0;k<2;k++)parts.push({x:p.x+rnd(-8,8),y:p.y+PH/2,vx:rnd(-40,40),vy:rnd(200,380),t:.4,t0:.4,c:pickOne(['#ffc531','#ff7a3c','#fffaf0']),s:rnd(5,9),round:true});if(p.jet<=0)jump(.8)}
+  if(p.jet>0){p.jet-=dt;p.vy=-1250*p.boost*(p.kamer&&p.jet<.5?.45+1.1*Math.max(0,p.jet):1);if(p.jet<=0){p.boost=1;p.kamer=false}for(let k=0;k<2;k++)parts.push({x:p.x+rnd(-8,8),y:p.y+PH/2,vx:rnd(-40,40),vy:rnd(200,380),t:.4,t0:.4,c:pickOne(['#ffc531','#ff7a3c','#fffaf0']),s:rnd(5,9),round:true});if(p.jet<=0)jump(.8)}
   else if(p.prop>0){p.prop-=dt;p.vy=-800;if(p.prop<=0)jump(.6)}
   else p.vy=Math.min(p.par>0?150:1500,p.vy+g*dt);
   p.par=Math.max(0,p.par-dt);p.schoen=Math.max(0,p.schoen-dt);p.helm=Math.max(0,p.helm-dt);netT=Math.max(0,netT-dt);bonusT=Math.max(0,bonusT-dt);
@@ -4048,10 +4048,12 @@ function update(dt){
       if(it.k==='schoenen'){p.schoen=SCHOENEN_TIJD;txt.push(pop('VEERSCHOENEN!',p.x,p.y-40,true));snd(300,.3,'triangle',.07,900)}
       if(it.k==='helm'){p.helm=HELM_TIJD;txt.push(pop('HELM!',p.x,p.y-40,true));snd(220,.3,'square',.06,440)}
       if(it.k==='kist')openChest();
-      if(it.k==='portaal'){bonusT=KAMER_TIJD;p.jet=KAMER_TIJD;p.jetMax=KAMER_TIJD;p.boost=1.1;banner={t:2.4,k:'GEHEIM!',s:'MUNTENKAMER'};tune([392,523,659,784,1046]);
-        for(let i=0;i<40;i++)coins.push({x:W/2+Math.sin(i*.45)*120,y:p.y-140-i*58,b:i})}
-      if(it.k==='raket'){p.jet=RAKET_TIJD;p.jetMax=RAKET_TIJD;p.boost=1.6;shake=.4;buzz([60,30,60]);txt.push(pop('RAKET!!!',p.x,p.y-40,true));snd(120,1,'sawtooth',.08,900)}
-      if(it.k==='jet'){p.jet=JET_TIJD();p.jetMax=p.jet;p.boost=1;txt.push(pop('JETPACK!',p.x,p.y-40,true));snd(200,.6,'sawtooth',.06,800)}
+      if(it.k==='portaal'){bonusT=KAMER_TIJD;p.jet=KAMER_TIJD;p.jetMax=KAMER_TIJD;p.boost=1.32;p.kamer=true;banner={t:2.4,k:'GEHEIM!',s:'MUNTENKAMER'};tune([392,523,659,784,1046]);
+        /* Muntenkamer: sneller dan de jetpack, 3 seconden, en een slingerende
+           muntenslang die tot het einde van de vlucht doorloopt. */
+        for(let i=0;i<50;i++)coins.push({x:W/2+Math.sin(i*.2)*90,y:p.y-140-i*92,b:i,kamer:true})}
+      if(it.k==='raket'){p.kamer=false;p.jet=RAKET_TIJD;p.jetMax=RAKET_TIJD;p.boost=1.6;shake=.4;buzz([60,30,60]);txt.push(pop('RAKET!!!',p.x,p.y-40,true));snd(120,1,'sawtooth',.08,900)}
+      if(it.k==='jet'){p.kamer=false;p.jet=JET_TIJD();p.jetMax=p.jet;p.boost=1;txt.push(pop('JETPACK!',p.x,p.y-40,true));snd(200,.6,'sawtooth',.06,800)}
       if(it.k==='prop'){p.prop=PROP_TIJD();p.propMax=p.prop;txt.push(pop('PROPELLER!',p.x,p.y-40,true));snd(500,.4,'triangle',.06,900)}
       if(it.k==='blaster'){p.gun=GUN_TIJD();gunT=0;txt.push(pop('BLASTER!',p.x,p.y-40,true));snd(400,.4,'square',.06,1200)}
       if(it.k==='schild'){p.shield=1;txt.push(pop('SCHILD!',p.x,p.y-40,true));snd(600,.3,'triangle',.07,1100)}}}
@@ -5637,7 +5639,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.5';
+const BOINK_VERSIE='v22.6';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
