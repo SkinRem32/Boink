@@ -1124,7 +1124,8 @@ html.iosApp .app{position:fixed;top:0;left:0;right:0;bottom:auto;height:100vh!im
 .spidKop{min-height:38px}
 .proSlot{min-height:32px!important}
 .evPro{min-height:26px;padding:5px 9px}
-@media(max-height:700px){#menu #vandaag{display:none!important}}
+/* v22.8: op korte schermen de missies niet meer verbergen, maar compact tonen (kop + 1 missie) */
+@media(max-height:700px){#menu #vandaag{padding:5px 10px 6px;margin:2px auto 4px}#menu #vandaag .vrij:nth-child(n+2){display:none}}
 /* telefoon dwars: vraag om hem rechtop te houden */
 .draaiMij{display:none}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
@@ -5641,7 +5642,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.7';
+const BOINK_VERSIE='v22.8';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
