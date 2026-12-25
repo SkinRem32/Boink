@@ -37,6 +37,10 @@ jobs:
         run: |
           mkdir -p app/www
           cp index.html manifest.webmanifest sw.js app/www/
+          # De website is altijd de gratis versie zonder PRO. De app moet juist de volledige versie zijn.
+          grep -q "const GRATIS_WEB=true;" app/www/index.html || { echo "FOUT: GRATIS_WEB niet gevonden"; exit 1; }
+          sed -i '' 's/const GRATIS_WEB=true;/const GRATIS_WEB=false;/' app/www/index.html
+          sed -i '' 's/const TESTMODUS=!GRATIS_WEB;/const TESTMODUS=false;/' app/www/index.html
           cp icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png app/www/
 
       - name: Capacitor installeren

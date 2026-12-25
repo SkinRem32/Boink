@@ -6,4 +6,3 @@ app/ios/
 *.log
 __pycache__/
 app/*.keystore
-!app/boink-test.keystore

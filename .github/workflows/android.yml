@@ -2,13 +2,14 @@ name: Android-app bouwen
 
 # Draait automatisch bij elke wijziging op main, en je kunt hem ook zelf starten
 # via het tabblad "Actions" -> "Android-app bouwen" -> "Run workflow".
-# Als hij klaar is staat de app onder "Releases" met een vaste downloadlink:
-#   https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
+# Als hij klaar is staat het bestand voor de Play Store (AAB) onder "Releases".
 on:
   push:
     branches: [main]
     paths-ignore:
       - 'README.md'
+      - 'downloaden.html'
+      - 'winkel/**'
   workflow_dispatch:
 
 permissions:
@@ -46,6 +47,9 @@ jobs:
           cp index.html manifest.webmanifest sw.js app/www/
           grep -q "const IN_APK=false;" app/www/index.html || { echo "FOUT: IN_APK niet gevonden"; exit 1; }
           sed -i 's/const IN_APK=false;/const IN_APK=true;/' app/www/index.html
+          # De website is altijd de gratis versie zonder PRO. De app moet juist de volledige versie zijn.
+          grep -q "const GRATIS_WEB=true;" app/www/index.html || { echo "FOUT: GRATIS_WEB niet gevonden"; exit 1; }
+          sed -i 's/const GRATIS_WEB=true;/const GRATIS_WEB=false;/' app/www/index.html
           cp icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png app/www/
 
       - name: Capacitor installeren
@@ -73,39 +77,10 @@ jobs:
         working-directory: app
         run: npx cap sync android
 
-      - name: Ondertekensleutel klaarzetten
-        working-directory: app
-        env:
-          EIGEN_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-          EIGEN_WW: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-          EIGEN_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
-        run: |
-          if [ -n "$EIGEN_B64" ]; then
-            printf '%s' "$EIGEN_B64" | tr -d '[:space:]' | base64 -d > sleutel.keystore
-            echo "SLEUTEL_WW=$EIGEN_WW" >> $GITHUB_ENV
-            echo "SLEUTEL_ALIAS=${EIGEN_ALIAS:-boink}" >> $GITHUB_ENV
-            echo "Eigen sleutel uit GitHub-secrets gebruikt."
-          else
-            cp boink-test.keystore sleutel.keystore
-            echo "SLEUTEL_WW=boinktest2026" >> $GITHUB_ENV
-            echo "SLEUTEL_ALIAS=boink" >> $GITHUB_ENV
-            echo "Testsleutel uit de map app/ gebruikt."
-          fi
-          echo "SLEUTEL_PAD=$(pwd)/sleutel.keystore" >> $GITHUB_ENV
-
-      - name: APK bouwen (om te installeren op je telefoon)
-        working-directory: app/android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon \
-            -Pandroid.injected.signing.store.file="$SLEUTEL_PAD" \
-            -Pandroid.injected.signing.store.password="$SLEUTEL_WW" \
-            -Pandroid.injected.signing.key.alias="$SLEUTEL_ALIAS" \
-            -Pandroid.injected.signing.key.password="$SLEUTEL_WW"
-
       # ---------- Play Store-versie (AAB) ----------
-      # De APK hierboven is de testversie om zelf rond te sturen (met de
-      # testknop gratis/betaald en Googles testreclame).
+      # Er wordt bewust GEEN losse APK meer gemaakt: daar zat de testknop in
+      # waarmee iedereen PRO gratis kon aanzetten, en deze repo is openbaar.
+      # Testen gaat via de interne test in de Play Console.
       # De AAB voor de Play Store is de nette versie:
       #   - geen testknop (TESTMODUS uit)
       #   - echte reclame (AdMob-blokken van Polder Play) en echt kopen via Google Play
@@ -147,6 +122,7 @@ jobs:
           UPLOAD_WW: ${{ secrets.ANDROID_UPLOAD_PASS }}
           UPLOAD_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
         run: |
+          chmod +x gradlew
           printf '%s' "$UPLOAD_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/upload.keystore"
           ./gradlew bundleRelease --no-daemon \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.keystore" \
@@ -168,25 +144,20 @@ jobs:
           grep -E "applicationId|targetSdk|versionCode|versionName" app/android/app/build.gradle app/android/variables.gradle || true
           echo "--- staat de testknop uit en zit er geen reclame in? ---"
           unzip -p "$AAB" base/assets/public/index.html | grep -c "const TESTMODUS=false;"
+          unzip -p "$AAB" base/assets/public/index.html | grep -c "const GRATIS_WEB=false;" || { echo "FOUT: dit is de gratis webversie"; exit 1; }
           unzip -p "$AAB" base/assets/public/index.html | grep -c "  live:true," || { echo "FOUT: live staat niet aan"; exit 1; }
           echo "--- AdMob App ID in de app ---"
           unzip -p "$AAB" base/manifest/AndroidManifest.xml | strings | grep -o "ca-app-pub-[0-9~]*" | head -2
 
-      - name: Controleren en netjes benoemen
+      - name: Netjes benoemen
+        if: steps.play.outputs.maken == 'ja'
         run: |
           mkdir -p uit
-          APK=$(find app/android/app/build/outputs/apk/release -name '*.apk' | head -1)
-          echo "Gevonden: $APK"
-          cp "$APK" uit/BOINK.apk
-          AAB=$(find app/android/app/build/outputs/bundle/release -name '*.aab' 2>/dev/null | head -1 || true)
-          if [ -n "$AAB" ]; then cp "$AAB" uit/BOINK-playstore.aab; fi
+          cp "$(find app/android/app/build/outputs/bundle/release -name '*.aab' | head -1)" uit/BOINK-playstore.aab
           ls -la uit/
-          echo "--- is de app ondertekend? ---"
-          "$JAVA_HOME/bin/jarsigner" -verify -verbose:summary uit/BOINK.apk | tail -5
-          echo "--- vingerafdruk ---"
-          "$JAVA_HOME/bin/keytool" -printcert -jarfile uit/BOINK.apk | grep -i 'SHA256\|Owner' | head -4
 
-      - name: Download-release maken
+      - name: Release maken
+        if: steps.play.outputs.maken == 'ja'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.versie }}-b${{ steps.ver.outputs.build }}
@@ -194,55 +165,11 @@ jobs:
           body: |
             ## BOINK! v${{ steps.ver.outputs.versie }}
 
-            ### 👉 Doorsturen naar vrienden? Stuur ze deze ene link:
-            ### **https://skinrem32.github.io/Boink/downloaden.html**
-            Die pagina ziet zelf of iemand Android of een iPhone heeft en wijst
-            de goede weg. Werkt ook op de pc.
-
-            ---
-
-            ### 🤖 Android: echte app
-            1. Download hieronder **BOINK.apk**.
-            2. Open het bestand als het gedownload is.
-            3. Android waarschuwt dat de app niet uit de Play Store komt.
-               Kies **Toch downloaden** → **Instellingen** → schuif aan →
-               **Toch installeren**. Dat hoeft maar één keer.
-            4. Klaar. BOINK! staat tussen je apps.
-
-            Directe link die altijd naar de nieuwste versie wijst:
-            `https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk`
-
-            ### 🍎 iPhone & iPad: op je beginscherm
-            Apple staat zelf installeren niet toe, dus zo gaat het op een iPhone:
-            1. Open **https://skinrem32.github.io/Boink/** in **Safari**.
-            2. Tik onderin op het deel-knopje (vierkantje met pijltje omhoog).
-            3. Kies **Zet op beginscherm** → **Voeg toe**.
-
-            Je krijgt een eigen icoontje, schermvullend, en je hoogscores blijven
-            bewaard. Precies hetzelfde als de app. Een echte App Store-app kan
-            zodra er een Apple-ontwikkelaarsaccount is.
-
-            Staat er een `BOINK-ios-ongetekend.ipa` bij deze release? Dat is de
-            iOS-bouw voor ontwikkelaars (Xcode of sideloaden). Die kan je niet
-            zomaar op een iPhone zetten.
-
-            ### 💻 Zonder iets te installeren
-            https://skinrem32.github.io/Boink/
-
-            ---
+            Spelen kan gratis in je browser: https://skinrem32.github.io/Boink/
 
             `BOINK-playstore.aab` is alleen voor Google Play. Dat bestand kan je
             niet installeren.
 
             Bouw ${{ steps.ver.outputs.build }}
-          files: |
-            uit/BOINK.apk
-            uit/BOINK-playstore.aab
-          fail_on_unmatched_files: false
-
-      - name: APK ook als losse download bij deze bouw
-        uses: actions/upload-artifact@v4
-        with:
-          name: BOINK-app-apk
-          path: uit/BOINK.apk
-          if-no-files-found: error
+          files: uit/BOINK-playstore.aab
+          fail_on_unmatched_files: true

@@ -18,14 +18,14 @@ iPhone heeft en wijst meteen de goede weg. Ook in het Engels.
 
 | | |
 |---|---|
-| 🤖 **Android** | [BOINK.apk downloaden](https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk): een echte app, werkt ook zonder internet. Je telefoon waarschuwt één keer dat hij niet uit de Play Store komt; op de downloadpagina staat stap voor stap hoe je daar doorheen komt. |
+| 🤖 **Android** | Binnenkort in Google Play. Tot die tijd: de gratis webversie op https://skinrem32.github.io/Boink/ |
 | 🍎 **iPhone & iPad** | Open https://skinrem32.github.io/Boink/ in **Safari** → deel-knopje → **Zet op beginscherm**. Je krijgt een eigen icoontje, schermvullend, hoogscores blijven bewaard. Apple staat zelf installeren niet toe, dus een App Store-app kan pas met een Apple-ontwikkelaarsaccount. |
 | 💻 **Pc of zonder installeren** | https://skinrem32.github.io/Boink/ |
 
-De APK-link wijst altijd naar de nieuwste versie, dus die kan je zo doorsturen.
-Het bestand `BOINK-playstore.aab` bij een release is alleen voor Google Play en
-kan je niet installeren. Staat er een `BOINK-ios-ongetekend.ipa` bij? Dat is de
-iOS-bouw voor ontwikkelaars (Xcode of sideloaden).
+De website is altijd de **gratis webversie**: geen PRO, niets kopen, geen reclame.
+Een los APK-bestand delen we niet meer, want daar zat de testknop in waarmee
+iedereen PRO gratis kon aanzetten. Het bestand `BOINK-playstore.aab` bij een
+release is alleen voor Google Play en kan je niet installeren.
 
 ---
 
@@ -60,17 +60,8 @@ Daarna gaat het vanzelf: elke wijziging staat binnen een minuut online.
 
 ## Hoe krijg ik de app op mijn telefoon?
 
-**Vaste downloadlink (altijd de nieuwste versie):**
-
-https://github.com/SkinRem32/Boink/releases/latest/download/BOINK.apk
-
-1. Open die link op je Android-telefoon.
-2. Open het gedownloade bestand.
-3. Android vraagt eenmalig om installeren uit deze bron toe te staan. Toestaan.
-4. Klaar. BOINK! staat tussen je apps.
-
-Die link mag je zo doorsturen naar vrienden. Hij wijst altijd naar de nieuwste versie.
-Alle versies staan onder het tabblad **Releases**.
+Via de interne of gesloten test in de Play Console, en na de lancering gewoon
+via Google Play. Alle versies voor de Play Store staan onder het tabblad **Releases**.
 
 **Op de pc?** Android-apps draaien niet op Windows. Open daar
 https://skinrem32.github.io/Boink/ en kies in Chrome of Edge *Installeren*
@@ -87,7 +78,7 @@ schermvullend beeld en je kunt offline spelen. Dit werkt vandaag nog, voor ieder
 | | Android | iPhone |
 |---|---|---|
 | Kosten | 25 dollar, eenmalig | 99 dollar **per jaar** |
-| Zomaar een bestand doorsturen | ja (de APK) | nee, dat staat Apple niet toe |
+| Zomaar een bestand doorsturen | nee, alleen via Google Play | nee, dat staat Apple niet toe |
 | Testen met vrienden | link doorsturen | via TestFlight, tot 10.000 testers |
 
 De bouwstraat voor iOS staat al klaar: `.github/workflows/ios.yml` bouwt de
@@ -108,11 +99,10 @@ gaat het naar TestFlight en de App Store:
 
 De app heet in de Play Store **com.polderplay.boink** (uitgever: Polder Play).
 
-Er zijn twee sleutels:
+Er is één sleutel:
 
 | Sleutel | Waarvoor |
 |---|---|
-| `app/boink-test.keystore` | De **testversie** (BOINK.apk) om zelf rond te sturen. Open, geen geheim. |
 | (geheim `ANDROID_UPLOAD_KEYSTORE_B64`) | De uploadsleutel voor de **Play Store-versie** (BOINK-playstore.aab). Staat NIET in de repo, alleen als GitHub-geheim. Reservekopie: Documenten\Polder Play sleutel op de pc. |
 
 Het wachtwoord van de uploadsleutel staat als geheim in GitHub:
@@ -120,8 +110,8 @@ Het wachtwoord van de uploadsleutel staat als geheim in GitHub:
 Staat dat geheim er niet, dan maakt de bouwer géén AAB. Zo komt er nooit per
 ongeluk een AAB met de testsleutel bij Google.
 
-De Play Store-versie is anders dan de testversie:
-- geen knop om tussen gratis en betaald te wisselen (`TESTMODUS` uit)
+De Play Store-versie is anders dan de website:
+- de volledige versie: `GRATIS_WEB` en `TESTMODUS` staan uit
 - echte reclame (AdMob-blokken van Polder Play) en echt kopen via Google Play
 
 Kwijt? Geen paniek: Google beheert de echte app-sleutel (Play App Signing).

@@ -2270,9 +2270,10 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 const W=400,OUT='#1b1340',START_Y=0,PH=40,HW=16;
 let H=700,sc=1;
 /* GRATIS_WEB = de gratis webversie op de openbare site. Geen PRO, niets
-   kopen, en je begint met 10.000 munten. Bij het bouwen wordt dit op true
-   gezet voor de website; de app houdt false. */
-const GRATIS_WEB=false;
+   kopen, en je begint met 10.000 munten. Staat hier altijd op true, want dit
+   bestand is de openbare website. Bij het bouwen van de app (android.yml en
+   ios.yml) wordt hij op false gezet. */
+const GRATIS_WEB=true;
 let save={best:0,coins:0,tries:0,skin:'boink',owned:['boink'],upg:{},mute:false,daily:'',versie:VERSIE,werelden:1};
 const versSpeler=!localStorage.getItem('boink');
 try{Object.assign(save,JSON.parse(localStorage.getItem('boink')||'{}'))}catch(e){}
@@ -3949,7 +3950,7 @@ function geefAankoop(id){
 function kassaPrijs(id,standaard){try{const pr=kassa&&kassa.get(id);return (pr&&pr.pricing&&pr.pricing.price)||standaard}catch(e){return standaard}}
 function kassaKoop(id){try{const pr=kassa.get(id),of=pr&&pr.getOffer();if(!of){toast('Dit product is nog niet beschikbaar','fout');return}of.order()}catch(e){toast('Kopen lukte niet, probeer het later nog eens','fout')}}
 function reclame(sec,klaar0,soort){
-  if(pro()){klaar0();return}
+  if(pro()||GRATIS_WEB){klaar0();return}   // op de website is geen reclame
   const klaar=()=>proTipNaReclame(klaar0,klaar0!==revive);
   if(isApp()&&WINKEL.echteReclame&&admobKlaar&&!reclame.bezig){reclame.bezig=true;echteReclame(soort||'beloond',()=>{reclame.bezig=false;klaar()},()=>{reclame.bezig=false;reclameAftel(sec,klaar)});return}
   reclameAftel(sec,klaar);
@@ -5642,7 +5643,7 @@ function renderShop(){
 const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.8';
+const BOINK_VERSIE='v22.9';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -6830,7 +6831,7 @@ function zetCloudSave(data,tijd,melding){
   const wasPro=save.versie==='betaald', ds=save.ds, accTip=save.accTip;
   for(const k of Object.keys(save))delete save[k];
   Object.assign(save,data);
-  save.kopen=kopen;if(wasPro)save.versie='betaald';
+  save.kopen=kopen;save.versie=wasPro?'betaald':'gratis';   // PRO komt alleen van een echte aankoop: Google Play zet hem zelf terug
   if(ds)save.ds=ds;if(accTip)save.accTip=accTip;
   save.cloudT=tijd;save.cloudVuil=0;bewaarStil();stopBewaren=true;
   try{sessionStorage.setItem('boinkMelding',melding||'')}catch(e){}
