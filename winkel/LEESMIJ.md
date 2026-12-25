@@ -7,7 +7,9 @@ In deze map staat wat je nodig hebt om BOINK! in Google Play te zetten.
 | `play-store-teksten.md` | Store listing: app-naam, korte en volledige omschrijving, "Wat is er nieuw" |
 | `schermen-nl/` (8 plaatjes) | Store listing (Nederlands): Telefoonschermafdrukken |
 | `schermen-en/` (8 plaatjes) | Store listing (Engels): Telefoonschermafdrukken |
-| `uitgelichte-afbeelding-1024x500.png` | Store listing: Uitgelichte afbeelding (verplicht) |
+| `tablet-en/` (8 plaatjes) | Store listing (Engels): Tabletschermafdrukken, 7 inch en 10 inch |
+| `banner-en-1024x500.jpg` | Store listing (Engels): Uitgelichte afbeelding (staat nu live) |
+| `uitgelichte-afbeelding-1024x500.png` | Oude Nederlandse uitgelichte afbeelding |
 | `BOINK-promo-filmpje.mp4` | Zet dit op YouTube (mag "Niet vermeld") en plak de link bij Store listing: Video |
 | `../icon-512.png` | Store listing: App-icoon |
 | `../privacy.html` | App-inhoud: Privacybeleid, als link: https://skinrem32.github.io/Boink/privacy.html |
