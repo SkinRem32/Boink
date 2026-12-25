@@ -1,0 +1,32 @@
+name: Oude testversies opruimen
+
+# Eenmalige knop. Gooit alleen de oude testversies weg die bij de releases staan:
+#   BOINK.apk  en  BOINK-ios-ongetekend.ipa
+# De Play Store-bestanden (BOINK-playstore.aab), de releases zelf en alle code blijven staan.
+# Start alleen als iemand zelf op "Run workflow" klikt.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  opruimen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testversies weggooien
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "$R/releases?per_page=100" --paginate --jq '.[].assets[]|"\(.id) \(.name)"' > alles.txt
+          awk '$2=="BOINK.apk" || $2=="BOINK-ios-ongetekend.ipa"' alles.txt > weg.txt
+          voor=$(grep -c ' BOINK-playstore.aab$' alles.txt || true)
+          echo "Testversies om weg te gooien: $(wc -l < weg.txt)"
+          echo "Play Store-bestanden die blijven: $voor"
+          while read -r id naam; do
+            gh api -X DELETE "$R/releases/assets/$id"
+            echo "weg: $naam ($id)"
+          done < weg.txt
+          gh api "$R/releases?per_page=100" --paginate --jq '.[].assets[].name' | sort | uniq -c
