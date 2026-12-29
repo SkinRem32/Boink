@@ -3769,7 +3769,7 @@ function die(cause){
   state='dead';deadT=0;shake=.6;flash=cause==='val'?0:.3;buzz([100,50,150]);snd(cause==='val'?400:160,.6,'sawtooth',.09,60);
   $('pauseBtn').hidden=true;p.jet=0;p.prop=0;
   if(cause!=='val')for(let k=0;k<26;k++)parts.push({x:p.x,y:p.y,vx:rnd(-280,280),vy:rnd(-360,80),t:1,t0:1,c:pickOne([skin().kleur,'#fffaf0','#ffc531']),s:rnd(4,9),round:Math.random()<.5});
-  save.tries++;games++;cijferPotje();const h=Math.floor(height),normal=run.mode==='normaal';
+  save.tries++;games++;save.sindsAd=(save.sindsAd||0)+1;cijferPotje();const h=Math.floor(height),normal=run.mode==='normaal';
   stap('klaar1');if(save.tries>=3)stap('potje3');if(save.tries>=10)stap('potje10');if(h>=100)stap('m100');
   /* Begin je hoger via "Start hoger", dan krijg je die meters cadeau. Dat is
      oefenen, geen prestatie: zo'n potje telt niet voor je record, je maandscore,
@@ -3949,9 +3949,10 @@ function geefAankoop(id){
 }
 function kassaPrijs(id,standaard){try{const pr=kassa&&kassa.get(id);return (pr&&pr.pricing&&pr.pricing.price)||standaard}catch(e){return standaard}}
 function kassaKoop(id){try{const pr=kassa.get(id),of=pr&&pr.getOffer();if(!of){toast('Dit product is nog niet beschikbaar','fout');return}of.order()}catch(e){toast('Kopen lukte niet, probeer het later nog eens','fout')}}
+let laatsteAd=0; // wanneer was de laatste reclame klaar?
 function reclame(sec,klaar0,soort){
   if(pro()||GRATIS_WEB){klaar0();return}   // op de website is geen reclame
-  const klaar=()=>proTipNaReclame(klaar0,klaar0!==revive);
+  const klaar=()=>{laatsteAd=Date.now();proTipNaReclame(klaar0,klaar0!==revive)};
   if(isApp()&&WINKEL.echteReclame&&admobKlaar&&!reclame.bezig){reclame.bezig=true;echteReclame(soort||'beloond',()=>{reclame.bezig=false;klaar()},()=>{reclame.bezig=false;reclameAftel(sec,klaar)});return}
   reclameAftel(sec,klaar);
 }
@@ -5400,10 +5401,10 @@ function start(L,opt){proProef=proProefVolgende;proProefVolgende=null;audioOn();
   oefen=(run.oefen||(!save.oefenKlaar&&!(save.tries>0)&&run.mode==='normaal'&&startLvl===1))?{stap:0,t:0,r:0,l:0}:null}
 function again(){const o=run.mode==='normaal'?(run.rivaal?{rivaal:run.rivaal,seed:run.rivaal.geest?run.rivaal.seed:undefined}:null):{mode:run.mode,seed:run.seed,mod:run.mod,doel:run.doel};
   const magReclame = !pro()
-    && games>RECLAME.eerste
-    && games%RECLAME.elke===0
+    && (save.sindsAd||0)>=RECLAME.elke
+    && Date.now()-laatsteAd>=RECLAME.rust*1000
     && !(laatsteRecord&&!RECLAME.naRecord);
-  if(magReclame){state='ad';reclame(RECLAME.tussen,()=>start(1,o),'tussen')}else start(1,o);
+  if(magReclame){save.sindsAd=0;store();state='ad';reclame(RECLAME.tussen,()=>start(1,o),'tussen')}else start(1,o);
 }
 function pause(){if(state!=='play')return;state='paused';fingers.clear();show('paused');$('pauseBtn').hidden=true}
 $('pauseBtn').onclick=pause;
@@ -5631,19 +5632,19 @@ function renderShop(){
    Alles over reclame staat hier bij elkaar. Met PRO ziet niemand
    ooit een reclame, op geen enkele plek.
 
-   eerste  = de eerste zoveel potjes krijg je nooit een reclame.
-             Nieuwe spelers moeten eerst het spel leuk vinden.
-   elke    = daarna na elk zoveelste potje een reclame tussendoor
+   elke    = na zoveel potjes een reclame tussendoor. De teller blijft
+             bewaard als je de app sluit, dus korte beurten tellen ook mee.
+   rust    = nooit twee reclames binnen zoveel seconden na elkaar
    tussen  = hoe lang die duurt, in seconden
    beloond = reclame die je zelf kiest (doorgaan na doodgaan, of een
              tweede upgrade). Mag langer, want je krijgt er iets voor.
-   naRecord= een reclame meteen na een nieuw record wordt overgeslagen.
-             Dat is het moment dat iemand meteen opnieuw wil.
+   naRecord= een reclame meteen na een nieuw record schuift door naar het
+             volgende potje. Dan wil iemand juist meteen opnieuw.
    ============================================================ */
-const RECLAME={eerste:4, elke:5, tussen:6, beloond:12, naRecord:false};
+const RECLAME={elke:3, rust:60, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v22.9';
+const BOINK_VERSIE='v23.0';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
