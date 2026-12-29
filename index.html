@@ -3858,6 +3858,7 @@ function die(cause){
   $('dRij').hidden=nieuwtje&&!rec;
   $('deelBtn').classList.toggle('gloei',!!rec);
   setTimeout(()=>{if(state==='dead')$('dead').hidden=false},800);
+  admobNaEerstePotje();if(rec&&h>=150)vraagSterren();
   proOpDood();
 }
 const lvl=sg=>sg.wereld||Math.min(sg.nr,FASEN.length);
@@ -3915,9 +3916,9 @@ const IN_APK=false;
 const isApp=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const inEchteApp=()=>IN_APK||isApp();
 const admobPlugin=()=>isApp()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob;
-let admobKlaar=false;
+let admobKlaar=false,admobBezig=false;
 async function admobStart(){
-  const A=admobPlugin();if(!A||!WINKEL.echteReclame)return;
+  const A=admobPlugin();if(!A||!WINKEL.echteReclame||admobBezig)return;admobBezig=true;
   try{
     await A.initialize({initializeForTesting:WINKEL.admobTest,maxAdContentRating:'Teen'});
     // toestemming vragen (verplicht in Europa)
@@ -3926,6 +3927,19 @@ async function admobStart(){
       if(typeof A.showPrivacyOptionsForm==='function'&&(!c||c.privacyOptionsRequirementStatus!=='NOT_REQUIRED'))$('reclameKeus').hidden=false}catch(e){}
     admobKlaar=true;
   }catch(e){admobKlaar=false}
+}
+/* Nieuwe spelers krijgen het toestemmingsvenster niet midden in hun eerste sprong,
+   maar pas als hun eerste potje klaar is. */
+function admobNaEerstePotje(){if(isApp()&&!admobBezig)setTimeout(()=>{if(state!=='play')admobStart();else admobNaEerstePotje()},2600)}
+/* Sterren in de Play Store: het venster van Google zelf, op een blij moment (net een
+   record). Zonder voorvraag, want dat wil Google niet. Google bepaalt of hij echt komt.
+   Hooguit 1 keer in de 60 dagen en 3 keer in totaal. */
+function vraagSterren(){
+  if(!isApp()||!WINKEL.live)return;
+  const R=window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview;if(!R)return;
+  const q=save.sterVraag=save.sterVraag||{n:0,t:0};
+  if((save.tries||0)<8||q.n>=3||Date.now()-q.t<60*864e5)return;
+  setTimeout(()=>{if(state!=='dead'||$('dead').hidden)return;q.n++;q.t=Date.now();store();try{Promise.resolve(R.requestReview()).catch(()=>{})}catch(e){}},2600);
 }
 // laat een echte reclame zien; lukt dat niet, dan het oude aftellen
 async function echteReclame(soort,klaar,anders){
@@ -5673,7 +5687,7 @@ function renderShop(){
 const RECLAME={elke:3, rust:60, tussen:6, beloond:12, naRecord:false};
 // De link die in gedeelde berichten komt. Expres de speelpagina en niet de
 // downloadpagina: dan kan iemand meteen spelen zonder iets te installeren.
-const BOINK_VERSIE='v23.1';
+const BOINK_VERSIE='v23.2';
 const SPEEL_LINK='https://skinrem32.github.io/Boink/';
 const RECLAME_SEC=RECLAME.beloond;
 const reclameNodig=l=>l>=1&&!pro();
@@ -6694,7 +6708,7 @@ const ro=new ResizeObserver(resize);ro.observe(cv);
 let last=performance.now(),acc=0;const STEP=1/120;
 function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;musicTick();tikGevoel(dt);if(!$('menu').hidden)drawMenuChar();if(hitStop>0){hitStop-=dt;draw();requestAnimationFrame(loop);return}if(state==='dead')deadT+=dt;if(state!=='paused'&&state!=='ad'){acc=Math.min(acc+dt*(traag>0?traagF:1),.1);while(acc>=STEP){update(STEP);acc-=STEP}}draw();requestAnimationFrame(loop)}
 setLang(save.taal||(()=>{const n=(navigator.language||'nl').toLowerCase().slice(0,2);return TALEN.some(t=>t[0]===n)?n:'en'})());
-if(isApp()){document.addEventListener('deviceready',kassaStart,{once:true});setTimeout(()=>{admobStart();if(!kassa)kassaStart()},1500)}
+if(isApp()){document.addEventListener('deviceready',kassaStart,{once:true});setTimeout(()=>{if(save.tries>0)admobStart();if(!kassa)kassaStart()},1500)}
 new MutationObserver(ms=>{if(i18nBusy||lang==='nl')return;for(const m of ms)for(const a of m.addedNodes){if(a.nodeType===3){if(a.nodeValue.trim())trNode(a)}else if(a.nodeType===1)trAll(a)}}).observe(document.querySelector('.app'),{childList:true,subtree:true});
 $('langBtn').onclick=()=>{
   $('infoTitel').textContent=tt('Taal');
@@ -6800,7 +6814,7 @@ async function inloggen(knop){
 }
 function naInlogLink(uitkomst){
   if(uitkomst==='ok'){toast('Ingelogd met Google!','goed');renderAcc();renderMenuAcc();
-    if(!$('keusP').hidden){showMenu();setTimeout(()=>{if(!save.intro&&!(save.tries>0)&&$('accKeusP').hidden&&state==='menu')openIntro()},1500)}
+    if(!$('keusP').hidden){showMenu();setTimeout(()=>{if(!(save.tries>0)&&$('accKeusP').hidden&&state==='menu')eersteKeer()},1500)}
     cloudVergelijk(true);stuurCijfers()}
   else if(uitkomst==='fout')toast('Inloggen is niet gelukt. Probeer het nog eens.','fout');
 }
@@ -6912,18 +6926,13 @@ function accTipMisschien(){
 $('accTipIn').onclick=e=>{showMenu();inloggen(e.currentTarget)};
 $('accTipLater').onclick=()=>showMenu();
 $('pfAcc').onclick=e=>inloggen(e.currentTarget);
-/* Nieuwe speler: eerst kiezen. Inloggen met Google, of als gast spelen.
-   Alleen als inloggen echt werkt; anders meteen de uitleg. */
-async function startKeusOfIntro(){
-  if(accMag()&&!ingelogd()&&!save.keusGezien){
-    const g=await Promise.race([googleBeschikbaar(),new Promise(r=>setTimeout(()=>r(false),2500))]);
-    if(g&&state==='menu'&&!$('menu').hidden){save.keusGezien=1;store();
-      $('keusGoogle').innerHTML=GLOGO+'<span>'+esc(tt('Inloggen met Google'))+'</span>';show('keusP');return}
-  }
-  openIntro();
-}
+/* Nieuwe speler: geen kaartjes en geen keuzes vooraf, maar meteen springen.
+   Het eerste potje is een oefenpotje (zie OEFENEN), daar leer je sturen terwijl je
+   speelt. Inloggen met Google komt later vanzelf langs (accTipMisschien) en de
+   reclame-toestemming pas na het eerste potje (admobNaEerstePotje). */
+function eersteKeer(){save.intro=1;store();start(1,{oefen:true})}
 $('keusGoogle').onclick=e=>{save.gast=0;store();inloggen(e.currentTarget)};
-$('keusGast').onclick=()=>{save.gast=1;store();showMenu();openIntro()};
+$('keusGast').onclick=()=>{save.gast=1;store();eersteKeer()};
 function renderMenuAcc(){const b=$('pfAcc');if(b)b.hidden=!(accMag()&&!ingelogd()&&googleAan!==false)}
 
 /* ---- het blokje Account bij Instellingen ---- */
@@ -7522,11 +7531,11 @@ $('appOzMaak').onclick=()=>ozMaakKlik($('appOzMaak'),$('appOzBox'),$('appOzCode'
 /* eerste keer als app op het beginscherm: voortgang uit de browser meenemen? */
 $('wkGo').onclick=()=>haalOverzet($('wkIn').value,$('wkMsg'));
 $('wkIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('wkGo').click()});
-$('wkNee').onclick=()=>{save.appWelkom=1;store();showMenu();if(!save.intro&&!(save.tries>0))openIntro()};
+$('wkNee').onclick=()=>{save.appWelkom=1;store();if(!(save.tries>0))eersteKeer();else showMenu()};
 appKnoppen();
 const welkomEerst=apparaat.standalone&&!inEchteApp()&&versSpeler&&!save.appWelkom&&liveAan();
 if(welkomEerst){show('welkomP');tekenMini($('welkomCv'),skin().id)}
-else if(!save.intro&&!(save.tries>0))startKeusOfIntro();
+else if(!(save.tries>0))eersteKeer();
 setTimeout(()=>{try{deelProfiel(true)}catch(e){}},2500);
 laadBoards().catch(()=>{});  /* klassement vast ophalen, voor de vlaggen in de wereld */
 /* ---- terug kunnen zonder naar beneden te scrollen ----
